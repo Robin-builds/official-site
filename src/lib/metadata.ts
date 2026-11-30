@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { guias } from "@/content/guias";
-import { URLS, languages } from "@/content/site";
+import { BRAND_NAME, URLS, languages } from "@/content/site";
 import type { GuideKey, Locale, PageKey } from "@/content/types";
 import { getPage, guideHref, HTML_LANG, isPublished, otherLocale, pageHref } from "./i18n";
 
 const OG_LOCALE: Record<Locale, string> = { es: "es_CL", en: "en_US" };
-const SITE_NAME = "StoreFlow";
+const SITE_NAME = BRAND_NAME;
 
 /**
  * Metadata completa de una dirección (research R5).
@@ -84,7 +84,7 @@ export function guideMetadata(key: GuideKey, locale: Locale): Metadata {
 
 /**
  * Metadata base de cada layout raíz: dirección del sitio (para URLs absolutas de canonical,
- * hreflang y OG) y plantilla de título "Página · StoreFlow" (research R5).
+ * hreflang y OG) y plantilla de título "Página · Almacea" (research R5).
  */
 export function layoutMetadata(locale: Locale): Metadata {
   return {

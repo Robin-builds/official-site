@@ -6,7 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 
 /**
  * Un bloque por rubro (FR-009) con su ancla: resumen, "Lo que pasa" (acento naranja =
- * alerta, como en Problemas) y "Cómo te ayuda StoreFlow" (check verde), más la CTA principal.
+ * alerta, como en Problemas) y "Cómo te ayuda Almacea" (check verde), más la CTA principal.
  * Los bloques alternan fondo para marcar el ritmo.
  */
 export function BusinessList({ content, locale }: { content: NegociosContent; locale: Locale }) {

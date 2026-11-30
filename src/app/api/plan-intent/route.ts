@@ -1,6 +1,6 @@
 /**
  * POST /api/plan-intent: recibe el formulario "Quiero el plan X" de la página Planes y lo envía
- * por correo a StoreFlow con Resend (spec 009; constitución 5.0.0, Principio IV: segunda y última
+ * por correo a Almacea con Resend (spec 009; constitución 5.0.0, Principio IV: segunda y última
  * ruta de servidor permitida).
  *
  * No guarda, registra ni mide nada: valida, recalcula el precio y arma un correo de texto plano.
@@ -9,12 +9,13 @@
  * - RESEND_API_KEY: clave de API de Resend.
  * - CONTACT_TO_EMAIL: dirección que recibe los correos.
  */
+import { BRAND_NAME } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { buildIntentEmail, sanitizeOrigin, validateIntent } from "@/lib/planes";
 import type { IntentData } from "@/lib/planes";
 
 // Mismo remitente que Contacto: sin dominio verificado en Resend, solo envía al dueño de la cuenta
-const FROM = "StoreFlow sitio <onboarding@resend.dev>";
+const FROM = `${BRAND_NAME} sitio <onboarding@resend.dev>`;
 
 // Cualquier cosa que no sea texto se trata como vacío: el cuerpo llega del navegador sin garantías
 const text = (v: unknown) => (typeof v === "string" ? v : "");

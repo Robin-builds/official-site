@@ -11,7 +11,7 @@ import type { ContactData, ContactErrors } from "@/lib/contact";
 
 /*
  * Formulario de Contacto (spec 006, US1). Valida en el navegador y envía los datos a
- * /api/contact, que los manda por correo a StoreFlow. Sin almacenamiento, cookies ni medición.
+ * /api/contact, que los manda por correo a Almacea. Sin almacenamiento, cookies ni medición.
  *
  * Sin JavaScript (research R7): el <fieldset> se renderiza deshabilitado hasta hidratar y los
  * campos no tienen atributo `name`, así un envío nativo por GET no puede llevar datos.

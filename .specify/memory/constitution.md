@@ -1,5 +1,15 @@
 <!--
 Sync Impact Report
+- Versión: 5.0.0 → 5.0.1 (PATCH: cambio de nombre del producto, spec 011-rebrand-almacea, sesión
+  2026-11-30)
+- Cambios: el producto pasa de "StoreFlow" a "Almacea" en el título y en el Principio II (Contacto).
+  Ninguna regla cambia de sentido. Se conservan los identificadores reales que aún llevan el nombre
+  viejo: repo `Robin-builds/official-site`, proyecto Vercel `storeflow-official-site`, plantilla
+  `Landing-pages-storeflow` y dashboard `stockflow-web`.
+- Plantillas: sin cambios.
+- TODOs: ninguno
+
+Sync Impact Report anterior
 - Versión: 4.0.0 → 5.0.0 (MAJOR: se redefinen los Principios I, II y IV para la página "Planes",
   spec 009-planes-pricing, sesión 2026-11-16)
 - Principios modificados:
@@ -86,7 +96,7 @@ Sync Impact Report anterior
 - TODOs: ninguno
 -->
 
-# StoreFlow Sitio Oficial Constitution
+# Almacea Sitio Oficial Constitution
 
 ## Core Principles
 
@@ -121,7 +131,7 @@ Una afirmación falsa en el sitio invalida toda la estrategia de canal.
 - Excepciones: estas páginas tienen otro objetivo primario:
   - "Sé partner" (antes Contadores): el contacto por WhatsApp.
   - "Contacto": su CTA principal es el envío del formulario, que manda los datos del visitante
-    por correo a StoreFlow. El botón directo a WhatsApp y el código QR MUST ser visualmente
+    por correo a Almacea. El botón directo a WhatsApp y el código QR MUST ser visualmente
     subordinados a ese envío.
   - "Planes": su CTA principal es el botón del plan recomendado (Standard), que abre el formulario
     de intención. Los botones de los otros planes (incluido "Empezar gratis", que va a Google Play)
@@ -258,4 +268,4 @@ que nombra distinto lo que ve en pantalla lo confunde.
   - MINOR: se agrega un principio o sección, o se amplía materialmente una regla.
   - PATCH: aclaraciones de redacción sin cambio de significado.
 
-**Version**: 5.0.0 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-11-16
+**Version**: 5.0.1 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-11-30

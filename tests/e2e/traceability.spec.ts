@@ -1,5 +1,5 @@
 /**
- * Trazabilidad FR → SC de la spec 010 (contracts/verification.md, último párrafo).
+ * Trazabilidad FR → SC de las specs 010 y 011 (contracts/verification.md de cada una).
  * No abre el navegador: lee spec.md y los archivos de test. Falla si un requisito no tiene
  * fila en la tabla de trazabilidad, o si un criterio automático no tiene un test que lo nombre.
  */
@@ -8,7 +8,7 @@ import path from "node:path";
 import { expect, test } from "@playwright/test";
 
 const ROOT = process.cwd();
-const SPEC = path.join(ROOT, "specs/010-refinamiento-conversion/spec.md");
+const SPECS = ["specs/010-refinamiento-conversion/spec.md", "specs/011-rebrand-almacea/spec.md"];
 const TESTS_DIR = path.join(ROOT, "tests/e2e");
 
 /** Texto entre un encabezado "### <title>" y el siguiente encabezado de nivel 2 o 3. */
@@ -20,8 +20,8 @@ function section(md: string, title: string): string {
   return end < 0 ? rest : rest.slice(0, end);
 }
 
-test("Trazabilidad FR → SC", () => {
-  const spec = readFileSync(SPEC, "utf8");
+for (const specPath of SPECS) test(`Trazabilidad FR → SC (${specPath})`, () => {
+  const spec = readFileSync(path.join(ROOT, specPath), "utf8");
 
   // FR definidos: líneas "- **FR-0NN**:" de la sección de requisitos
   const defined = [...section(spec, "Functional Requirements").matchAll(/- \*\*(FR-\d{3})\*\*/g)].map((m) => m[1]);
@@ -42,11 +42,12 @@ test("Trazabilidad FR → SC", () => {
     .map((m) => m[1]);
   expect(autoSc.length, "spec.md no marca ningún SC como (auto)").toBeGreaterThan(0);
 
-  // Títulos de test que empiezan con el id del SC: test("SC-005 …")
+  // Títulos de test que empiezan con el id del SC, solo o junto a otros: test("SC-005 …"),
+  // test("SC-001 SC-005 …")
   const sources = readdirSync(TESTS_DIR)
     .filter((f) => f.endsWith(".spec.ts"))
     .map((f) => readFileSync(path.join(TESTS_DIR, f), "utf8"))
     .join("\n");
-  const withoutTest = autoSc.filter((sc) => !new RegExp(`test\\(\\s*["'\`]${sc}[ "'\`]`).test(sources));
+  const withoutTest = autoSc.filter((sc) => !new RegExp(`test\\(\\s*["'\`](?:SC-\\d{3} )*${sc}[ "'\`]`).test(sources));
   expect(withoutTest, `SC automáticos sin test: ${withoutTest.join(", ")}`).toEqual([]);
 });

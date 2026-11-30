@@ -14,7 +14,7 @@ import type { Cta, FaqGroup, Localized } from "./types";
 const es = {
   intro: {
     title: "Preguntas frecuentes",
-    subtitle: "Lo que más nos preguntan sobre StoreFlow. Toca una pregunta para ver la respuesta.",
+    subtitle: "Lo que más nos preguntan sobre Almacea. Toca una pregunta para ver la respuesta.",
   },
   groups: [
     {
@@ -68,22 +68,22 @@ const es = {
       items: [
         {
           question: "¿Sirve en iPhone?",
-          answer: "Hoy no. StoreFlow está disponible solo para celulares Android, en Google Play.",
+          answer: "Hoy no. Almacea está disponible solo para celulares Android, en Google Play.",
         },
         {
           question: "¿La app está en inglés?",
-          answer: "Sí. StoreFlow está en español y en inglés, y se muestra según el idioma de tu celular.",
+          answer: "Sí. Almacea está en español y en inglés, y se muestra según el idioma de tu celular.",
         },
         {
           question: "¿Emite boletas o facturas?",
-          answer: "No. StoreFlow es para controlar tu inventario y hoy no emite boletas ni facturas.",
+          answer: "No. Almacea es para controlar tu inventario y hoy no emite boletas ni facturas.",
         },
       ],
     },
   ] as FaqGroup[],
   finalCta: {
     title: "¿Listo para probarla?",
-    subtitle: "Descarga StoreFlow en tu celular Android. Es gratis para empezar.",
+    subtitle: "Descarga Almacea en tu celular Android. Es gratis para empezar.",
     cta: ui.es.ctaPrincipal as Cta,
     note: "Disponible en Google Play",
   },
@@ -96,7 +96,7 @@ export const preguntas: Localized<PreguntasContent> = {
   en: {
     intro: {
       title: "Frequently asked questions",
-      subtitle: "What people ask us most about StoreFlow. Tap a question to see the answer.",
+      subtitle: "What people ask us most about Almacea. Tap a question to see the answer.",
     },
     groups: [
       {
@@ -150,23 +150,23 @@ export const preguntas: Localized<PreguntasContent> = {
         items: [
           {
             question: "Does it work on iPhone?",
-            answer: "Not yet. StoreFlow is only available for Android phones, on Google Play.",
+            answer: "Not yet. Almacea is only available for Android phones, on Google Play.",
           },
           {
             question: "Is the app available in English?",
             answer:
-              "Yes. StoreFlow is available in Spanish and English, and it shows in the language your phone is set to. The screenshots on this site show the Spanish version.",
+              "Yes. Almacea is available in Spanish and English, and it shows in the language your phone is set to. The screenshots on this site show the Spanish version.",
           },
           {
             question: "Does it issue receipts or invoices?",
-            answer: "No. StoreFlow is for managing your inventory and doesn't issue receipts or invoices.",
+            answer: "No. Almacea is for managing your inventory and doesn't issue receipts or invoices.",
           },
         ],
       },
     ],
     finalCta: {
       title: "Ready to try it?",
-      subtitle: "Download StoreFlow on your Android phone. It's free to start.",
+      subtitle: "Download Almacea on your Android phone. It's free to start.",
       cta: ui.en.ctaPrincipal,
       note: "Available on Google Play",
     },
