@@ -1,5 +1,5 @@
 /**
- * POST /api/contact: recibe el formulario de Contacto y lo envía por correo a StoreFlow con
+ * POST /api/contact: recibe el formulario de Contacto y lo envía por correo a Almacea con
  * Resend (spec 006, excepción "Contacto" del Principio IV, constitución 4.0.0).
  *
  * No guarda nada: valida, arma un correo de texto plano y lo entrega a Resend.
@@ -11,11 +11,12 @@
  * la dirección dueña de la cuenta de Resend.
  */
 import { contacto } from "@/content/contacto";
+import { BRAND_NAME } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { CONTACT_FIELDS, buildContactMessage, validateContact } from "@/lib/contact";
 import type { ContactData } from "@/lib/contact";
 
-const FROM = "StoreFlow sitio <onboarding@resend.dev>";
+const FROM = `${BRAND_NAME} sitio <onboarding@resend.dev>`;
 const LOCALE_NAME: Record<Locale, string> = { es: "español", en: "inglés" };
 
 // Cualquier cosa que no sea texto se trata como vacío: el cuerpo llega del navegador sin garantías

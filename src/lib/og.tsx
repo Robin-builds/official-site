@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readyGuides } from "@/content/guias";
 import { inicio } from "@/content/inicio";
-import { ui } from "@/content/site";
+import { BRAND_NAME, ui } from "@/content/site";
 import type { Locale, PageKey } from "@/content/types";
 import { getPage } from "./i18n";
 import { BRAND_ICON_PATHS, BRAND_ICON_VIEWBOX } from "@/components/ui/BrandIcon";
@@ -78,7 +78,7 @@ function ogTitle(key: PageKey, locale: Locale) {
 
 /** Texto alternativo de la imagen para compartir de una página. */
 export function pageOgAlt(key: PageKey, locale: Locale) {
-  return `StoreFlow: ${ogTitle(key, locale)}`;
+  return `${BRAND_NAME}: ${ogTitle(key, locale)}`;
 }
 
 /** Imagen para compartir de una página del registro; la usa cada `opengraph-image.tsx`. */

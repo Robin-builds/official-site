@@ -18,64 +18,64 @@ export const capturas: Localized<Record<CapturaKey, Screenshot>> = {
   es: {
     inicio: {
       src: "/screens/inicio.png",
-      alt: "Pantalla de inicio de StoreFlow de la Bodega Principal, con productos bajo stock mínimo, productos, bodegas, historial y usuarios",
+      alt: "Pantalla de inicio de Almacea de la Bodega Principal, con productos bajo stock mínimo, productos, bodegas, historial y usuarios",
       ...size,
     },
     bodega: {
       src: "/screens/bodega.png",
-      alt: "Lista de bodegas de una empresa en StoreFlow, con su ciudad y la bodega activa marcada",
+      alt: "Lista de bodegas de una empresa en Almacea, con su ciudad y la bodega activa marcada",
       ...size,
     },
     escanear: {
       src: "/screens/escanear.png",
-      alt: "Escáner de StoreFlow leyendo con la cámara del celular el código de barras de una caja de producto",
+      alt: "Escáner de Almacea leyendo con la cámara del celular el código de barras de una caja de producto",
       ...size,
     },
     movimiento: {
       src: "/screens/movimiento.png",
-      alt: "Diálogo de StoreFlow para registrar la salida de 12 unidades de un producto, con 151 disponibles y razón «Despacho a local»",
+      alt: "Diálogo de Almacea para registrar la salida de 12 unidades de un producto, con 151 disponibles y razón «Despacho a local»",
       ...size,
     },
     alertaStock: {
       src: "/screens/alerta-stock.png",
-      alt: "Alertas de StoreFlow con productos bajo stock mínimo, su stock actual y su mínimo",
+      alt: "Alertas de Almacea con productos bajo stock mínimo, su stock actual y su mínimo",
       ...size,
     },
     historial: {
       src: "/screens/historial.png",
-      alt: "Historial de movimientos de StoreFlow con entradas, SKU, cantidad, motivo y fecha",
+      alt: "Historial de movimientos de Almacea con entradas, SKU, cantidad, motivo y fecha",
       ...size,
     },
   },
   en: {
     inicio: {
       src: "/screens/inicio.png",
-      alt: "StoreFlow home screen for the main warehouse, showing products below minimum stock, products, warehouses, history and users (app in Spanish)",
+      alt: "Almacea home screen for the main warehouse, showing products below minimum stock, products, warehouses, history and users (app in Spanish)",
       ...size,
     },
     bodega: {
       src: "/screens/bodega.png",
-      alt: "List of a company's warehouses in StoreFlow, with their city and the active warehouse marked (app in Spanish)",
+      alt: "List of a company's warehouses in Almacea, with their city and the active warehouse marked (app in Spanish)",
       ...size,
     },
     escanear: {
       src: "/screens/escanear.png",
-      alt: "StoreFlow scanner reading the barcode on a product box with the phone camera",
+      alt: "Almacea scanner reading the barcode on a product box with the phone camera",
       ...size,
     },
     movimiento: {
       src: "/screens/movimiento.png",
-      alt: "StoreFlow dialog to record a stock out of 12 units of a product, with 151 available and the reason “Despacho a local” (app in Spanish)",
+      alt: "Almacea dialog to record a stock out of 12 units of a product, with 151 available and the reason “Despacho a local” (app in Spanish)",
       ...size,
     },
     alertaStock: {
       src: "/screens/alerta-stock.png",
-      alt: "StoreFlow alerts listing products below minimum stock, with their current stock and minimum (app in Spanish)",
+      alt: "Almacea alerts listing products below minimum stock, with their current stock and minimum (app in Spanish)",
       ...size,
     },
     historial: {
       src: "/screens/historial.png",
-      alt: "StoreFlow movement history with stock ins, SKU, quantity, reason and date (app in Spanish)",
+      alt: "Almacea movement history with stock ins, SKU, quantity, reason and date (app in Spanish)",
       ...size,
     },
   },

@@ -26,7 +26,7 @@ export const guias: Guide[] = [
         steps: [
           {
             title: "Crea tu cuenta",
-            body: "Descarga StoreFlow desde Google Play y regístrate con tu email y una contraseña. La app crea sola tu empresa y una bodega llamada «Bodega Principal».",
+            body: "Descarga Almacea desde Google Play y regístrate con tu email y una contraseña. La app crea sola tu empresa y una bodega llamada «Bodega Principal».",
             screen: null,
           },
           {
@@ -36,7 +36,7 @@ export const guias: Guide[] = [
           },
           {
             title: "Registra tu primera entrada",
-            body: "Ve a Movimientos y registra una ENTRADA: elige el producto, escribe la cantidad y confirma. En StoreFlow el stock no se escribe a mano: se calcula sumando entradas y restando salidas.",
+            body: "Ve a Movimientos y registra una ENTRADA: elige el producto, escribe la cantidad y confirma. En Almacea el stock no se escribe a mano: se calcula sumando entradas y restando salidas.",
             screen: null,
           },
           {
@@ -53,7 +53,7 @@ export const guias: Guide[] = [
         steps: [
           {
             title: "Create your account",
-            body: "Download StoreFlow from Google Play and sign up with your email and a password. The app automatically creates your company and a warehouse called “Bodega Principal” (main warehouse).",
+            body: "Download Almacea from Google Play and sign up with your email and a password. The app automatically creates your company and a warehouse called “Bodega Principal” (main warehouse).",
             screen: null,
           },
           {
@@ -63,7 +63,7 @@ export const guias: Guide[] = [
           },
           {
             title: "Record your first stock in",
-            body: "Go to Movimientos (movements) and record an ENTRADA (stock in): choose the product, enter the quantity and confirm. In StoreFlow you never type the stock by hand: it's calculated by adding stock ins and subtracting stock outs.",
+            body: "Go to Movimientos (movements) and record an ENTRADA (stock in): choose the product, enter the quantity and confirm. In Almacea you never type the stock by hand: it's calculated by adding stock ins and subtracting stock outs.",
             screen: null,
           },
           {
@@ -234,7 +234,7 @@ export const guias: Guide[] = [
           },
           {
             title: "Atiende la alerta sin actividad",
-            body: "Si un producto pasa 7 días sin ningún movimiento, StoreFlow te lo recuerda. No es un error: te ayuda a detectar productos que no rotan, registros pendientes o posibles vencimientos.",
+            body: "Si un producto pasa 7 días sin ningún movimiento, Almacea te lo recuerda. No es un error: te ayuda a detectar productos que no rotan, registros pendientes o posibles vencimientos.",
             screen: null,
           },
         ],
@@ -261,7 +261,7 @@ export const guias: Guide[] = [
           },
           {
             title: "Act on the no-activity alert",
-            body: "If a product goes 7 days without any movement, StoreFlow reminds you. It isn't an error: it helps you spot products that don't sell, pending records or items that may be expiring.",
+            body: "If a product goes 7 days without any movement, Almacea reminds you. It isn't an error: it helps you spot products that don't sell, pending records or items that may be expiring.",
             screen: null,
           },
         ],

@@ -4,7 +4,7 @@ import { RootDocument } from "@/components/layout/RootDocument";
 import { NotFoundContent } from "@/components/pages/NotFoundContent";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
-import { languages, ui } from "@/content/site";
+import { BRAND_NAME, languages, ui } from "@/content/site";
 
 /*
  * 404 global y bilingüe (FR-006, research R12) para direcciones que no calzan con ninguna ruta,
@@ -15,8 +15,8 @@ import { languages, ui } from "@/content/site";
  */
 export const metadata: Metadata = {
   title: languages.en.published
-    ? `${ui.es.notFound.metaTitle} · ${ui.en.notFound.metaTitle} · StoreFlow`
-    : `${ui.es.notFound.metaTitle} · StoreFlow`,
+    ? `${ui.es.notFound.metaTitle} · ${ui.en.notFound.metaTitle} · ${BRAND_NAME}`
+    : `${ui.es.notFound.metaTitle} · ${BRAND_NAME}`,
   robots: { index: false },
 };
 

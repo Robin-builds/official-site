@@ -8,7 +8,7 @@ import { URLS, ui } from "./site";
 import type { Cta, Localized } from "./types";
 
 const es = {
-  title: "Descarga StoreFlow",
+  title: "Descarga Almacea",
   body: "Es gratis para empezar y la instalas desde Google Play en un minuto.",
   cta: ui.es.ctaPrincipal as Cta,
   requirementsTitle: "Qué necesitas",
@@ -17,7 +17,7 @@ const es = {
     "Un email y una contraseña para crear tu cuenta.",
     "Internet para descargar la app. Después funciona aunque no haya señal.",
   ],
-  loginLine: { text: "¿Ya usas StoreFlow?", link: "Ingresa a la versión web", href: URLS.webAppLogin },
+  loginLine: { text: "¿Ya usas Almacea?", link: "Ingresa a la versión web", href: URLS.webAppLogin },
   appLanguageNote: "",
 };
 
@@ -26,7 +26,7 @@ export type DescargarContent = typeof es;
 export const descargar: Localized<DescargarContent> = {
   es,
   en: {
-    title: "Download StoreFlow",
+    title: "Download Almacea",
     body: "It's free to start, and you install it from Google Play in a minute.",
     cta: ui.en.ctaPrincipal,
     requirementsTitle: "What you need",
@@ -35,8 +35,8 @@ export const descargar: Localized<DescargarContent> = {
       "An email and a password to create your account.",
       "Internet to download the app. After that it works even with no signal.",
     ],
-    loginLine: { text: "Already using StoreFlow?", link: "Log in to the web version", href: URLS.webAppLogin },
+    loginLine: { text: "Already using Almacea?", link: "Log in to the web version", href: URLS.webAppLogin },
     appLanguageNote:
-      "StoreFlow shows in English when your phone is set to English. The screenshots on this site show the Spanish version.",
+      "Almacea shows in English when your phone is set to English. The screenshots on this site show the Spanish version.",
   },
 };

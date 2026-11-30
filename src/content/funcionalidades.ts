@@ -314,14 +314,14 @@ function build(locale: Locale) {
 
 const es = {
   intro: {
-    title: "Todo lo que hace StoreFlow",
+    title: "Todo lo que hace Almacea",
     subtitle: "Las funcionalidades de la app, agrupadas por tema. Salta directo a lo que buscas.",
   },
   indexLabel: "Temas de esta página",
   ...build("es"),
   finalCta: {
     title: "Pruébalo en tu bodega",
-    subtitle: "Descarga StoreFlow en tu celular Android y registra tu primera entrada hoy.",
+    subtitle: "Descarga Almacea en tu celular Android y registra tu primera entrada hoy.",
     cta: ui.es.ctaPrincipal as Cta,
     note: "Gratis para empezar · Disponible en Google Play",
   },
@@ -333,14 +333,14 @@ export const funcionalidades: Localized<FuncionalidadesContent> = {
   es,
   en: {
     intro: {
-      title: "Everything StoreFlow does",
+      title: "Everything Almacea does",
       subtitle: "The app's features, grouped by topic. Jump straight to what you're looking for.",
     },
     indexLabel: "Topics on this page",
     ...build("en"),
     finalCta: {
       title: "Try it in your warehouse",
-      subtitle: "Download StoreFlow on your Android phone and record your first stock in today.",
+      subtitle: "Download Almacea on your Android phone and record your first stock in today.",
       cta: ui.en.ctaPrincipal,
       note: "Free to start · Available on Google Play",
     },

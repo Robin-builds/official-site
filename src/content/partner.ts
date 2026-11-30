@@ -12,8 +12,8 @@ import type { Cta, Localized } from "./types";
 const es = {
   eyebrow: "Para contadores y asesores de pymes",
   title: "¿Asesoras pymes? Recomiéndales un inventario que sí van a llevar",
-  body: "Cuando el inventario vive en un cuaderno, cerrar el mes es adivinar. Con StoreFlow cada movimiento queda registrado y el stock sale de los movimientos, no de la memoria.",
-  reasonsTitle: "Por qué recomendar StoreFlow",
+  body: "Cuando el inventario vive en un cuaderno, cerrar el mes es adivinar. Con Almacea cada movimiento queda registrado y el stock sale de los movimientos, no de la memoria.",
+  reasonsTitle: "Por qué recomendar Almacea",
   reasons: [
     "Historial de entradas y salidas que no se puede modificar, con fecha.",
     "Stock por bodega calculado a partir de los movimientos, no anotado a mano.",
@@ -31,8 +31,8 @@ export const partner: Localized<PartnerContent> = {
   en: {
     eyebrow: "For accountants and small business advisors",
     title: "Advise small businesses? Recommend an inventory they'll actually keep",
-    body: "When inventory lives in a notebook, closing the month is guesswork. With StoreFlow every movement is recorded and stock comes from those movements, not from memory.",
-    reasonsTitle: "Why recommend StoreFlow",
+    body: "When inventory lives in a notebook, closing the month is guesswork. With Almacea every movement is recorded and stock comes from those movements, not from memory.",
+    reasonsTitle: "Why recommend Almacea",
     reasons: [
       "A history of stock ins and outs that can't be changed, with dates.",
       "Stock per warehouse calculated from movements, not written down by hand.",
