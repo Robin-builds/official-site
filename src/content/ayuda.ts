@@ -15,11 +15,11 @@ export const ayuda: Localized<{
 }> = {
   es: {
     title: "Ayuda",
-    subtitle: "Guías cortas, paso a paso, para empezar con Almacea y sacarle provecho en tu bodega.",
+    subtitle: "Guías cortas, paso a paso, para empezar con Almaceo y sacarle provecho en tu bodega.",
     listLabel: "Guías",
     stepsLabel: "Pasos",
     finalCta: {
-      title: "¿Aún no tienes Almacea?",
+      title: "¿Aún no tienes Almaceo?",
       subtitle: "Descárgala en tu celular Android y sigue la guía de primeros pasos.",
       cta: ui.es.ctaPrincipal,
       note: "Gratis para empezar · Disponible en Google Play",
@@ -27,11 +27,11 @@ export const ayuda: Localized<{
   },
   en: {
     title: "Help",
-    subtitle: "Short step-by-step guides to get started with Almacea and make the most of it in your warehouse.",
+    subtitle: "Short step-by-step guides to get started with Almaceo and make the most of it in your warehouse.",
     listLabel: "Guides",
     stepsLabel: "Steps",
     finalCta: {
-      title: "Don't have Almacea yet?",
+      title: "Don't have Almaceo yet?",
       subtitle: "Download it on your Android phone and follow the getting started guide.",
       cta: ui.en.ctaPrincipal,
       note: "Free to start · Available on Google Play",

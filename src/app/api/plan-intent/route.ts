@@ -1,6 +1,6 @@
 /**
  * POST /api/plan-intent: recibe el formulario "Quiero el plan X" de la página Planes y lo envía
- * por correo a Almacea con Resend (spec 009; constitución 5.0.0, Principio IV: segunda y última
+ * por correo a Almaceo con Resend (spec 009; constitución 5.0.0, Principio IV: segunda y última
  * ruta de servidor permitida).
  *
  * No guarda, registra ni mide nada: valida, recalcula el precio y arma un correo de texto plano.

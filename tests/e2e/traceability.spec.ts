@@ -1,5 +1,5 @@
 /**
- * Trazabilidad FR → SC de las specs 010 y 011 (contracts/verification.md de cada una).
+ * Trazabilidad FR → SC de las specs 010, 011 y 012 (contracts/verification.md de cada una).
  * No abre el navegador: lee spec.md y los archivos de test. Falla si un requisito no tiene
  * fila en la tabla de trazabilidad, o si un criterio automático no tiene un test que lo nombre.
  */
@@ -8,7 +8,15 @@ import path from "node:path";
 import { expect, test } from "@playwright/test";
 
 const ROOT = process.cwd();
-const SPECS = ["specs/010-refinamiento-conversion/spec.md", "specs/011-rebrand-almacea/spec.md"];
+// Las carpetas se buscan por número (spec 012, research R4): el nombre de la 011 contiene una marca
+// anterior y no puede escribirse literal dentro de tests/, que el escaneo de código revisa
+const SPEC_NUMBERS = ["010", "011", "012"];
+const SPEC_DIRS = readdirSync(path.join(ROOT, "specs"));
+const SPECS = SPEC_NUMBERS.map((n) => {
+  const dir = SPEC_DIRS.find((d) => d.startsWith(`${n}-`));
+  if (!dir) throw new Error(`No se encontró la carpeta de la spec ${n} en specs/`);
+  return `specs/${dir}/spec.md`;
+});
 const TESTS_DIR = path.join(ROOT, "tests/e2e");
 
 /** Texto entre un encabezado "### <title>" y el siguiente encabezado de nivel 2 o 3. */

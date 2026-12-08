@@ -10,12 +10,12 @@ import type { Business, Cta, Localized } from "./types";
 
 const es = {
   intro: {
-    title: "Almacea para tu negocio",
-    subtitle: "Si mueves mercadería física, Almacea te sirve. Mira cómo ayuda en cada rubro.",
+    title: "Almaceo para tu negocio",
+    subtitle: "Si mueves mercadería física, Almaceo te sirve. Mira cómo ayuda en cada rubro.",
   },
   indexLabel: "Rubros",
   problemsTitle: "Lo que pasa",
-  solutionsTitle: "Cómo te ayuda Almacea",
+  solutionsTitle: "Cómo te ayuda Almaceo",
   businesses: [
     {
       key: "minimarket",
@@ -93,7 +93,7 @@ const es = {
   ] as Business[],
   finalCta: {
     title: "Empieza hoy en tu negocio",
-    subtitle: "Descarga Almacea en tu celular Android y crea tu primera bodega hoy mismo.",
+    subtitle: "Descarga Almaceo en tu celular Android y crea tu primera bodega hoy mismo.",
     cta: ui.es.ctaPrincipal as Cta,
     note: "Gratis para empezar · Disponible en Google Play",
   },
@@ -105,12 +105,12 @@ export const negocios: Localized<NegociosContent> = {
   es,
   en: {
     intro: {
-      title: "Almacea for your business",
-      subtitle: "If you move physical goods, Almacea works for you. See how it helps in each type of business.",
+      title: "Almaceo for your business",
+      subtitle: "If you move physical goods, Almaceo works for you. See how it helps in each type of business.",
     },
     indexLabel: "Types of business",
     problemsTitle: "What happens",
-    solutionsTitle: "How Almacea helps",
+    solutionsTitle: "How Almaceo helps",
     businesses: [
       {
         key: "minimarket",
@@ -188,7 +188,7 @@ export const negocios: Localized<NegociosContent> = {
     ],
     finalCta: {
       title: "Start today in your business",
-      subtitle: "Download Almacea on your Android phone and create your first warehouse today.",
+      subtitle: "Download Almaceo on your Android phone and create your first warehouse today.",
       cta: ui.en.ctaPrincipal,
       note: "Free to start · Available on Google Play",
     },

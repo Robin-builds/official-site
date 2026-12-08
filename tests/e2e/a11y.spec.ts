@@ -24,7 +24,7 @@ for (const theme of ["light", "dark"] as const) {
         .include("header")
         .include("section[aria-labelledby='cta-final-title']")
         // El logotipo queda fuera: WCAG 1.4.3 exime a los logotipos del contraste mínimo, y SC-006
-        // mide los CTA, Ingresar y los enlaces de sección. El "CEA" naranja es el color de marca.
+        // mide los CTA, Ingresar y los enlaces de sección. El "CEO" naranja es el color de marca.
         .exclude(`header a[aria-label="${ui.es.a11y.home}"]`)
         .withRules(["color-contrast"])
         .analyze();

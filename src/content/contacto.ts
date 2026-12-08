@@ -1,7 +1,7 @@
 /**
  * "CONTACTO" (`/contacto`, `/en/contact`; spec 006).
  *
- * Formulario que envía los datos del visitante por correo a Almacea (ruta /api/contact, vía
+ * Formulario que envía los datos del visitante por correo a Almaceo (ruta /api/contact, vía
  * Resend), más un botón directo a WhatsApp y un QR como alternativas subordinadas (excepciones
  * "Contacto" de los Principios II y IV, constitución 4.0.0).
  *
@@ -13,8 +13,8 @@
  *
  * QR (research R8): `public/contact/whatsapp-*.svg` codifican `whatsapp[locale].general`.
  * Si cambia el número o el mensaje general, regenerarlos desde la raíz del repo con:
- *   npx --yes qrcode@1.5.4 -t svg -e M -q 4 -o public/contact/whatsapp-es.svg "https://wa.me/56957596588?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20Almacea"
- *   npx --yes qrcode@1.5.4 -t svg -e M -q 4 -o public/contact/whatsapp-en.svg "https://wa.me/56957596588?text=Hi%2C%20I'd%20like%20to%20know%20more%20about%20Almacea"
+ *   npx --yes qrcode@1.5.4 -t svg -e M -q 4 -o public/contact/whatsapp-es.svg "https://wa.me/56957596588?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20Almaceo"
+ *   npx --yes qrcode@1.5.4 -t svg -e M -q 4 -o public/contact/whatsapp-en.svg "https://wa.me/56957596588?text=Hi%2C%20I'd%20like%20to%20know%20more%20about%20Almaceo"
  */
 import { whatsapp } from "./site";
 import type { Cta, Localized } from "./types";
@@ -41,7 +41,7 @@ export type ContactContent = {
     failed: { text: string; link: string };
     noScript: string; // FR-013
   };
-  // Correo que recibe Almacea. La ruta usa siempre el español (lo lee el owner) y agrega el
+  // Correo que recibe Almaceo. La ruta usa siempre el español (lo lee el owner) y agrega el
   // idioma de la página; el inglés existe porque el Principio III exige ambos idiomas.
   message: { subject: string; greeting: string; labels: Record<ContactField, string> };
   alternatives: {
@@ -92,11 +92,11 @@ export const contacto: Localized<ContactContent> = {
     },
     alternatives: {
       title: "¿Prefieres escribir directo?",
-      body: "Abre el chat de Almacea sin llenar nada.",
+      body: "Abre el chat de Almaceo sin llenar nada.",
       direct: { label: "Escribir por WhatsApp", href: whatsapp.es.general },
       qr: {
         src: "/contact/whatsapp-es.svg",
-        alt: "Código QR que abre el chat de WhatsApp de Almacea",
+        alt: "Código QR que abre el chat de WhatsApp de Almaceo",
         caption: "Escanéalo con la cámara de tu celular.",
       },
     },
@@ -140,11 +140,11 @@ export const contacto: Localized<ContactContent> = {
     },
     alternatives: {
       title: "Prefer to message us directly?",
-      body: "Open the Almacea chat without filling anything in.",
+      body: "Open the Almaceo chat without filling anything in.",
       direct: { label: "Message us on WhatsApp", href: whatsapp.en.general },
       qr: {
         src: "/contact/whatsapp-en.svg",
-        alt: "QR code that opens the Almacea WhatsApp chat",
+        alt: "QR code that opens the Almaceo WhatsApp chat",
         caption: "Scan it with your phone's camera.",
       },
     },

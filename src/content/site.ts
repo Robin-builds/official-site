@@ -15,7 +15,7 @@ import { readyGuides } from "./guias";
 /* URLs: cambiar aquí actualiza todos los botones y enlaces            */
 /* ------------------------------------------------------------------ */
 
-// Número de WhatsApp de Almacea (+56 9 5759 6588), formato internacional sin "+" ni espacios.
+// Número de WhatsApp de Almaceo (+56 9 5759 6588), formato internacional sin "+" ni espacios.
 // Si cambia, hay que regenerar los QR de public/contact/ (comandos en src/content/contacto.ts).
 const WHATSAPP_NUMBER = "56957596588";
 
@@ -27,7 +27,7 @@ export const whatsappLink =(message: string) => `https://wa.me/${WHATSAPP_NUMBER
  * Nombre de la marca (spec 011): fuente única para metadata, imagen para compartir, 404, logo y
  * remitente de los correos. El copy de cada página lo escribe literal.
  */
-export const BRAND_NAME = "Almacea";
+export const BRAND_NAME = "Almaceo";
 
 export const URLS = {
   // PLACEHOLDER: confirmar en el primer despliegue (research R14).
@@ -36,10 +36,10 @@ export const URLS = {
   googlePlay: "https://play.google.com/apps/testing/cl.storeflow.app",
   whatsappNumber: WHATSAPP_NUMBER,
   // Mensajes precargados en el idioma de la página (research R20, FR-030)
-  whatsappGeneral: whatsappLink("Hola, quiero saber más de Almacea"),
-  whatsappGeneralEn: whatsappLink("Hi, I'd like to know more about Almacea"),
-  whatsappPartner: whatsappLink("Hola, quiero ser partner de Almacea"),
-  whatsappPartnerEn: whatsappLink("Hi, I'd like to become an Almacea partner"),
+  whatsappGeneral: whatsappLink("Hola, quiero saber más de Almaceo"),
+  whatsappGeneralEn: whatsappLink("Hi, I'd like to know more about Almaceo"),
+  whatsappPartner: whatsappLink("Hola, quiero ser partner de Almaceo"),
+  whatsappPartnerEn: whatsappLink("Hi, I'd like to become an Almaceo partner"),
   // PLACEHOLDER: URL real de la política de privacidad.
   privacyPolicy: "https://chileapps.cl/privacidad",
   chileapps: "https://chileapps.cl",
@@ -106,14 +106,14 @@ export const pages: Page[] = [
         navLabel: "Funcionalidades",
         title: "Funcionalidades",
         description:
-          "Todo lo que hace Almacea: escaneo, entradas y salidas, lotes y vencimientos, bodegas, alertas de stock, roles, historial, panel web y más.",
+          "Todo lo que hace Almaceo: escaneo, entradas y salidas, lotes y vencimientos, bodegas, alertas de stock, roles, historial, panel web y más.",
       },
       en: {
         href: "/en/features",
         navLabel: "Features",
         title: "Features",
         description:
-          "Everything Almacea does: scanning, stock in and out, batches and expiry dates, warehouses, stock alerts, roles, history, web panel and more.",
+          "Everything Almaceo does: scanning, stock in and out, batches and expiry dates, warehouses, stock alerts, roles, history, web panel and more.",
       },
     },
   },
@@ -127,14 +127,14 @@ export const pages: Page[] = [
         navLabel: "Para tu negocio",
         title: "Para tu negocio",
         description:
-          "Cómo Almacea ayuda a minimarkets, ferreterías, distribuidoras y bodegas a saber qué stock tienen y dónde.",
+          "Cómo Almaceo ayuda a minimarkets, ferreterías, distribuidoras y bodegas a saber qué stock tienen y dónde.",
       },
       en: {
         href: "/en/for-your-business",
         navLabel: "For your business",
         title: "For your business",
         description:
-          "How Almacea helps convenience stores, hardware stores, distributors and warehouses know what stock they have and where.",
+          "How Almaceo helps convenience stores, hardware stores, distributors and warehouses know what stock they have and where.",
       },
     },
   },
@@ -149,14 +149,14 @@ export const pages: Page[] = [
         navLabel: "Planes",
         title: "Planes y precios",
         description:
-          "Free, Standard y Premium: qué incluye cada plan de Almacea y sus precios referenciales. Empieza gratis, para siempre.",
+          "Free, Standard y Premium: qué incluye cada plan de Almaceo y sus precios referenciales. Empieza gratis, para siempre.",
       },
       en: {
         href: "/en/plans",
         navLabel: "Plans",
         title: "Plans and pricing",
         description:
-          "Free, Standard and Premium: what each Almacea plan includes and its reference prices. Start free, forever.",
+          "Free, Standard and Premium: what each Almaceo plan includes and its reference prices. Start free, forever.",
       },
     },
   },
@@ -171,14 +171,14 @@ export const pages: Page[] = [
         navLabel: "Preguntas frecuentes",
         title: "Preguntas frecuentes",
         description:
-          "Respuestas sobre Almacea: uso sin internet, precio, dónde quedan tus datos, compatibilidad e idioma de la app.",
+          "Respuestas sobre Almaceo: uso sin internet, precio, dónde quedan tus datos, compatibilidad e idioma de la app.",
       },
       en: {
         href: "/en/faq",
         navLabel: "FAQ",
         title: "Frequently asked questions",
         description:
-          "Answers about Almacea: using it without internet, pricing, where your data is kept, compatibility and app language.",
+          "Answers about Almaceo: using it without internet, pricing, where your data is kept, compatibility and app language.",
       },
     },
   },
@@ -193,13 +193,13 @@ export const pages: Page[] = [
         href: "/ayuda",
         navLabel: "Ayuda",
         title: "Ayuda",
-        description: "Guías paso a paso para empezar con Almacea y sacarle provecho en tu bodega.",
+        description: "Guías paso a paso para empezar con Almaceo y sacarle provecho en tu bodega.",
       },
       en: {
         href: "/en/help",
         navLabel: "Help",
         title: "Help",
-        description: "Step-by-step guides to get started with Almacea and make the most of it in your warehouse.",
+        description: "Step-by-step guides to get started with Almaceo and make the most of it in your warehouse.",
       },
     },
   },
@@ -213,13 +213,13 @@ export const pages: Page[] = [
         href: "/contacto",
         navLabel: "Contacto",
         title: "Contacto",
-        description: "Déjanos tus datos y te contactamos, o escríbenos directo por WhatsApp para conversar sobre Almacea.",
+        description: "Déjanos tus datos y te contactamos, o escríbenos directo por WhatsApp para conversar sobre Almaceo.",
       },
       en: {
         href: "/en/contact",
         navLabel: "Contact",
         title: "Contact",
-        description: "Leave us your details and we'll contact you, or message us directly on WhatsApp to talk about Almacea.",
+        description: "Leave us your details and we'll contact you, or message us directly on WhatsApp to talk about Almaceo.",
       },
     },
   },
@@ -232,13 +232,13 @@ export const pages: Page[] = [
         href: "/descargar",
         navLabel: "Descargar",
         title: "Descargar",
-        description: "Descarga Almacea gratis en Google Play. Solo necesitas un celular Android.",
+        description: "Descarga Almaceo gratis en Google Play. Solo necesitas un celular Android.",
       },
       en: {
         href: "/en/download",
         navLabel: "Download",
         title: "Download",
-        description: "Download Almacea for free on Google Play. All you need is an Android phone.",
+        description: "Download Almaceo for free on Google Play. All you need is an Android phone.",
       },
     },
   },
@@ -252,14 +252,14 @@ export const pages: Page[] = [
         navLabel: "Sé partner",
         title: "Sé partner",
         description:
-          "¿Eres contador o asesoras pymes? Recomienda Almacea a tus clientes y conversemos por WhatsApp.",
+          "¿Eres contador o asesoras pymes? Recomienda Almaceo a tus clientes y conversemos por WhatsApp.",
       },
       en: {
         href: "/en/partner",
         navLabel: "Become a partner",
         title: "Become a partner",
         description:
-          "Are you an accountant or do you advise small businesses? Recommend Almacea to your clients and let's talk on WhatsApp.",
+          "Are you an accountant or do you advise small businesses? Recommend Almaceo to your clients and let's talk on WhatsApp.",
       },
     },
   },
@@ -273,13 +273,13 @@ export const pages: Page[] = [
         href: "/privacidad",
         navLabel: "Privacidad",
         title: "Política de privacidad",
-        description: "Política de privacidad de Almacea.",
+        description: "Política de privacidad de Almaceo.",
       },
       en: {
         href: "/en/privacy",
         navLabel: "Privacy",
         title: "Privacy policy",
-        description: "Almacea privacy policy.",
+        description: "Almaceo privacy policy.",
       },
     },
   },
@@ -289,8 +289,8 @@ export const pages: Page[] = [
 /* Textos comunes por idioma                                           */
 /* ------------------------------------------------------------------ */
 
-// Wordmark en dos tonos: "ALMA" en cian y "CEA" en naranja (spec 011); igual en ambos idiomas.
-const brand = { wordmark: { first: "ALMA", second: "CEA", accessibleName: BRAND_NAME } };
+// Wordmark en dos tonos: "ALMA" en cian y "CEO" en naranja (spec 012); igual en ambos idiomas.
+const brand = { wordmark: { first: "ALMA", second: "CEO", accessibleName: BRAND_NAME } };
 
 const ctaPrincipalEs: Cta = { label: "Pruébala gratis", href: URLS.googlePlay };
 const ctaPrincipalEn: Cta = { label: "Try it free", href: URLS.googlePlay };
@@ -306,7 +306,7 @@ const uiEs = {
   a11y: {
     newTab: "(se abre en una pestaña nueva)",
     step: "Paso",
-    home: "Almacea, ir al inicio",
+    home: "Almaceo, ir al inicio",
     skip: "Saltar al contenido",
     themeToggle: "Modo oscuro",
     mainNav: "Navegación principal",
@@ -319,9 +319,9 @@ const uiEs = {
     login: { label: "Ingresar", href: URLS.webAppLogin } satisfies Cta,
   },
   footer: {
-    navLabel: "Enlaces de Almacea",
+    navLabel: "Enlaces de Almaceo",
     tagline: "Control de inventario para pymes chilenas.",
-    byline: "Almacea by chileapps.cl",
+    byline: "Almaceo by chileapps.cl",
     pagesTitle: "Sitio",
     moreTitle: "Contacto y cuenta",
     privacyLabel: "Política de privacidad",
@@ -333,7 +333,7 @@ const uiEs = {
     title: "No encontramos esta página",
     body: "Puede que la dirección esté mal escrita o que la página ya no exista.",
     home: "Ir al inicio",
-    download: "Descargar Almacea",
+    download: "Descargar Almaceo",
   },
   languageSwitch: {
     label: "Idioma",
@@ -360,7 +360,7 @@ export const ui: Localized<typeof uiEs> = {
     a11y: {
       newTab: "(opens in a new tab)",
       step: "Step",
-      home: "Almacea, go to home page",
+      home: "Almaceo, go to home page",
       skip: "Skip to content",
       themeToggle: "Dark mode",
       mainNav: "Main navigation",
@@ -372,9 +372,9 @@ export const ui: Localized<typeof uiEs> = {
       login: { label: "Log in", href: URLS.webAppLogin },
     },
     footer: {
-      navLabel: "Almacea links",
+      navLabel: "Almaceo links",
       tagline: "Inventory control for small businesses.",
-      byline: "Almacea by chileapps.cl",
+      byline: "Almaceo by chileapps.cl",
       pagesTitle: "Site",
       moreTitle: "Contact and account",
       privacyLabel: "Privacy policy",
@@ -386,7 +386,7 @@ export const ui: Localized<typeof uiEs> = {
       title: "We couldn't find this page",
       body: "The address may be mistyped, or the page may no longer exist.",
       home: "Go to home page",
-      download: "Download Almacea",
+      download: "Download Almaceo",
     },
     languageSwitch: {
       label: "Language",

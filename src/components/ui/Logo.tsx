@@ -7,8 +7,8 @@ type LogoProps = {
 
 /**
  * Logo de marca: ícono de la app sobre su tile oscuro (#0D1519, en ambos temas, como en el
- * teléfono) + wordmark "STORE"/"FLOW" en texto real.
- * El wordmark visible es aria-hidden y se anuncia "Almacea" para que el lector no deletree.
+ * teléfono) + wordmark "ALMA"/"CEO" en texto real.
+ * El wordmark visible es aria-hidden y se anuncia "Almaceo" para que el lector no deletree.
  */
 export function Logo({ size = "header" }: LogoProps) {
   // El wordmark es igual en ambos idiomas
@@ -17,7 +17,7 @@ export function Logo({ size = "header" }: LogoProps) {
   // Header: ícono 32/36px y texto 20/24px (móvil / ≥640px), según FR-003
   const tile = size === "header" ? "size-8 sm:size-9" : "size-8";
   // Bajo 400 px el encabezado no alcanza para marca + CTA + menú: queda solo el ícono de la app
-  // (el nombre accesible "Almacea" sigue presente)
+  // (el nombre accesible "Almaceo" sigue presente)
   const text = size === "header" ? "hidden min-[400px]:inline text-xl sm:text-2xl" : "text-xl";
 
   return (

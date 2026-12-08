@@ -84,7 +84,7 @@ export function guideMetadata(key: GuideKey, locale: Locale): Metadata {
 
 /**
  * Metadata base de cada layout raíz: dirección del sitio (para URLs absolutas de canonical,
- * hreflang y OG) y plantilla de título "Página · Almacea" (research R5).
+ * hreflang y OG) y plantilla de título "Página · Almaceo" (research R5).
  */
 export function layoutMetadata(locale: Locale): Metadata {
   return {

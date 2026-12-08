@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 32 44 44" role="img" aria-label="Almacea">
-  <!-- Ícono original de la app Almacea (ic_launcher_foreground.xml), recortado a los 4 bloques -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 32 44 44" role="img" aria-label="Almaceo">
+  <!-- Ícono original de la app Almaceo (ic_launcher_foreground.xml), recortado a los 4 bloques -->
   <path fill="#2EC6DA" d="M34.5,32 L58,32 A2.5,2.5 0 0 1 60.5,34.5 L60.5,42.5 A2.5,2.5 0 0 1 58,45 L34.5,45 A2.5,2.5 0 0 1 32,42.5 L32,34.5 A2.5,2.5 0 0 1 34.5,32 Z"/>
   <path fill="#2EC6DA" d="M34.5,47.5 L42.5,47.5 A2.5,2.5 0 0 1 45,50 L45,58 A2.5,2.5 0 0 1 42.5,60.5 L34.5,60.5 A2.5,2.5 0 0 1 32,58 L32,50 A2.5,2.5 0 0 1 34.5,47.5 Z"/>
   <path fill="#F0921E" d="M65.5,47.5 L73.5,47.5 A2.5,2.5 0 0 1 76,50 L76,58 A2.5,2.5 0 0 1 73.5,60.5 L65.5,60.5 A2.5,2.5 0 0 1 63,58 L63,50 A2.5,2.5 0 0 1 65.5,47.5 Z"/>

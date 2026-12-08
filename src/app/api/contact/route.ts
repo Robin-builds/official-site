@@ -1,5 +1,5 @@
 /**
- * POST /api/contact: recibe el formulario de Contacto y lo envía por correo a Almacea con
+ * POST /api/contact: recibe el formulario de Contacto y lo envía por correo a Almaceo con
  * Resend (spec 006, excepción "Contacto" del Principio IV, constitución 4.0.0).
  *
  * No guarda nada: valida, arma un correo de texto plano y lo entrega a Resend.
