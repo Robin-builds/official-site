@@ -7,8 +7,9 @@ import { PlansGrid } from "@/components/sections/PlansGrid";
 import { Container } from "@/components/ui/Container";
 
 /**
- * Planes (spec 009): encabezado sin CTA y el apartado de planes. El `id="planes"` es el ancla
- * de FR-020 (`/planes#planes`).
+ * Planes (specs 009 y 013): encabezado sin CTA y el apartado de planes. El `id="planes"` es el
+ * ancla de FR-020 de la 009 (`/planes#planes`). Desde la 013 los precios son finales: sin aviso
+ * de precios provisorios ni bloque de prueba (FR-005, FR-016).
  */
 export function PlansPage({ locale }: { locale: Locale }) {
   const c = planes[locale];
@@ -29,17 +30,6 @@ export function PlansPage({ locale }: { locale: Locale }) {
       <section id="planes" aria-label={c.header.title} className="scroll-mt-24 bg-canvas py-section">
         <Container>
           <PlansGrid locale={locale} />
-          {/* Aviso obligatorio junto a los montos (Principio I, FR-018) */}
-          <p className="mt-6 text-sm text-fg-2">{c.referenceNote}</p>
-
-          {/* Prueba de 14 días: hoy no existe en la app, por eso va marcada "Próximamente" (FR-009) */}
-          <div className="mt-12 rounded-card border border-card-line bg-surface-2 p-6 sm:p-8">
-            <p className="inline-block rounded-full border border-line px-2.5 py-0.5 text-sm font-semibold text-fg">
-              {c.soon}
-            </p>
-            <h2 className="mt-3 text-xl font-bold tracking-tight text-fg sm:text-2xl">{c.trial.title}</h2>
-            <p className="mt-2 max-w-3xl text-fg-2">{c.trial.body}</p>
-          </div>
         </Container>
       </section>
     </>

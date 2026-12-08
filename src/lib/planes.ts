@@ -7,7 +7,7 @@ import { planes, plans } from "@/content/planes";
 import type { Period, PlanId } from "@/content/planes";
 import type { Locale } from "@/content/types";
 import { isEmail } from "@/lib/contact";
-import { formatCLP, priceFor } from "@/lib/pricing";
+import { formatCLP, founderOffer, priceFor } from "@/lib/pricing";
 
 export type PaidPlanId = Exclude<PlanId, "free">;
 export type IntentData = { plan: PaidPlanId; period: Period; email: string; whatsapp: string };
@@ -81,7 +81,7 @@ export function readOrigin(): Origin {
   return sanitizeOrigin(raw);
 }
 
-/** Precio con unidad e impuesto, en el idioma pedido: "$99.900/año + IVA". */
+/** Precio con unidad e impuesto, en el idioma pedido: "$119.900/año IVA incluido". */
 export function priceLabel(plan: PaidPlanId, period: Period, locale: Locale): string {
   const c = planes[locale].price;
   const monthly = plans.find((p) => p.id === plan)?.monthlyPrice ?? 0;
@@ -106,7 +106,8 @@ export function buildIntentEmail({
 }): { subject: string; text: string } {
   const c = planes.es;
   const l = c.email.labels;
-  const planName = plans.find((p) => p.id === data.plan)?.name ?? data.plan;
+  const plan = plans.find((p) => p.id === data.plan);
+  const planName = plan?.name ?? data.plan;
   const periodName = c.periods[data.period];
   const originText = ORIGIN_KEYS.filter((k) => origin[k])
     .map((k) => `${k}=${origin[k]}`)
@@ -116,6 +117,8 @@ export function buildIntentEmail({
     [l.plan, planName],
     [l.period, periodName],
     [l.price, priceLabel(data.plan, data.period, "es")],
+    // FR-021: el owner lleva la cuenta de los 100 Fundadores con esta línea; vacía se omite
+    [l.founder, plan && founderOffer(plan, c) ? c.email.yes : ""],
     [l.email, data.email.trim()],
     [l.whatsapp, data.whatsapp.trim()],
     [l.date, receivedAt.toLocaleString("es-CL", { timeZone: "America/Santiago" })],

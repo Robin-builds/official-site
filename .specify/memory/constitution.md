@@ -1,5 +1,24 @@
 <!--
 Sync Impact Report
+- Versión: 5.0.2 → 6.0.0 (MAJOR: se redefine la excepción "Planes" del Principio I, spec
+  013-planes-fundador, sesión 2026-12-07)
+- Principios modificados:
+  - I. Veracidad del contenido: la página Planes pasa de montos referenciales a precios finales con
+    IVA incluido. Se elimina la exigencia del aviso "Precios referenciales, pueden cambiar" y la
+    prohibición de decir que hoy se puede contratar un plan pago (el pago lo gestiona el owner fuera
+    de la app). Las condiciones comerciales (p. ej. la oferta Fundador) MUST ser compromisos vigentes
+    y retirarse cuando dejen de estarlo. Se mantienen "Próximamente" para funciones que no existen y
+    la prohibición de montos fuera de Planes.
+- Principios sin cambios: II (conversión de Planes = botón del plan recomendado que abre el
+  formulario de intención) y IV (ruta del formulario de intención).
+- Plantillas: sin cambios (leen la constitución en tiempo de ejecución).
+- Impacto en specs existentes: 009-planes-pricing (aviso referencial, convención "+ IVA", bloque de
+  prueba de 14 días y su verificador planes-check.mjs) queda reemplazada en esos puntos por
+  013-planes-fundador. La FAQ "Precio" (src/content/preguntas.ts) debe dejar de decir que los planes
+  pagados "vienen pronto".
+- TODOs: ninguno
+
+Sync Impact Report anterior
 - Versión: 5.0.1 → 5.0.2 (PATCH: cambio de nombre del producto, spec 012-rebrand-almaceo, sesión
   2026-12-07)
 - Cambios: el producto pasa de "Almacea" a "Almaceo" en el título y en el Principio II (Contacto).
@@ -115,11 +134,13 @@ Sync Impact Report anterior
   referencia de funcionalidades. Una afirmación que no esté en la guía MUST verificarse contra la
   app publicada antes de publicarse. Si la guía y la app difieren, manda la app.
 - MUST NOT incluir métricas de tracción, testimonios, logos de clientes, sellos de prensa ni precios
-  que no sean reales y verificables, salvo la excepción de la página "Planes" descrita abajo.
-- Excepción "Planes": solo la página Planes puede mostrar montos referenciales de los planes. MUST
-  mostrar, cerca de los precios, el aviso "Precios referenciales, pueden cambiar", y MUST marcar como
-  "Próximamente" toda función de un plan que hoy no exista en la app publicada. MUST NOT decir ni
-  insinuar que hoy se puede pagar o contratar un plan pago. Ninguna otra página MUST mostrar montos.
+  que no sean reales y verificables.
+- Excepción "Planes": solo la página Planes puede mostrar montos, y MUST ser los precios finales que
+  el owner cobra hoy por cada plan, con el IVA incluido y dicho junto al precio. No requiere aviso de
+  precios referenciales. Puede decir que los planes pagados se contratan hoy (el pago lo gestiona el
+  owner). Las condiciones comerciales que muestre (ofertas, cupos, beneficios) MUST ser compromisos
+  vigentes del owner y MUST retirarse cuando dejen de estarlo. MUST marcar como "Próximamente" toda
+  función de un plan que hoy no exista en la app publicada. Ninguna otra página MUST mostrar montos.
 - La sección de testimonios MUST renderizarse solo si el array `testimonios` contiene datos reales.
 - Funcionalidades fuera de alcance (órdenes de compra, facturación/boletas/DTE/SII, iPhone, alertas
   por WhatsApp, importación desde Excel, integraciones, precios con montos fuera de la página
@@ -277,4 +298,4 @@ que nombra distinto lo que ve en pantalla lo confunde.
   - MINOR: se agrega un principio o sección, o se amplía materialmente una regla.
   - PATCH: aclaraciones de redacción sin cambio de significado.
 
-**Version**: 5.0.2 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-12-07
+**Version**: 6.0.0 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-12-07
