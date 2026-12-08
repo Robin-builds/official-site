@@ -309,6 +309,9 @@ SC-001.
   - **Resultado (2026-12-08)**: el owner confirmó los commits y el push de la rama.
 - [ ] T039 En la vista previa de la rama, **antes del merge** (`quickstart.md` §4; Principio VI y flujo de desarrollo de la constitución):
   - Lighthouse móvil en `/planes`: Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95. Anotar los valores en este archivo.
+    - **Resultado (2026-12-08)**, vista previa `storeflow-official-site-git-013-planes-fundador-robin-builds.vercel.app/planes` (acceso con el token OIDC de desarrollo, sin tocar la protección), 3 corridas: Performance **95 / 98 / 99**, Accessibility **98**, Best Practices 100, LCP 1,0–1,2 s, CLS 0. ✅
+    - SEO **58** en la vista previa solo por el entorno: `is-crawlable` (Vercel pone `x-robots-tag: noindex` en toda vista previa) y `robots-txt` (Lighthouse pide el robots.txt sin la cabecera y recibe el login de Vercel; el archivo real responde 200 y es válido). Sin esas dos auditorías, SEO = **100**. Referencia: producción `/planes` da SEO 100 (Performance 99, Accessibility 98). ✅
+    - Accessibility 98 y no 100 por `heading-order` (h1 → h3 de las tarjetas, sin h2): ya existe en producción, no lo trae la 013.
   - Enviar un formulario real de Standard anual y otro de Premium, y revisar en el correo las líneas "Precio mostrado" y "Oferta Fundador". Si la vista previa no tiene las variables de Resend, hacerlo en producción después del merge y anotarlo.
   - Con todo en verde, pedir confirmación para el merge a `main` (que despliega a producción).
 
