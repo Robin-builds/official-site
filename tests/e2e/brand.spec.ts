@@ -1,14 +1,20 @@
 /**
- * Rebrand a Almacea (spec 011, contracts/verification.md): SC-001 a SC-005 y SC-007.
- * Recorre lo que el sitio publica según su propio sitemap.xml (research R4), así cubre toda
+ * Marca del sitio (specs 011 y 012, contracts/verification.md): SC-001 a SC-005, SC-007, SC-008 y SC-012.
+ * Recorre lo que el sitio publica según su propio sitemap.xml (research R4 de la 011), así cubre toda
  * página y guía publicada, también las que se agreguen después.
  */
 import { expect, test, type Page } from "@playwright/test";
 import { BRAND_NAME, URLS, ui } from "@/content/site";
 import { gotoReady, setTheme } from "./fixtures";
 
-// Marca vieja armada por partes para que el escaneo de código (brand-scan) no detecte este archivo
-const OLD_BRAND = new RegExp(["st" + "ore ?fl" + "ow", "st" + "ock ?fl" + "ow"].join("|"), "i");
+// Marcas anteriores (spec 012, research R3), armadas por partes para que el escaneo de código
+// (brand-scan) no detecte este archivo
+const OLD_BRAND = new RegExp(["alm" + "acea", "st" + "ore ?fl" + "ow", "st" + "ock ?fl" + "ow"].join("|"), "i");
+
+// Valores base que esta spec no puede cambiar (data-model de la 012). Van literales a propósito:
+// si alguien cambia la constante, el test falla.
+const BASE_SITE = "https://storeflow-official-site.vercel.app";
+const BASE_GOOGLE_PLAY = "https://play.google.com/apps/testing/cl.storeflow.app";
 
 /** Rutas del sitemap servido, sin el dominio (el servidor de prueba es localhost). */
 async function sitemapPaths(page: Page): Promise<string[]> {
@@ -19,7 +25,10 @@ async function sitemapPaths(page: Page): Promise<string[]> {
   return locs.map((loc) => loc.slice(URLS.site.length) || "/");
 }
 
-test("SC-007 sitemap, robots y canonical usan la dirección del sitio", async ({ page }) => {
+test("SC-007 sitemap, robots y canonical usan la dirección del sitio, que no cambió", async ({ page }) => {
+  // FR-010: esta spec no cambia de dominio
+  expect(URLS.site).toBe(BASE_SITE);
+
   const paths = await sitemapPaths(page);
   expect(paths.length).toBeGreaterThan(0);
 
@@ -33,7 +42,7 @@ test("SC-007 sitemap, robots y canonical usan la dirección del sitio", async ({
   }
 });
 
-test("SC-001 SC-002 SC-003 SC-005 cada página publicada dice Almacea y nunca la marca vieja", async ({ page }) => {
+test("SC-001 SC-002 SC-003 SC-005 cada página publicada dice el nombre actual y nunca una marca anterior", async ({ page }) => {
   test.setTimeout(120_000);
   const paths = await sitemapPaths(page);
 
@@ -45,7 +54,7 @@ test("SC-001 SC-002 SC-003 SC-005 cada página publicada dice Almacea y nunca la
     expect(title, `${path}: título`).toContain(BRAND_NAME);
     expect(title, `${path}: título`).not.toMatch(OLD_BRAND);
 
-    // SC-002: metadata social
+    // SC-002: metadata social y descripción
     const meta = (sel: string) => page.locator(`meta[${sel}]`).first().getAttribute("content");
     expect(await meta('property="og:site_name"'), `${path}: og:site_name`).toBe(BRAND_NAME);
     for (const sel of ['property="og:title"', 'name="twitter:title"', 'property="og:image:alt"']) {
@@ -53,6 +62,7 @@ test("SC-001 SC-002 SC-003 SC-005 cada página publicada dice Almacea y nunca la
       expect(value, `${path}: ${sel}`).toContain(BRAND_NAME);
       expect(value, `${path}: ${sel}`).not.toMatch(OLD_BRAND);
     }
+    expect(await meta('name="description"'), `${path}: description`).not.toMatch(OLD_BRAND);
 
     // SC-003: texto visible, textos alternativos y nombres accesibles
     const texts = await page.evaluate(() => [
@@ -61,7 +71,7 @@ test("SC-001 SC-002 SC-003 SC-005 cada página publicada dice Almacea y nunca la
       ...[...document.querySelectorAll("[aria-label]")].map((e) => e.getAttribute("aria-label") ?? ""),
     ]);
     const hits = texts.filter((t) => OLD_BRAND.test(t));
-    expect(hits, `${path}: textos con la marca vieja`).toEqual([]);
+    expect(hits, `${path}: textos con una marca anterior`).toEqual([]);
 
     // SC-005: mensajes prellenados de WhatsApp
     const waLinks = await page.locator('a[href*="wa.me"]').evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
@@ -73,7 +83,48 @@ test("SC-001 SC-002 SC-003 SC-005 cada página publicada dice Almacea y nunca la
   }
 });
 
-test("SC-001 la 404 dice Almacea en el título", async ({ page }) => {
+test("SC-008 el botón de descarga sigue yendo a la misma ficha de Play y no nombra una marca anterior", async ({ page }) => {
+  test.setTimeout(120_000);
+  // FR-006: la dirección de Play no cambia en esta spec
+  expect(URLS.googlePlay).toBe(BASE_GOOGLE_PLAY);
+
+  const paths = await sitemapPaths(page);
+  let total = 0;
+  for (const path of paths) {
+    await page.goto(path);
+    const links = await page
+      .locator('a[href*="play.google.com"]')
+      .evaluateAll((as) => as.map((a) => ({ href: a.getAttribute("href") ?? "", text: (a as HTMLElement).innerText })));
+    total += links.length;
+    for (const { href, text } of links) {
+      expect(href, `${path}: href de descarga`).toBe(URLS.googlePlay);
+      expect(text, `${path}: texto de descarga`).not.toMatch(OLD_BRAND);
+    }
+  }
+  // El sitio tiene CTA de descarga; si no encuentra ninguno, el recorrido no está midiendo nada
+  expect(total).toBeGreaterThan(0);
+});
+
+test("SC-012 los datos estructurados, si existen, nombran el producto actual", async ({ page }) => {
+  test.setTimeout(120_000);
+  const paths = await sitemapPaths(page);
+  for (const path of paths) {
+    await page.goto(path);
+    const blocks = await page
+      .locator('script[type="application/ld+json"]')
+      .evaluateAll((ss) => ss.map((s) => s.textContent ?? ""));
+    // Hoy no hay ninguno: el test pasa sin elementos y queda para cuando se agreguen
+    for (const raw of blocks) {
+      const data: unknown = JSON.parse(raw);
+      const items = (Array.isArray(data) ? data : [data]) as Array<Record<string, unknown>>;
+      for (const item of items) {
+        if ("name" in item) expect(item.name, `${path}: JSON-LD name`).toBe(BRAND_NAME);
+      }
+    }
+  }
+});
+
+test("SC-001 la 404 dice el nombre actual en el título", async ({ page }) => {
   await page.goto("/no-existe-esta-pagina");
   const title = await page.title();
   expect(title).toContain(BRAND_NAME);
@@ -81,7 +132,7 @@ test("SC-001 la 404 dice Almacea en el título", async ({ page }) => {
 });
 
 for (const theme of ["light", "dark"] as const) {
-  test(`SC-004 wordmark ALMA + CEA en encabezado y pie (tema ${theme})`, async ({ page }) => {
+  test(`SC-004 wordmark ALMA + CEO en encabezado y pie (tema ${theme})`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await setTheme(page, theme);
     await gotoReady(page, "/");

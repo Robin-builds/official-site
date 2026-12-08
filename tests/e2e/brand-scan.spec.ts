@@ -1,6 +1,6 @@
 /**
- * Rebrand a Almacea (spec 011): SC-006. Escaneo del código, sin navegador (research R3).
- * Falla si un archivo de src/, public/, tests/, README.md o package.json nombra la marca vieja,
+ * Marca del sitio (specs 011 y 012): SC-006. Escaneo del código, sin navegador (research R3 de la 011).
+ * Falla si un archivo de src/, public/, tests/, README.md o package.json nombra una marca anterior,
  * en su contenido o en su nombre, fuera de la lista de excepciones (data-model.md).
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -10,7 +10,8 @@ import { expect, test } from "@playwright/test";
 const ROOT = process.cwd();
 
 // Armada por partes para que este archivo no se detecte a sí mismo
-const OLD_BRAND = new RegExp(["st" + "ore ?fl" + "ow", "st" + "ock ?fl" + "ow"].join("|"), "i");
+// Marcas anteriores (spec 012, research R3): la de la spec 011 y las dos originales
+const OLD_BRAND = new RegExp(["alm" + "acea", "st" + "ore ?fl" + "ow", "st" + "ock ?fl" + "ow"].join("|"), "i");
 
 /**
  * Identificadores externos que no se pueden cambiar desde este sitio (spec 011, Aclaraciones).
