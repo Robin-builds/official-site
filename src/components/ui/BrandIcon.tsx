@@ -1,6 +1,6 @@
 /**
  * Ícono original de la app: los 4 bloques de ic_launcher_foreground.xml (viewport 108),
- * recortados a la zona 32–76. Mismos paths que public/brand/almacea-icon.svg.
+ * recortados a la zona 32–76. Mismos paths que public/brand/almaceo-icon.svg.
  * Inline para no sumar una petición de red al header.
  */
 export const BRAND_ICON_VIEWBOX = "32 32 44 44";

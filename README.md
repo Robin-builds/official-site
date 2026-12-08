@@ -1,6 +1,6 @@
-# Almacea · sitio oficial
+# Almaceo · sitio oficial
 
-Sitio estático y bilingüe de Almacea (Next.js 16, App Router, Tailwind 4). Español en la raíz
+Sitio estático y bilingüe de Almaceo (Next.js 16, App Router, Tailwind 4). Español en la raíz
 (`/funcionalidades`) e inglés bajo `/en` (`/en/features`). Especificación: `specs/005-official-site/`.
 
 ## Comandos
