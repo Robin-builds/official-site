@@ -1,18 +1,18 @@
 /**
- * "PLANES" (`/planes`, `/en/plans`; spec 009-planes-pricing).
+ * "PLANES" (`/planes`, `/en/plans`; specs 009-planes-pricing y 013-planes-fundador).
  *
  * Única fuente de precios, límites, listas y textos de la página (FR-005). Cambiar un monto o un
  * límite se hace aquí y en ningún otro lugar.
  *
- * Reglas de la constitución (5.0.0) que aplican a este archivo:
- * - Principio I (veracidad): montos REFERENCIALES, solo en esta página, con el aviso
- *   `referenceNote`. Toda función que hoy no exista en la app publicada lleva `soon: true`
- *   ("Próximamente"). Nada puede insinuar que hoy se puede pagar o contratar un plan pago.
- *   El plan Free no usa "prueba" ni "trial" (FR-007).
+ * Reglas de la constitución (6.0.0) que aplican a este archivo:
+ * - Principio I (veracidad, spec 013): precios FINALES con IVA incluido, dicho junto al monto
+ *   (`price.tax`), sin aviso de precios provisorios. Las ofertas que se muestran (Fundador) son compromisos
+ *   vigentes y se apagan con una sola bandera. Toda función que hoy no exista en la app publicada
+ *   lleva `soon: true` ("Próximamente"). El plan Free no usa "prueba" ni "trial" (FR-008).
  * - Principio III: cada texto existe en español e inglés; el inglés no dice más que el español.
  * - Principio VII: español de Chile con tuteo; inglés en segunda persona; sin jerga.
  *
- * Solo usa `import type`: así `specs/009-planes-pricing/planes-check.mjs` lo importa con Node
+ * Solo usa `import type`: así `specs/013-planes-fundador/planes-check.mjs` lo importa con Node
  * sin compilar (research R9).
  *
  * Plantillas: "{plan}", "{n}", "{period}" y "{price}" se reemplazan al mostrar.
@@ -28,10 +28,11 @@ export type PlanItem = { text: string; soon?: true };
 export type Plan = {
   id: PlanId;
   name: string; // igual en ambos idiomas
-  monthlyPrice: number; // CLP sin IVA; free = 0. PLACEHOLDER: montos a confirmar por el owner
+  monthlyPrice: number; // CLP con IVA incluido; free = 0
   warehouses: number | "unlimited"; // límite principal, en bodegas (FR-004)
   recommended: boolean; // exactamente uno: standard (FR-003)
   includesFrom: PlanId | null; // la lista abre con "Todo lo de <plan>" (FR-002b)
+  founder: boolean; // oferta Fundador; solo standard (FR-011: una sola bandera)
 };
 
 export type PlanText = { tagline: string; items: PlanItem[] };
@@ -44,9 +45,9 @@ export type PlansContent = {
   includesFrom: string;
   recommended: string;
   soon: string;
-  referenceNote: string;
+  // Oferta Fundador (spec 013, FR-009/FR-010): se lee solo con founderOffer() de src/lib/pricing.ts
+  founder: { badge: string; line: string };
   cta: { free: string; paid: string };
-  trial: { title: string; body: string };
   plans: Record<PlanId, PlanText>;
   dialog: {
     title: string;
@@ -68,22 +69,37 @@ export type PlansContent = {
   // Principio III.
   email: {
     subjectPrefix: string;
-    labels: Record<"plan" | "period" | "price" | "email" | "whatsapp" | "date" | "locale" | "origin", string>;
+    labels: Record<
+      "plan" | "period" | "price" | "founder" | "email" | "whatsapp" | "date" | "locale" | "origin",
+      string
+    >;
+    yes: string; // valor de la línea "Oferta Fundador" (FR-021)
     localeNames: Record<Locale, string>;
   };
 };
 
 /** Los 3 planes, en el orden en que se muestran (FR-001). */
 export const plans: Plan[] = [
-  { id: "free", name: "Free", monthlyPrice: 0, warehouses: 1, recommended: false, includesFrom: null },
-  { id: "standard", name: "Standard", monthlyPrice: 9990, warehouses: 3, recommended: true, includesFrom: "free" },
+  { id: "free", name: "Free", monthlyPrice: 0, warehouses: 1, recommended: false, includesFrom: null, founder: false },
+  {
+    id: "standard",
+    name: "Standard",
+    monthlyPrice: 11990,
+    warehouses: 3,
+    recommended: true,
+    includesFrom: "free",
+    // El owner la apaga a mano al completar los 100 (supuesto S-3): desaparecen juntas la
+    // insignia, la línea de la tarjeta y la línea del correo
+    founder: true,
+  },
   {
     id: "premium",
     name: "Premium",
-    monthlyPrice: 19990,
+    monthlyPrice: 21990,
     warehouses: "unlimited",
     recommended: false,
     includesFrom: "standard",
+    founder: false,
   },
 ];
 
@@ -94,26 +110,27 @@ export const planes: Localized<PlansContent> = {
       subtitle: "Empieza gratis, para siempre. Cuando tu negocio crezca, elige el plan que te sirva.",
     },
     periods: { legend: "Periodicidad", monthly: "Mensual", annual: "Anual", annualSaving: "2 meses gratis" },
-    price: { perMonth: "/mes", perYear: "/año", tax: "+ IVA", freeForever: "Gratis para siempre" },
+    price: { perMonth: "/mes", perYear: "/año", tax: "IVA incluido", freeForever: "Gratis para siempre" },
     warehouses: { one: "{n} bodega", upTo: "Hasta {n} bodegas", unlimited: "Bodegas ilimitadas" },
     includesFrom: "Todo lo de {plan}",
     recommended: "Recomendado",
     soon: "Próximamente",
-    referenceNote: "Precios referenciales, pueden cambiar.",
-    cta: { free: "Empezar gratis", paid: "Quiero el plan {plan}" },
-    trial: {
-      title: "Prueba los planes pagados por 14 días",
-      body: "Usa las funciones de un plan pagado durante 14 días, sin tarjeta. Al terminar pasas al plan Free sin perder tus datos.",
+    founder: {
+      badge: "Fundador · primeros 100",
+      line: "Los primeros 100 suscriptores obtienen Premium al precio de Standard, para siempre, mientras mantengan su suscripción activa.",
     },
+    cta: { free: "Empezar gratis", paid: "Quiero el plan {plan}" },
     plans: {
       free: {
         tagline: "Para dejar el cuaderno y el Excel en una sola bodega.",
         items: [
           { text: "1 usuario" },
-          { text: "Productos" },
+          { text: "Productos ilimitados" },
           { text: "Movimientos: entradas, salidas y ajustes" },
           { text: "Alertas de stock mínimo" },
           { text: "Funciona sin internet" },
+          // Los 30 días de Standard son el período inicial de toda cuenta nueva, no una "prueba" (FR-007, FR-008)
+          { text: "Los primeros 30 días con todo lo de Standard" },
         ],
       },
       standard: {
@@ -125,8 +142,13 @@ export const planes: Localized<PlansContent> = {
         ],
       },
       premium: {
-        tagline: "Para operaciones grandes y contadores que llevan varios negocios.",
-        items: [{ text: "Varias empresas en una cuenta", soon: true }, { text: "Atención prioritaria" }],
+        tagline: "Para negocios grandes: muchas bodegas, mucho inventario y un equipo que controlar.",
+        items: [
+          // Política comercial vigente, no una función de la app: no lleva "Próximamente" (S-4, FR-014)
+          { text: "Recibe primero todas las novedades, antes que Standard" },
+          { text: "Varias empresas en una cuenta", soon: true },
+          { text: "Atención prioritaria" },
+        ],
       },
     },
     dialog: {
@@ -158,12 +180,14 @@ export const planes: Localized<PlansContent> = {
         plan: "Plan",
         period: "Periodicidad",
         price: "Precio mostrado",
+        founder: "Oferta Fundador",
         email: "Correo",
         whatsapp: "WhatsApp",
         date: "Fecha y hora",
         locale: "Idioma de la página",
         origin: "Origen",
       },
+      yes: "sí",
       localeNames: { es: "español", en: "inglés" },
     },
   },
@@ -173,26 +197,26 @@ export const planes: Localized<PlansContent> = {
       subtitle: "Start free, forever. When your business grows, choose the plan that fits.",
     },
     periods: { legend: "Billing period", monthly: "Monthly", annual: "Yearly", annualSaving: "2 months free" },
-    price: { perMonth: "/month", perYear: "/year", tax: "+ VAT", freeForever: "Free forever" },
+    price: { perMonth: "/month", perYear: "/year", tax: "VAT included", freeForever: "Free forever" },
     warehouses: { one: "{n} warehouse", upTo: "Up to {n} warehouses", unlimited: "Unlimited warehouses" },
     includesFrom: "Everything in {plan}",
     recommended: "Recommended",
     soon: "Coming soon",
-    referenceNote: "Reference prices, subject to change.",
-    cta: { free: "Start free", paid: "I want the {plan} plan" },
-    trial: {
-      title: "Try the paid plans for 14 days",
-      body: "Use the features of a paid plan for 14 days, no card needed. When it ends you move to the Free plan without losing your data.",
+    founder: {
+      badge: "Founder · first 100",
+      line: "The first 100 subscribers get Premium at the Standard price, forever, as long as their subscription stays active.",
     },
+    cta: { free: "Start free", paid: "I want the {plan} plan" },
     plans: {
       free: {
         tagline: "To leave the notebook and the spreadsheet behind in one warehouse.",
         items: [
           { text: "1 user" },
-          { text: "Products" },
+          { text: "Unlimited products" },
           { text: "Movements: stock in, stock out and adjustments" },
           { text: "Minimum stock alerts" },
           { text: "Works without internet" },
+          { text: "Your first 30 days with everything in Standard" },
         ],
       },
       standard: {
@@ -204,8 +228,12 @@ export const planes: Localized<PlansContent> = {
         ],
       },
       premium: {
-        tagline: "For large operations and accountants who handle several businesses.",
-        items: [{ text: "Several companies in one account", soon: true }, { text: "Priority support" }],
+        tagline: "For large businesses: many warehouses, lots of inventory and a team to manage.",
+        items: [
+          { text: "Get every new feature first, before Standard" },
+          { text: "Several companies in one account", soon: true },
+          { text: "Priority support" },
+        ],
       },
     },
     dialog: {
@@ -237,12 +265,14 @@ export const planes: Localized<PlansContent> = {
         plan: "Plan",
         period: "Billing period",
         price: "Price shown",
+        founder: "Founder offer",
         email: "Email",
         whatsapp: "WhatsApp",
         date: "Date and time",
         locale: "Page language",
         origin: "Source",
       },
+      yes: "yes",
       localeNames: { es: "Spanish", en: "English" },
     },
   },

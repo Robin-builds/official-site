@@ -4,8 +4,8 @@
  * Todas las preguntas de la landing, agrupadas por tema, más la del idioma de la app
  * (research R19), que existe en ambos idiomas para que el inglés no afirme más que el español.
  * - "Varias bodegas y usuarios" reescrita con los roles de la guía, sin "quién lo hizo" (R8).
- * - Precio: gratis para siempre; los planes pagados vienen pronto y sus precios referenciales
- *   están en Planes (spec 009 R11: no insinuar que hoy se pueden contratar).
+ * - Precio: gratis para siempre; los planes pagados ya están disponibles y sus precios están en
+ *   Planes (spec 013, FR-017). Sin montos aquí: la única fuente de precios es Planes.
  * - Lo que la app no hace (iPhone, boletas/facturas) se responde con honestidad (Principio I).
  */
 import { ui } from "./site";
@@ -46,7 +46,7 @@ const es = {
         {
           question: "¿Cuánto cuesta?",
           answer:
-            "Puedes empezar gratis, para siempre. Los planes pagados vienen pronto: mira sus precios referenciales en Planes.",
+            "Puedes empezar gratis, para siempre. Los planes pagados ya están disponibles: mira sus precios en Planes.",
           page: "plans",
         },
       ],
@@ -128,7 +128,7 @@ export const preguntas: Localized<PreguntasContent> = {
           {
             question: "How much does it cost?",
             answer:
-              "You can start for free, forever. Paid plans are coming soon: see their reference prices on Plans.",
+              "You can start free, forever. Paid plans are available now: see their prices in Plans.",
             page: "plans",
           },
         ],

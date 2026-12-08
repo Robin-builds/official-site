@@ -149,14 +149,14 @@ export const pages: Page[] = [
         navLabel: "Planes",
         title: "Planes y precios",
         description:
-          "Free, Standard y Premium: qué incluye cada plan de Almaceo y sus precios referenciales. Empieza gratis, para siempre.",
+          "Free, Standard y Premium: qué incluye cada plan de Almaceo y sus precios. Empieza gratis, para siempre.",
       },
       en: {
         href: "/en/plans",
         navLabel: "Plans",
         title: "Plans and pricing",
         description:
-          "Free, Standard and Premium: what each Almaceo plan includes and its reference prices. Start free, forever.",
+          "Free, Standard and Premium: what each Almaceo plan includes and its prices. Start free, forever.",
       },
     },
   },
