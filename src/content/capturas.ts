@@ -18,64 +18,64 @@ export const capturas: Localized<Record<CapturaKey, Screenshot>> = {
   es: {
     inicio: {
       src: "/screens/inicio.png",
-      alt: "Pantalla de inicio de Almacea de la Bodega Principal, con productos bajo stock mínimo, productos, bodegas, historial y usuarios",
+      alt: "Pantalla de inicio de Almaceo de la Bodega Principal, con productos bajo stock mínimo, productos, bodegas, historial y usuarios",
       ...size,
     },
     bodega: {
       src: "/screens/bodega.png",
-      alt: "Lista de bodegas de una empresa en Almacea, con su ciudad y la bodega activa marcada",
+      alt: "Lista de bodegas de una empresa en Almaceo, con su ciudad y la bodega activa marcada",
       ...size,
     },
     escanear: {
       src: "/screens/escanear.png",
-      alt: "Escáner de Almacea leyendo con la cámara del celular el código de barras de una caja de producto",
+      alt: "Escáner de Almaceo leyendo con la cámara del celular el código de barras de una caja de producto",
       ...size,
     },
     movimiento: {
       src: "/screens/movimiento.png",
-      alt: "Diálogo de Almacea para registrar la salida de 12 unidades de un producto, con 151 disponibles y razón «Despacho a local»",
+      alt: "Diálogo de Almaceo para registrar la salida de 12 unidades de un producto, con 151 disponibles y razón «Despacho a local»",
       ...size,
     },
     alertaStock: {
       src: "/screens/alerta-stock.png",
-      alt: "Alertas de Almacea con productos bajo stock mínimo, su stock actual y su mínimo",
+      alt: "Alertas de Almaceo con productos bajo stock mínimo, su stock actual y su mínimo",
       ...size,
     },
     historial: {
       src: "/screens/historial.png",
-      alt: "Historial de movimientos de Almacea con entradas, SKU, cantidad, motivo y fecha",
+      alt: "Historial de movimientos de Almaceo con entradas, SKU, cantidad, motivo y fecha",
       ...size,
     },
   },
   en: {
     inicio: {
       src: "/screens/inicio.png",
-      alt: "Almacea home screen for the main warehouse, showing products below minimum stock, products, warehouses, history and users (app in Spanish)",
+      alt: "Almaceo home screen for the main warehouse, showing products below minimum stock, products, warehouses, history and users (app in Spanish)",
       ...size,
     },
     bodega: {
       src: "/screens/bodega.png",
-      alt: "List of a company's warehouses in Almacea, with their city and the active warehouse marked (app in Spanish)",
+      alt: "List of a company's warehouses in Almaceo, with their city and the active warehouse marked (app in Spanish)",
       ...size,
     },
     escanear: {
       src: "/screens/escanear.png",
-      alt: "Almacea scanner reading the barcode on a product box with the phone camera",
+      alt: "Almaceo scanner reading the barcode on a product box with the phone camera",
       ...size,
     },
     movimiento: {
       src: "/screens/movimiento.png",
-      alt: "Almacea dialog to record a stock out of 12 units of a product, with 151 available and the reason “Despacho a local” (app in Spanish)",
+      alt: "Almaceo dialog to record a stock out of 12 units of a product, with 151 available and the reason “Despacho a local” (app in Spanish)",
       ...size,
     },
     alertaStock: {
       src: "/screens/alerta-stock.png",
-      alt: "Almacea alerts listing products below minimum stock, with their current stock and minimum (app in Spanish)",
+      alt: "Almaceo alerts listing products below minimum stock, with their current stock and minimum (app in Spanish)",
       ...size,
     },
     historial: {
       src: "/screens/historial.png",
-      alt: "Almacea movement history with stock ins, SKU, quantity, reason and date (app in Spanish)",
+      alt: "Almaceo movement history with stock ins, SKU, quantity, reason and date (app in Spanish)",
       ...size,
     },
   },

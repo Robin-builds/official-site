@@ -26,7 +26,7 @@ function heroScreens(locale: "es" | "en", captions: [string, string, string, str
 
 const es = {
   meta: {
-    ogImageAlt: "Almacea: controla tu stock desde el celular, aunque no haya internet",
+    ogImageAlt: "Almaceo: controla tu stock desde el celular, aunque no haya internet",
   },
 
   hero: {
@@ -34,11 +34,11 @@ const es = {
     eyebrow: "Control de inventario para pymes",
     title: "Controla tu stock desde el celular, aunque no haya internet",
     subtitle:
-      "Registra cada entrada y salida y Almacea calcula el stock solo. Sabes qué tienes y en qué bodega.",
+      "Registra cada entrada y salida y Almaceo calcula el stock solo. Sabes qué tienes y en qué bodega.",
     primary: ui.es.ctaPrincipal as Cta,
     secondary: { label: "Ver cómo funciona", href: "#como-funciona" } as Cta,
     note: "Gratis para empezar · App para Android",
-    loginLine: { text: "¿Ya usas Almacea?", link: "Ingresa a la versión web", href: URLS.webAppLogin },
+    loginLine: { text: "¿Ya usas Almaceo?", link: "Ingresa a la versión web", href: URLS.webAppLogin },
     // La primera pantalla es la imagen principal del hero (LCP) y la única visible sin JS
     screens: heroScreens("es", [
       "Ve tu bodega de un vistazo",
@@ -50,7 +50,7 @@ const es = {
     ]),
     // Textos del recorrido. {n}, {total} y {caption} se reemplazan al mostrar.
     carousel: {
-      regionLabel: "Recorrido por las pantallas de Almacea",
+      regionLabel: "Recorrido por las pantallas de Almaceo",
       roleDescription: "carrusel",
       slideRoleDescription: "pantalla",
       slideLabel: "{n} de {total}",
@@ -65,7 +65,7 @@ const es = {
 
   // Hechos verificables del producto; nunca métricas de tracción (Principio I)
   credibility: {
-    title: "Lo que puedes esperar de Almacea",
+    title: "Lo que puedes esperar de Almaceo",
     items: [
       { icon: "offline", title: "Funciona sin internet", description: "Registra en la bodega aunque no haya señal." },
       {
@@ -105,7 +105,7 @@ const es = {
   },
 
   benefits: {
-    title: "Lo que cambia con Almacea",
+    title: "Lo que cambia con Almaceo",
     intro: "Menos adivinar, más certeza sobre lo que tienes.",
     items: [
       {
@@ -154,7 +154,7 @@ const es = {
 
   // Accesos a las páginas internas (Sé partner queda fuera: solo pie, FR-010)
   shortcuts: {
-    title: "Conoce más de Almacea",
+    title: "Conoce más de Almaceo",
     items: [
       { key: "features", title: "Funcionalidades", description: "Todo lo que hace la app, agrupado por tema." },
       { key: "business", title: "Para tu negocio", description: "Minimarket, ferretería, distribuidora o bodega." },
@@ -174,7 +174,7 @@ const es = {
 
   finalCta: {
     title: "Empieza hoy a saber cuánto stock tienes",
-    subtitle: "Descarga Almacea en tu celular Android y crea tu primera bodega hoy mismo.",
+    subtitle: "Descarga Almaceo en tu celular Android y crea tu primera bodega hoy mismo.",
     cta: ui.es.ctaPrincipal as Cta,
     note: "Gratis para empezar · Disponible en Google Play",
   },
@@ -186,18 +186,18 @@ export const inicio: Localized<InicioContent> = {
   es,
   en: {
     meta: {
-      ogImageAlt: "Almacea: track your stock from your phone, even without internet",
+      ogImageAlt: "Almaceo: track your stock from your phone, even without internet",
     },
     hero: {
       id: "home",
       eyebrow: "Inventory control for small businesses",
       title: "Track your stock from your phone, even without internet",
       subtitle:
-        "Record every stock in and stock out, and Almacea calculates your stock for you. You know what you have and in which warehouse.",
+        "Record every stock in and stock out, and Almaceo calculates your stock for you. You know what you have and in which warehouse.",
       primary: ui.en.ctaPrincipal,
       secondary: { label: "See how it works", href: "#how-it-works" },
       note: "Free to start · Android app",
-      loginLine: { text: "Already using Almacea?", link: "Log in to the web version", href: URLS.webAppLogin },
+      loginLine: { text: "Already using Almaceo?", link: "Log in to the web version", href: URLS.webAppLogin },
       screens: heroScreens("en", [
         "See your warehouse at a glance",
         "Create your warehouses",
@@ -207,7 +207,7 @@ export const inicio: Localized<InicioContent> = {
         "Every movement is recorded",
       ]),
       carousel: {
-        regionLabel: "Tour of Almacea screens",
+        regionLabel: "Tour of Almaceo screens",
         roleDescription: "carousel",
         slideRoleDescription: "screen",
         slideLabel: "{n} of {total}",
@@ -219,7 +219,7 @@ export const inicio: Localized<InicioContent> = {
       screenshotPending: "Screenshot pending",
     },
     credibility: {
-      title: "What you can expect from Almacea",
+      title: "What you can expect from Almaceo",
       items: [
         { icon: "offline", title: "Works without internet", description: "Record in the warehouse even with no signal." },
         {
@@ -257,7 +257,7 @@ export const inicio: Localized<InicioContent> = {
       ],
     },
     benefits: {
-      title: "What changes with Almacea",
+      title: "What changes with Almaceo",
       intro: "Less guessing, more certainty about what you have.",
       items: [
         {
@@ -302,7 +302,7 @@ export const inicio: Localized<InicioContent> = {
       more: { label: "See all features", page: "features" },
     },
     shortcuts: {
-      title: "Learn more about Almacea",
+      title: "Learn more about Almaceo",
       items: [
         { key: "features", title: "Features", description: "Everything the app does, grouped by topic." },
         {
@@ -315,14 +315,14 @@ export const inicio: Localized<InicioContent> = {
       ],
     },
     appLanguageNote:
-      "Almacea shows in English when your phone is set to English. The screenshots on this site show the Spanish version.",
+      "Almaceo shows in English when your phone is set to English. The screenshots on this site show the Spanish version.",
     testimonials: {
       title: "What people who use it say",
       items: [],
     },
     finalCta: {
       title: "Start knowing how much stock you have today",
-      subtitle: "Download Almacea on your Android phone and create your first warehouse today.",
+      subtitle: "Download Almaceo on your Android phone and create your first warehouse today.",
       cta: ui.en.ctaPrincipal,
       note: "Free to start · Available on Google Play",
     },
