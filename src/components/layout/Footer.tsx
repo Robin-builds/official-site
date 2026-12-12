@@ -17,7 +17,7 @@ const linkClass = "inline-flex min-h-8 items-center rounded-sm text-muted-2 tran
  * Pie común (FR-004): en "Sitio", todas las páginas publicadas del idioma (incluida "Sé partner",
  * que solo está aquí, y Privacidad cuando tiene texto) salvo Contacto. En "Contacto y cuenta":
  * la página Contacto (enlace interno, spec 006 R9), Ingresar, Privacidad externa mientras no
- * haya texto propio y, abajo, chileapps.cl.
+ * haya texto propio y, abajo, la firma (texto, sin enlace).
  */
 export function Footer({ locale }: { locale: Locale }) {
   const t = ui[locale];
@@ -30,8 +30,11 @@ export function Footer({ locale }: { locale: Locale }) {
   // Externos; todos salen de URLS (Principio II)
   const external = [
     { label: t.footer.loginLabel, href: URLS.webAppLogin },
-    // Privacidad propia publicada → ya está en la lista interna (research R11)
-    ...(isPublished("privacy", locale) ? [] : [{ label: t.footer.privacyLabel, href: URLS.privacyPolicy }]),
+    // Privacidad propia publicada → ya está en la lista interna (research R11). Sin página ni
+    // política externa, no hay enlace.
+    ...(!isPublished("privacy", locale) && URLS.privacyPolicy
+      ? [{ label: t.footer.privacyLabel, href: URLS.privacyPolicy }]
+      : []),
   ];
 
   return (
@@ -87,10 +90,8 @@ export function Footer({ locale }: { locale: Locale }) {
 
       <div className="border-t border-line">
         <Container className="flex flex-col gap-2 py-6 text-sm text-muted-2 sm:flex-row sm:justify-between">
-          <a href={URLS.chileapps} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            {t.footer.byline}
-            <span className="sr-only"> {t.a11y.newTab}</span>
-          </a>
+          {/* Texto sin enlace: aún no hay sitio de la empresa que firmar */}
+          <p>{t.footer.byline}</p>
           <p>© {BUILD_YEAR}</p>
         </Container>
       </div>

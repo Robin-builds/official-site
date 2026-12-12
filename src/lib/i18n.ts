@@ -4,7 +4,7 @@
  */
 import { guias, readyGuides } from "@/content/guias";
 import { privacidad } from "@/content/privacidad";
-import { languages, pages } from "@/content/site";
+import { URLS, languages, pages } from "@/content/site";
 import type { GuideKey, Locale, Page, PageKey } from "@/content/types";
 
 export const LOCALES: Locale[] = ["es", "en"];
@@ -34,6 +34,14 @@ export function isPublished(key: PageKey, locale: Locale): boolean {
   if (!languages[locale].published) return false;
   if (key === "privacy") return privacidad[locale].text !== null;
   return getPage(key).published;
+}
+
+/**
+ * Dónde está la política de privacidad: la página propia si tiene texto, si no la externa
+ * (research R11), o null si no hay ninguna. Con null no se muestra el enlace.
+ */
+export function privacyHref(locale: Locale): string | null {
+  return isPublished("privacy", locale) ? pageHref("privacy", locale) : URLS.privacyPolicy;
 }
 
 export function guideHref(key: GuideKey, locale: Locale): string {
