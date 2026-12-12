@@ -96,7 +96,8 @@ Reglas comunes a todas las tareas de CSS (research R1, R4):
 - [X] T025 Validar quickstart #11 (DevTools → `prefers-reduced-motion: reduce`: nada sube, crece ni gira animado; colores al instante) y #12 (modo táctil: sin hover pegado tras tocar y hacer scroll)
 - [X] T026 Verificar contrastes en pantalla (quickstart #16) contra la tabla de research R7 en ambos temas, incluido el panel de Contadores con borde primario sobre canvas
 - [X] T027 Validar quickstart #19 (alto contraste de Windows: Configuración → Accesibilidad → Temas de contraste): en reposo, Beneficios, Cómo funciona y Credibilidad no deben mostrar cajas; si el borde transparente de `.card-ghost` se pinta, agregar en el bloque spec 004 de `src/app/globals.css` una regla `@media (forced-colors: active) { .card-ghost { border-color: Canvas; } }` limitada al reposo, y confirmar que textos y bordes de las tarjetas siguen legibles (caso borde "alto contraste")
-- [ ] T028 `npm run build` sin errores ni advertencias nuevas; Lighthouse móvil (quickstart #17): Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95
+- [X] T028 `npm run build` sin errores ni advertencias nuevas; Lighthouse móvil (quickstart #17): Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95
+  - _Revisión 2026-12-12 (Claude):_ `npm run build` sin errores ni advertencias. Lighthouse móvil 2026-12-12 en producción (`almaceo.cl`, claro y oscuro): `/` Performance 100, Accessibility 96 (claro) / 100 (oscuro), SEO 100.
 - [X] T029 Revisión de alcance (quickstart #18): `git diff --stat` solo toca `src/app/globals.css`, las 8 secciones listadas en plan.md y `specs/004-hover-interaction-states/`; `src/content/landing.ts`, `Hero.tsx`, `PhoneMockup.tsx` y `ScreensCarousel.tsx` sin cambios
 - [X] T030 Commit en Conventional Commits (`style: estados de hover, foco y FAQ abierta (spec 004)`) en la rama `004-hover-interaction-states`, previa confirmación del owner
 

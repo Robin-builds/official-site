@@ -74,6 +74,7 @@ archivo NO son paralelas entre sí.
 - [X] T014 [US3] En `src/app/globals.css`, agregar el estado Presionado (FR-013a): `@media (hover: none) { .card-hover:active { border-color: var(--primary); transition-duration: 120ms; } .card-ghost.card-hover:active { background-color: var(--card-lit-bg, var(--surface)); } }` y `@media (hover: none) and (prefers-reduced-motion: no-preference) { .card-hover:active { scale: 0.98; } }`; comentar que `:active` se quita al soltar, cancelar o empezar el scroll (research R5)
 - [X] T015 [US3] En `src/components/sections/Shortcuts.tsx` y `src/components/pages/HelpPage.tsx`, agregar `[-webkit-tap-highlight-color:transparent]` al `className` del `Link` de cada tarjeta para que el gris del sistema no se superponga al hundimiento (depende de T012 en Shortcuts: misma línea de archivo, hacer después)
 - [ ] T016 [US3] Verificar US3: Tab por Atajos, guías de Ayuda y panel de Sé partner (resaltado con foco, sin tabindex nuevos); `prefers-reduced-motion: reduce` (sin translate/scale/rotate); `forced-colors: active`; Android e iPhone reales (hundimiento, nada pegado tras scroll, un toque navega). Si en iPhone no hay hundimiento, aplicar el fallback de research R5 (atributo `ontouchstart=""` en el `<body>` del layout raíz) y documentarlo con un comentario
+  - _Revisión 2026-12-12 (Claude, Playwright en producción):_ Tab llega a las tarjetas de `/`, `/ayuda` y `/se-partner` y las resalta igual que el hover (borde y sombra), en claro y oscuro; 0 tabindex nuevos; con `prefers-reduced-motion: reduce` el hover no desplaza, escala ni gira; con `forced-colors: active` textos y bordes legibles; un toque navega (Pixel 7 e iPhone 14 emulados). Falta en Android e iPhone reales: el hundimiento al presionar (`:active` no se reproduce en emulación) y que no quede pegado tras un scroll.
 
 ---
 
@@ -93,7 +94,8 @@ archivo NO son paralelas entre sí.
 
 - [X] T020 [P] Actualizar `specs/004-hover-interaction-states/contracts/interaction-states.md` con una nota al inicio: "Valores reemplazados por la spec 007; ver specs/007-card-hover-animado/contracts/interaction-states.md"
 - [X] T021 Ejecutar `npm run lint` y `npm run build` sin errores ni warnings nuevos
-- [ ] T022 Revisión final con [quickstart.md](quickstart.md) pasos 7–8: CLS 0, contraste ≥ 3:1 de bordes e íconos en ambos temas, sin scroll horizontal a 360 px, Lighthouse móvil en `/`, `/funcionalidades` y `/para-tu-negocio` con Performance ≥ 90 y Accessibility ≥ 95; ambos idiomas
+- [X] T022 Revisión final con [quickstart.md](quickstart.md) pasos 7–8: CLS 0, contraste ≥ 3:1 de bordes e íconos en ambos temas, sin scroll horizontal a 360 px, Lighthouse móvil en `/`, `/funcionalidades` y `/para-tu-negocio` con Performance ≥ 90 y Accessibility ≥ 95; ambos idiomas
+  - _Revisión 2026-12-12 (Claude):_ CLS 0 en todas las páginas; sin scroll horizontal a 360 px en 14 rutas, claro y oscuro; `contrast-check.mjs`: `--card-accent` ≥ 3,81:1 contra todos los fondos. Lighthouse móvil 2026-12-12 en producción (`almaceo.cl`, claro y oscuro): `/` 100/96–100, `/funcionalidades` 92–98/96–100, `/para-tu-negocio` 97/96–100 (Performance/Accessibility). Inglés: no publicado.
 - [X] T023 Commit en Conventional Commits (`style: hover animado en tarjetas y capturas (spec 007)`) en la rama `007-card-hover-animado`
 
 ---

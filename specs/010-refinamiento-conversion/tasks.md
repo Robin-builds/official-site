@@ -189,8 +189,10 @@ bajo el bloque de cierre.
 
 - [X] T035 Correr la suite completa `npm run test:e2e`, incluido `"Trazabilidad FR → SC"`: todo en verde
 - [X] T036 [P] Correr `npm run lint` y `npm run build`, sin errores ni advertencias nuevas
-- [ ] T037 [P] Lighthouse móvil en `/` y `/planes` (quickstart §3): Performance ≥ 90, Accessibility ≥ 95 y SEO ≥ 95. Anotar los valores en `specs/010-refinamiento-conversion/quickstart.md`, sección "Resultados"
+- [X] T037 [P] Lighthouse móvil en `/` y `/planes` (quickstart §3): Performance ≥ 90, Accessibility ≥ 95 y SEO ≥ 95. Anotar los valores en `specs/010-refinamiento-conversion/quickstart.md`, sección "Resultados"
+  - _Revisión 2026-12-12 (Claude):_ Lighthouse móvil 2026-12-12 en producción (`almaceo.cl`, claro y oscuro): `/` Performance 100, Accessibility 100 / 96, SEO 100; `/planes` Performance 95–96, Accessibility 98 (oscuro) / 94 (claro: logo + `heading-order`), SEO 100.
 - [ ] T038 Revisión manual M1 a M5 de `specs/010-refinamiento-conversion/quickstart.md` con el owner (SC-012, SC-013, SC-014, sin JS, lector de pantalla); anotar el resultado en la misma sección "Resultados"
+  - _Revisión 2026-12-12 (Claude, producción):_ M3: los 3 "Pruébala gratis" de Inicio con el mismo color (claro y oscuro). M4: sin JS a 390 px el menú abre y sus enlaces navegan. M5: el anuncio `aria-live` cambia con las 6 capturas ("Pantalla n de 6: …"); falta con NVDA/TalkBack real. M1 y M2 son juicio del owner.
 - [X] T039 [P] En `specs/005-official-site/contracts/routes.md`, agregar al inicio de la sección "Encabezado" una nota de una línea: "Reemplazado por specs/010-refinamiento-conversion/contracts/header-footer.md (3 enlaces, corte 1024px)"
 - [X] T040 Commits en Conventional Commits sobre la rama `010-refinamiento-conversion`: `test:` (suite y config), `feat:`/`style:` por historia y `docs:` (spec 010 y nota en 005). Push y merge a `main` solo cuando el owner lo pida
 

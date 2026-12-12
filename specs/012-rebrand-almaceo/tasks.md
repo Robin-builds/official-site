@@ -142,6 +142,7 @@ adaptan primero y deben fallar antes del cambio de nombre.
 - [X] T026 Correr `npm run lint`, `npm run build` y `npm run test:e2e`, y dejarlos en verde.
 - [X] T027 Revisión visual (SC-004, `quickstart.md` paso 1): encabezado y pie en tema claro y oscuro, a 360, 768 y 1440 px. "ALMA" en cian y "CEO" en naranja, y bajo 400 px solo el ícono.
 - [ ] T028 Manuales, tras el merge y el deploy:
+  - _Revisión 2026-12-12 (Claude):_ SC-009: QR verificados por contenido; SC-010: OG con ALMACEO y título correcto en `/` y `/planes`; SC-013: SEO 100 en `/` y `/planes`. Falta SC-011 (correo de prueba con remitente "Almaceo sitio") y escanear los QR con un celular.
   - SC-009: escanear los QR;
   - SC-010: validador OG;
   - SC-011: correo de prueba con remitente "Almaceo sitio";

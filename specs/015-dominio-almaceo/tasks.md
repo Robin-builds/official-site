@@ -121,6 +121,7 @@ literal `https://almaceo.cl` en los tests. Los tests se escriben primero y deben
   Performance 98, Accessibility 98, Best Practices 100, SEO **100** (LCP 1,0 s, CLS 0). Referencia 013
   (T039, producción `/planes`): SEO 100. Sin baja.
 - [ ] T019 Fuera del repo (quickstart §4, owner): Search Console con TXT en Vercel DNS y envío de `https://almaceo.cl/sitemap.xml` (SC-011); Umami si filtra por dominio. Actualizar la memoria del proyecto (hosting en `almaceo.cl`, spec 015 en producción).
+  - _Revisión 2026-12-12 (Claude):_ requiere al owner (Search Console y Umami).
 
 ---
 

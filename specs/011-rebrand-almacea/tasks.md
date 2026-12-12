@@ -23,3 +23,4 @@
 - [x] T010 Constitución 5.0.0 → 5.0.1 (PATCH, nombre del producto)
 - [x] T011 `npm run lint`, `npm run build`, `npm run test:e2e` en verde
 - [ ] T012 Manuales: SC-008 (QR), SC-009 (OG tras el deploy), SC-010 (Lighthouse SEO), SC-011 (correo)
+  - _Revisión 2026-12-12 (Claude):_ SC-008 QR: contenido verificado (idénticos al comando documentado). SC-009 OG: `og:image` 1200×630 con ALMACEO en `/` y `/planes`. SC-010: SEO 100 en todas las páginas. Falta SC-011 (correo real) y escanear los QR con un celular.
