@@ -88,6 +88,9 @@ Anotar aquí el resultado y lo que se verificó del proveedor:
 - Aviso repetido: "Enviar webhook de prueba" de `invoice.paid` dos veces. Fintoc manda cada vez un
   id de evento nuevo con la misma factura de ejemplo (`inv_00000000`, `sub_00000000`). Ambos 200 y
   `pendiente_union`, sin cobros ni suscripciones nuevas. El mismo id repetido ya se probó en T022.
+- PAC: funciona. Standard mensual (19:16) con PAC → `activa` y cobro `pagado`; también fueron con
+  PAC las compras de 17:04, 17:36 y 17:41. En modo test el PAC se confirma al instante, así que el
+  estado "Pago en proceso" con demora real solo se verá en producción.
 - `success_url` y `cancel_url` son la misma página: al volver con "cancelar" se ve "Pago en
   proceso" hasta que la sesión vence, no "No se realizó el cobro" de inmediato. Pendiente de mejora,
   no bloquea.
