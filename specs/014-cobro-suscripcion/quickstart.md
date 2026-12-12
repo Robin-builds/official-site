@@ -73,8 +73,13 @@ Anotar aquí el resultado y lo que se verificó del proveedor:
   `activa` y cobro `pagado` de $11.990 y $119.900. La bandera se volvió a encender después.
 - Las preguntas de reintentos y `subscription.canceled` se responden en T047 (cobro fallido).
 - Intervalo anual aceptado (`year` o `month`×12): **`year`** (`ANNUAL_INTERVAL` no cambia) (research R4)
-- Calendario de los 5 reintentos: ______ → ¿cabe en 7 días? ______ (research R7)
-- ¿Existe `subscription.canceled`? ______ (research R6)
+- Calendario de los 5 reintentos: no se puede provocar en modo test (no hay forma de hacer fallar
+  una renovación a pedido). Queda el margen de 7 días; revisar con el primer cobro fallido real
+  (research R7). El endpoint ya está suscrito a `invoice.payment_failed` y el aviso de prueba
+  llega (200, `pendiente_union` por ser una suscripción de ejemplo). La lógica la cubre el test SQL.
+- ¿Existe `subscription.canceled`? **No.** Fintoc solo ofrece `subscription.payment_method_updated`,
+  `subscription.payment_method_update_failed` y `subscription_intent.*`. Una cancelación hecha en
+  el panel de Fintoc no avisa a la app: aplicar la baja a mano (§ 4) (research R6).
 
 ## 3. Casos de borde en modo test
 
