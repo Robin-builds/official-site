@@ -293,7 +293,7 @@ re-suscripción tras cancelación (spec US5).
 **Purpose**: confirmar lo que la documentación no dejó claro, cerrar la trazabilidad y preparar
 producción.
 
-- [ ] T046 Modo test de Fintoc, en la vista previa de la rama (quickstart § 2): las **8 combinaciones** de SC-001. Anotar en `quickstart.md`:
+- [X] T046 Modo test de Fintoc, en la vista previa de la rama (quickstart § 2): las **8 combinaciones** de SC-001. Anotar en `quickstart.md`:
   - si Fintoc acepta `interval: "year"`; si no, cambiar la constante de T027 a `month`×12;
   - el calendario real de los 5 reintentos; si supera 7 días, ajustar `billing.margen_cobro()` en una migración nueva del repo de la app y los textos que nombren el plazo;
   - si existe el evento `subscription.canceled`.

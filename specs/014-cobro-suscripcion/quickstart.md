@@ -67,6 +67,11 @@ Resultados (2026-12-12, vista previa de la rama, Almaceo-sandbox):
 Anotar aquí el resultado y lo que se verificó del proveedor:
 - Standard anual (17:12): avisos 200, suscripción `activa`, cobro `pagado` de $119.900 con
   período 12-12-2026 → 12-12-2027.
+- Premium anual (17:36): suscripción `activa`, cobro `pagado` de $219.900 por un año.
+- Con la oferta Fundador apagada (solo afecta a Standard; Premium nunca la muestra):
+  Standard mensual (17:41) y Standard anual (17:42) → `fundador_mostrado = false`, suscripción
+  `activa` y cobro `pagado` de $11.990 y $119.900. La bandera se volvió a encender después.
+- Las preguntas de reintentos y `subscription.canceled` se responden en T047 (cobro fallido).
 - Intervalo anual aceptado (`year` o `month`×12): **`year`** (`ANNUAL_INTERVAL` no cambia) (research R4)
 - Calendario de los 5 reintentos: ______ → ¿cabe en 7 días? ______ (research R7)
 - ¿Existe `subscription.canceled`? ______ (research R6)
