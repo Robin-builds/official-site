@@ -306,7 +306,7 @@ producción.
 ### Antes del merge y de producción (quickstart § 5)
 
 - [ ] T052 Con la 015 ya en `main`:
-  1. APP: aplicar la migración de billing a **Almaceo** (producción) y correr su test SQL;
+  1. ✔ (2026-12-12) APP: aplicar la migración de billing a **Almaceo** (producción) y correr su test SQL;
   2. variables de **Production** con claves live y la base de producción;
   3. webhook live → `https://almaceo.cl/api/fintoc/webhook`;
   4. `almaceo.cl` verificado en Resend y `BILLING_FROM_EMAIL` cargada.

@@ -130,6 +130,10 @@ En Git Bash, `vercel curl /api/...` necesita `MSYS_NO_PATHCONV=1`.
 ## 5. Antes de producción
 
 1. Migración aplicada a **Almaceo** (producción) desde el repo de la app.
+   Hecho 2026-12-12: `20261212120000` y `20261212200000` aplicadas y registradas; las 11 pruebas
+   SQL pasan en producción y las tablas de `billing` quedan vacías. `promover-migracion.sh` falla
+   en Windows con archivos con acentos (`:'contenido'`); se aplicó con el mismo archivo sin editar
+   y el registro entre `$mig$`, en una transacción.
 2. Variables de Production con claves **live** y la base de producción.
 3. Endpoint de webhook live en Fintoc → `https://almaceo.cl/api/fintoc/webhook`.
 4. `almaceo.cl` verificado en Resend.
