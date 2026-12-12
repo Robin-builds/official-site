@@ -298,10 +298,10 @@ producción.
   - el calendario real de los 5 reintentos; si supera 7 días, ajustar `billing.margen_cobro()` en una migración nueva del repo de la app y los textos que nombren el plazo;
   - si existe el evento `subscription.canceled`.
 - [ ] T047 Modo test: casos de borde de `quickstart.md` § 3 (PAC en proceso, cancelar en el checkout, correo ya suscrito, correo sin cuenta, cobro fallido, reintentos agotados, aviso reenviado desde el panel de Fintoc). Anotar resultados.
-- [ ] T048 [P] Revisión de copy de `src/content/cobro.ts` contra los Principios I y VII. El inglés lo revisa el owner antes de publicarse (Principio VII).
+- [X] T048 [P] Revisión de copy de `src/content/cobro.ts` contra los Principios I y VII. El inglés lo revisa el owner antes de publicarse (Principio VII).
 - [ ] T049 [P] Lighthouse móvil en la vista previa: `/planes` y `/en/plans` ≥ 90/95/95; página de retorno Accessibility ≥ 95 y Performance ≥ 80 (SC-007). Anotar en `quickstart.md`.
 - [X] T050 Suite completa: `npm run build`, `npm run lint` y `npx playwright test`, incluido `traceability.spec.ts` con la 014 y un test que liste `src/app/api/` y exija exactamente `contact`, `plan-intent`, `checkout` y `fintoc/webhook` (FR-022, Principio IV). Revisar antes que no quede un `next start` huérfano en :3100 (memoria del proyecto). En el repo de la app, `supabase/tests/billing_fintoc.sql` en verde. Criterio de salida de la constitución para specs de cobro.
-- [ ] T051 Actualizar el Sync Impact Report de `.specify/memory/constitution.md` solo si la implementación obligó a cambiar alguna regla. Si no, no se toca. Actualizar `README.md` con las variables nuevas, sin valores.
+- [X] T051 Actualizar el Sync Impact Report de `.specify/memory/constitution.md` solo si la implementación obligó a cambiar alguna regla. Si no, no se toca. Actualizar `README.md` con las variables nuevas, sin valores.
 
 ### Antes del merge y de producción (quickstart § 5)
 

@@ -85,7 +85,7 @@ export const cobro: Localized<CobroContent> = {
         charge: { monthly: "Se cobra solo cada mes. Puedes cancelar cuando quieras.", annual: "Se cobra solo cada año. Puedes cancelar cuando quieras." },
         founder: "Eres de los primeros 100: recibes Premium al precio de Standard mientras mantengas tu suscripción.",
       },
-      provider: "El pago lo procesa Fintoc con tarjeta o con cargo automático en tu cuenta bancaria. Su página puede estar en español.",
+      provider: "El pago lo procesa Fintoc con tarjeta o con cargo automático en tu cuenta bancaria.",
       submit: "Ir a pagar",
       sending: "Preparando el pago…",
       close: "Cerrar",
@@ -100,7 +100,7 @@ export const cobro: Localized<CobroContent> = {
       metaTitle: "Estado de tu pago",
       metaDescription: "Revisa si tu pago del plan de Almaceo se confirmó.",
       states: {
-        CONFIRMADO: { title: "Pago confirmado", body: "Tu plan ya está activo. Entra a la app con este correo y lo verás habilitado." },
+        CONFIRMADO: { title: "Pago confirmado", body: "Tu plan ya está activo. Entra a la app con este correo y lo verás habilitado. Si aún no tienes cuenta, créala con este mismo correo." },
         EN_PROCESO: { title: "Pago en proceso", body: "Estamos esperando la confirmación de tu banco. Esta página se actualiza sola." },
         SIN_COBRO: { title: "No se realizó el cobro", body: "No se te cobró nada. Puedes intentarlo de nuevo cuando quieras." },
       },
@@ -115,7 +115,7 @@ export const cobro: Localized<CobroContent> = {
       customer: {
         CONFIRMADO: {
           subject: "Tu plan {plan} de Almaceo está activo",
-          body: "Recibimos tu pago. Tu plan {plan} ({period}) ya está activo en la cuenta {email}.\nEntra a la app con ese correo y lo verás habilitado.\n\nMonto: {price}\nPróximo cobro: {date}\n\nPara cancelar, cambiar de plan o pedir una devolución, responde este correo.",
+          body: "Recibimos tu pago. Tu plan {plan} ({period}) ya está activo para el correo {email}.\nEntra a la app con ese correo y lo verás habilitado. Si aún no tienes cuenta, créala con ese mismo correo.\n\nMonto: {price}\nPróximo cobro: {date}\n\nPara cancelar, cambiar de plan o pedir una devolución, responde este correo.",
         },
         COBRO_FALLIDO: {
           subject: "No pudimos cobrar tu plan {plan} de Almaceo",
@@ -171,7 +171,7 @@ export const cobro: Localized<CobroContent> = {
       metaTitle: "Your payment status",
       metaDescription: "Check whether your Almaceo plan payment was confirmed.",
       states: {
-        CONFIRMADO: { title: "Payment confirmed", body: "Your plan is now active. Sign in to the app with this email and you'll see it turned on." },
+        CONFIRMADO: { title: "Payment confirmed", body: "Your plan is now active. Sign in to the app with this email and you'll see it turned on. If you don't have an account yet, create it with this same email." },
         EN_PROCESO: { title: "Payment in progress", body: "We're waiting for your bank's confirmation. This page updates by itself." },
         SIN_COBRO: { title: "No charge was made", body: "You were not charged. You can try again whenever you want." },
       },
@@ -186,7 +186,7 @@ export const cobro: Localized<CobroContent> = {
       customer: {
         CONFIRMADO: {
           subject: "Your Almaceo {plan} plan is active",
-          body: "We received your payment. Your {plan} plan ({period}) is now active in the account {email}.\nSign in to the app with that email and you'll see it turned on.\n\nAmount: {price}\nNext charge: {date}\n\nTo cancel, change plans or ask for a refund, reply to this email.",
+          body: "We received your payment. Your {plan} plan ({period}) is now active for the email {email}.\nSign in to the app with that email and you'll see it turned on. If you don't have an account yet, create it with that same email.\n\nAmount: {price}\nNext charge: {date}\n\nTo cancel, change plans or ask for a refund, reply to this email.",
         },
         COBRO_FALLIDO: {
           subject: "We couldn't charge your Almaceo {plan} plan",

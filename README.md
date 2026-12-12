@@ -47,6 +47,29 @@ npm run lint
 - La dirección vieja que Vercel asignó al proyecto redirige con 308 a `https://almaceo.cl`, con la
   misma ruta y query, por la regla `redirects` de `vercel.json`. Las vistas previas no se redirigen.
 
+## Cobro de suscripción (Fintoc)
+
+Spec: `specs/014-cobro-suscripcion/`. Rutas de servidor: `/api/checkout` (crea el pago en Fintoc) y
+`/api/fintoc/webhook` (recibe los avisos y los registra en el esquema `billing` de Supabase, cuyas
+migraciones viven en el repo de la app). Variables en Vercel, sin valores en el repo:
+
+| Variable | Para qué | Preview | Production |
+|---|---|---|---|
+| `FINTOC_SECRET_KEY` | Crear el pago y cancelar suscripciones | clave de modo test | clave live |
+| `FINTOC_WEBHOOK_SECRET` | Verificar la firma de los avisos | secreto del endpoint test | secreto del endpoint live |
+| `SUPABASE_URL` | Base de billing | Almaceo-sandbox | Almaceo |
+| `SUPABASE_SERVICE_ROLE_KEY` | Escribir en billing (solo servidor) | Almaceo-sandbox | Almaceo |
+| `RESEND_API_KEY` | Enviar correos (también el de Contacto) | sí | sí |
+| `CONTACT_TO_EMAIL` | Correos al owner (también el de Contacto) | sí | sí |
+| `BILLING_FROM_EMAIL` | Remitente de los correos de cobro (opcional; sin ella, `onboarding@resend.dev`) | opcional | dirección de `almaceo.cl` |
+
+- Las vistas previas tienen protección de Vercel: la URL del webhook de modo test debe llevar
+  `?x-vercel-protection-bypass=CÓDIGO` (sin `<` ni `>`), o Vercel responde 401.
+- En una vista previa, el pago vuelve a esa misma vista previa (`VERCEL_BRANCH_URL`, variable de
+  sistema de Vercel).
+- Solo para pruebas e2e: `FINTOC_API_BASE` (servidor simulado) y `NEXT_PUBLIC_BILLING_TEST_DISABLE`
+  (apaga combinaciones plan:periodo). No se definen en Vercel.
+
 ## Capturas
 
 Capturas reales en `public/screens/`. Variantes opcionales por convención: `x-oscuro.png` (tema
