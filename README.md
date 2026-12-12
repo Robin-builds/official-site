@@ -36,6 +36,17 @@ npm run lint
   ese idioma no existe y el pie enlaza a `URLS.privacyPolicy`.
 - `ready` de cada guía (`src/content/guias.ts`) y `published` de cada página (`site.ts`).
 
+## Dirección del sitio
+
+- El sitio vive en **https://almaceo.cl** (sin `www`; `www.almaceo.cl` redirige desde el dashboard de
+  Vercel). Spec: `specs/015-dominio-almaceo/`.
+- `URLS.site` sale de la variable `NEXT_PUBLIC_SITE_URL` (cargada solo en Production). Sin la variable
+  vale `https://almaceo.cl`; con un valor que no sea un origen `https://` el build falla. Canonical,
+  `og:url`, hreflang, `sitemap.xml` y `robots.txt` la leen.
+- El valor se fija al construir: si se cambia la variable en Vercel, hay que hacer **Redeploy**.
+- La dirección vieja que Vercel asignó al proyecto redirige con 308 a `https://almaceo.cl`, con la
+  misma ruta y query, por la regla `redirects` de `vercel.json`. Las vistas previas no se redirigen.
+
 ## Capturas
 
 Capturas reales en `public/screens/`. Variantes opcionales por convención: `x-oscuro.png` (tema
