@@ -130,6 +130,24 @@ description: "Task list for feature 009-planes-pricing"
 - [X] T024 Correr `node specs/009-planes-pricing/planes-check.mjs`, `npm run lint` y `npm run build`; corregir todo error o advertencia nueva.
 - [ ] T025 Recorrer los 17 escenarios de [quickstart.md](./quickstart.md), incluido Lighthouse móvil en `/planes` (Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95, SC-017) y contraste en ambos temas (SC-008); anotar resultados en este archivo.
   - _Revisión 2026-12-12 (Claude):_ Lighthouse móvil 2026-12-12 en producción (`almaceo.cl`, claro y oscuro) en `/planes`: Performance 95–96, SEO 100, Accessibility 98 en oscuro y 94 en claro (logo + `heading-order`). No se recorrieron los 17 escenarios. Tras `e8e2f86` (2026-12-12, producción): `/planes` Performance 99 / 91, Accessibility 100, SEO 100 en claro y oscuro. Siguen sin recorrerse los 17 escenarios.
+  - _Escenarios 2026-12-12 (Claude; producción, y build local sin Fintoc para el formulario de intención, que desde la 014 es solo el respaldo):_
+    1 ✔ `specs/013-planes-fundador/planes-check.mjs` (se movió a la 013) todo PASS, código 0; con Standard sin `recommended` o con 2 planes → FAIL, código 1.
+    2 ✔ "Planes" en menú y pie; `/planes#planes` deja el apartado a 96 px del borde.
+    3 ✔ Free → Standard → Premium; "Recomendado" solo en Standard; 1 bodega / Hasta 3 / ilimitadas; "Gratis para siempre"; "Varias empresas" solo en Premium. Cambiado por la 013: sin aviso de precios referenciales y prueba de 30 días con Standard en vez de 14 días.
+    4 ✔ Anual: Standard $119.900 y Premium $219.900 al año, IVA incluido (la 013 reemplazó los montos + IVA de la 009); "2 meses gratis"; Free $0.
+    5 ✔ con `monthlyPrice` de Standard en 12990 (build local, sin commitear) la página muestra $12.990/mes y $129.900/año.
+    6 ✔ sin scroll horizontal a 360, 768 y 1440 px; a 1440 los 3 lado a lado.
+    7 ✔ ventana de compra (producción) y de intención (local): abre con Enter con foco en el correo; Tab recorre solo la ventana (pasa por la barra del navegador, nunca por la página); Esc, "Cerrar" y el fondo la cierran y el foco vuelve al botón.
+    8 ✔ correo vacío y `hola@`: error en el correo y 0 peticiones (`/api/checkout` en producción, `/api/plan-intent` en local).
+    9 ✔ WhatsApp `123`: error y 0 peticiones; con WhatsApp vacío se envía (respuesta simulada en la prueba, sin correo).
+    10 pendiente: requiere un envío real con correo al owner.
+    11 ✔ producción: plan `free` → 400 `plan: invalid`.
+    12 ✔ producción: correo `malo` → 400 `email`; con `website: "x"` → 200 y la ruta responde antes de Resend (0 correos).
+    13 ✔ al tocar los 3 botones solo hay precargas de páginas del sitio; ninguna petición a medios de pago (el pago con Fintoc empieza recién al enviar la ventana, spec 014).
+    14 ✔ con `window.umami` simulado: 3 eventos `plan-cta` (Free `activation` mensual, Standard mensual, Premium anual; `kind` = `checkout` en producción, `intent` sin cobro). Umami real no está configurado.
+    15 ✔ sin JavaScript: precios mensuales ($11.990/mes); Standard y Premium enlazan a WhatsApp con "Hola, quiero el plan Standard (mensual)" / "Premium (mensual)"; Free a Google Play.
+    16 ✔ ver arriba (Lighthouse 100 en Accessibility y SEO, claro y oscuro).
+    17 ✔ "¿Cuánto cuesta?": "Los planes pagados ya están disponibles: mira sus precios en Planes", con enlace a `/planes`.
 - [X] T026 Revisar el copy de `src/content/planes.ts` y `src/content/preguntas.ts` contra el Principio I (5.0.0) y VII: montos solo en Planes, "Próximamente" en lo que no existe, nada que insinúe que hoy se puede pagar, tuteo, sin jerga, inglés sin decir más que el español.
 - [ ] T027 Dejar en el resumen del PR las tareas del owner fuera del repo, que bloquean la **publicación**: (1) crear el sitio en Umami Cloud y cargar `NEXT_PUBLIC_UMAMI_WEBSITE_ID` en Vercel; (2) actualizar la política de privacidad en `URLS.privacyPolicy` con el correo y WhatsApp del formulario de Planes y el conteo de clics (FR-017, research R12); (3) confirmar los montos ($9.990 y $19.990) en `src/content/planes.ts`; (4) redeploy tras cargar variables.
   - _Revisión 2026-12-12 (Claude):_ estado de las tareas del owner: (1) Umami: sin `NEXT_PUBLIC_UMAMI_WEBSITE_ID` en Vercel ni script en el sitio; (2) política de privacidad: `URLS.privacyPolicy = null`; (3) montos: confirmados en la 013 (precios finales con IVA).
