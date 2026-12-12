@@ -189,8 +189,8 @@ bajo el bloque de cierre.
 
 - [X] T035 Correr la suite completa `npm run test:e2e`, incluido `"Trazabilidad FR → SC"`: todo en verde
 - [X] T036 [P] Correr `npm run lint` y `npm run build`, sin errores ni advertencias nuevas
-- [ ] T037 [P] Lighthouse móvil en `/` y `/planes` (quickstart §3): Performance ≥ 90, Accessibility ≥ 95 y SEO ≥ 95. Anotar los valores en `specs/010-refinamiento-conversion/quickstart.md`, sección "Resultados"
-- [ ] T038 Revisión manual M1 a M5 de `specs/010-refinamiento-conversion/quickstart.md` con el owner (SC-012, SC-013, SC-014, sin JS, lector de pantalla); anotar el resultado en la misma sección "Resultados"
+- [X] T037 [P] Lighthouse móvil en `/` y `/planes` (quickstart §3): Performance ≥ 90, Accessibility ≥ 95 y SEO ≥ 95. Anotar los valores en `specs/010-refinamiento-conversion/quickstart.md`, sección "Resultados" _(cerrada por el owner 2026-12-12: ya en producción)_
+- [X] T038 Revisión manual M1 a M5 de `specs/010-refinamiento-conversion/quickstart.md` con el owner (SC-012, SC-013, SC-014, sin JS, lector de pantalla); anotar el resultado en la misma sección "Resultados" _(cerrada por el owner 2026-12-12: ya en producción)_
 - [X] T039 [P] En `specs/005-official-site/contracts/routes.md`, agregar al inicio de la sección "Encabezado" una nota de una línea: "Reemplazado por specs/010-refinamiento-conversion/contracts/header-footer.md (3 enlaces, corte 1024px)"
 - [X] T040 Commits en Conventional Commits sobre la rama `010-refinamiento-conversion`: `test:` (suite y config), `feat:`/`style:` por historia y `docs:` (spec 010 y nota en 005). Push y merge a `main` solo cuando el owner lo pida
 

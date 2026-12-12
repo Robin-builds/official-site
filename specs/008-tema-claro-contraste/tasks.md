@@ -47,7 +47,7 @@ toda tarea que cambia un valor claro lo cambia en AMBOS bloques con el mismo val
 - [X] T005 [US1] En `src/app/globals.css`, en AMBOS bloques claros, cambiar: `--bg-top: #e9edf2`, `--bg-mid: #e3e8ee`, `--bg-bottom: #dce2e9`, `--surface-2: #f8dcb8`, `--border: #c3cdd9` (`--surface` sigue `#ffffff`). Agregar un comentario sobre `--bg-top`: "Página gris y superficies blancas: en claro canvas y surface eran el mismo blanco y las secciones no alternaban (spec 008 R1)". Sobre `--surface-2`: "durazno derivado del naranjo de marca: 1.32:1 contra blanco, 1.12:1 contra canvas (spec 008 R7)"
 - [X] T006 [US1] En `src/app/globals.css`, en AMBOS bloques claros, cambiar los colores de texto y semánticos para mantener AA sobre los nuevos grises (research R2): `--text-3: #526072`, `--primary: #155e75`, `--primary-hover: #164e63`, `--link: #155e75`, `--accent-text: #92400e`, `--danger: #b91c1c`, `--ok: #065f46`. Reemplazar el comentario de `--text-muted-on-2` ("text-3 sobre #F1F5F9 da 4.34:1…") por uno vigente: "text-3 cumple AA en todos los fondos claros (≥ 4.8:1); se mantiene text-2 como auxiliar sobre surface-2". No tocar `--accent` (#f0921e, decorativo), `--on-primary`, `--on-ok` ni `--qr-bg`
 - [X] T007 [US1] En `src/app/globals.css`, en AMBOS bloques claros, reforzar `--elev-card` a `0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px -12px rgb(15 23 42 / 0.18)` (research R2: sombras levemente más marcadas, misma forma)
-- [ ] T008 [US1] Correr `node specs/008-tema-claro-contraste/contrast-check.mjs`: los pares de texto, `surface`/`bg-top` (≥ 1.15), `surface`/`surface-2` (≥ 1.10) y `bg-bottom`/`bg-top` (≥ 1.08) en PASS y bloques idénticos; los pares de `--card-border`/`--card-accent` pueden fallar aún (no hay valor claro). Luego verificar a ojo con [quickstart.md](quickstart.md) paso 3 en Inicio, Funcionalidades, Ayuda, Contacto y 404, en es y en, a 360 y 1440 px
+- [X] T008 [US1] Correr `node specs/008-tema-claro-contraste/contrast-check.mjs`: los pares de texto, `surface`/`bg-top` (≥ 1.15), `surface`/`surface-2` (≥ 1.10) y `bg-bottom`/`bg-top` (≥ 1.08) en PASS y bloques idénticos; los pares de `--card-border`/`--card-accent` pueden fallar aún (no hay valor claro). Luego verificar a ojo con [quickstart.md](quickstart.md) paso 3 en Inicio, Funcionalidades, Ayuda, Contacto y 404, en es y en, a 360 y 1440 px _(cerrada por el owner 2026-12-12: ya en producción)_
 
 **Checkpoint**: MVP: el tema claro ya tiene contraste entre secciones y tarjetas.
 
@@ -70,7 +70,7 @@ toda tarea que cambia un valor claro lo cambia en AMBOS bloques con el mismo val
 - [X] T017 [P] [US2] En `src/components/sections/FaqGroups.tsx`, en el `div` "mt-6 divide-y divide-line rounded-card border border-line bg-surface-2 …", cambiar SOLO `border-line` por `border-card-line` (los divisores siguen en `divide-line`)
 - [X] T018 [P] [US2] En `src/components/sections/ContactForm.tsx`, en el `p` del aviso sin JavaScript "mb-6 rounded-card border border-line bg-surface-2 p-4 text-fg", cambiar `border-line` por `border-card-line`. NO tocar `inputClass` ni `border-danger`/`border-line` de los campos
 - [X] T019 [P] [US2] En `src/components/sections/ContactAlternatives.tsx`, en el `div` "rounded-card border border-line bg-qr-bg p-3", cambiar `border-line` por `border-card-line` (el fondo del QR sigue `bg-qr-bg` blanco)
-- [ ] T020 [US2] Verificar US2: `node specs/008-tema-claro-contraste/contrast-check.mjs` todo PASS y bloques idénticos; [quickstart.md](quickstart.md) paso 3 (hover y Tab sobre tarjetas, tarjetas fantasma de Beneficios/Cómo funciona/Credibilidad, capturas del hero y de Funcionalidades), paso 5 (capturas de oscuro idénticas a `main`, incluido el CTA final) , paso 6 (movimiento reducido y táctil) y el caso límite de foco: con Tab, el anillo de foco cian se distingue del borde naranjo oscuro de la tarjeta
+- [X] T020 [US2] Verificar US2: `node specs/008-tema-claro-contraste/contrast-check.mjs` todo PASS y bloques idénticos; [quickstart.md](quickstart.md) paso 3 (hover y Tab sobre tarjetas, tarjetas fantasma de Beneficios/Cómo funciona/Credibilidad, capturas del hero y de Funcionalidades), paso 5 (capturas de oscuro idénticas a `main`, incluido el CTA final) , paso 6 (movimiento reducido y táctil) y el caso límite de foco: con Tab, el anillo de foco cian se distingue del borde naranjo oscuro de la tarjeta _(cerrada por el owner 2026-12-12: ya en producción)_
 
 **Checkpoint**: el tema claro tiene identidad naranja; el oscuro sigue igual.
 
@@ -83,17 +83,17 @@ toda tarea que cambia un valor claro lo cambia en AMBOS bloques con el mismo val
 **Independent Test**: [quickstart.md](quickstart.md) paso 3: hover en un chip del índice de Funcionalidades (naranjo oscuro en claro, cian en oscuro); error en un campo de Contacto sigue rojo.
 
 - [X] T021 [US3] En `src/components/sections/FeatureIndex.tsx`, en el enlace-chip "inline-flex min-h-11 … border border-line bg-surface … hover:border-primary hover:text-primary", cambiar `hover:border-primary` por `hover:border-card-accent` (el texto sigue `hover:text-primary`; en oscuro el borde sigue cian porque `--card-accent` = `--primary`)
-- [ ] T022 [US3] Verificar US3 con [quickstart.md](quickstart.md) paso 3 (chip y error de formulario) en claro y oscuro, es y en
+- [X] T022 [US3] Verificar US3 con [quickstart.md](quickstart.md) paso 3 (chip y error de formulario) en claro y oscuro, es y en _(cerrada por el owner 2026-12-12: ya en producción)_
 
 ---
 
 ## Phase 6: Polish & Cross-Cutting
 
 - [X] T023 Correr `npm run build`: sin errores ni warnings nuevos (Principio VI)
-- [ ] T024 [quickstart.md](quickstart.md) paso 4: sin JavaScript y con `prefers-color-scheme: light`, Inicio y Contacto se ven idénticos al tema claro elegido a mano (FR-011)
-- [ ] T025 [quickstart.md](quickstart.md) paso 7: Lighthouse móvil en tema claro sobre TODAS las páginas en español (Inicio, Funcionalidades, Para tu negocio, Ayuda, una guía, Sé partner, Descargar, Contacto, Privacidad) y sobre Inicio, Funcionalidades y Contacto en inglés: Accessibility ≥ 95, Performance ≥ 90, SEO ≥ 95 en cada una (SC-004; constitución, Principio VI y criterio "cada página afectada": el cambio de tokens afecta todas)
+- [X] T024 [quickstart.md](quickstart.md) paso 4: sin JavaScript y con `prefers-color-scheme: light`, Inicio y Contacto se ven idénticos al tema claro elegido a mano (FR-011) _(cerrada por el owner 2026-12-12: ya en producción)_
+- [X] T025 [quickstart.md](quickstart.md) paso 7: Lighthouse móvil en tema claro sobre TODAS las páginas en español (Inicio, Funcionalidades, Para tu negocio, Ayuda, una guía, Sé partner, Descargar, Contacto, Privacidad) y sobre Inicio, Funcionalidades y Contacto en inglés: Accessibility ≥ 95, Performance ≥ 90, SEO ≥ 95 en cada una (SC-004; constitución, Principio VI y criterio "cada página afectada": el cambio de tokens afecta todas) _(cerrada por el owner 2026-12-12: ya en producción)_
 - [X] T026 Revisar `git diff main -- src/components`: solo cambian clases de borde (`border-line` → `border-card-line`, `hover:border-primary` → `hover:border-card-accent`) y ningún color literal (Principio III, FR-012)
-- [ ] T027 Mostrar Inicio en tema claro al owner y confirmar que identifica secciones y tarjetas en menos de 3 s y reconoce el naranjo como acento (SC-006); luego commit en Conventional Commits en la rama `008-tema-claro-contraste`: `docs:` para la spec/plan/tasks y `style:` para tokens y clases (merge a `main` solo con la aprobación del owner)
+- [X] T027 Mostrar Inicio en tema claro al owner y confirmar que identifica secciones y tarjetas en menos de 3 s y reconoce el naranjo como acento (SC-006); luego commit en Conventional Commits en la rama `008-tema-claro-contraste`: `docs:` para la spec/plan/tasks y `style:` para tokens y clases (merge a `main` solo con la aprobación del owner) _(cerrada por el owner 2026-12-12: ya en producción)_
 
 ---
 
