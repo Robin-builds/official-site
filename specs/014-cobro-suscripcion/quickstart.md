@@ -73,6 +73,15 @@ Anotar aquí el resultado y lo que se verificó del proveedor:
 
 ## 3. Casos de borde en modo test
 
+**T022 (2026-12-12), avisos firmados a mano y enviados con `vercel curl` a la vista previa:**
+A = `finished` → `paid`, B = `paid` → `finished`; cada aviso enviado dos veces. Los 8 respondieron
+200. En Sandbox, ambos terminan iguales: suscripción `activa` con período hasta 12-01-2027,
+**un solo cobro** `pagado` y 4 avisos registrados (los repetidos no se guardan otra vez). En B,
+`invoice.paid` crea y activa la suscripción por el customer, y el `finished` posterior queda
+`sin_efecto`. Datos de prueba: `delivered+t022a@resend.dev` y `delivered+t022b@resend.dev`.
+Para firmar se usa el secreto del panel de Fintoc: `vercel env pull` no entrega variables cifradas.
+En Git Bash, `vercel curl /api/...` necesita `MSYS_NO_PATHCONV=1`.
+
 | Caso | Cómo | Esperado |
 |---|---|---|
 | Pago en proceso | pagar con PAC de prueba | "Pago en proceso" → cambia solo o, a los 2 min, "te avisaremos por correo" |
