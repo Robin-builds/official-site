@@ -128,7 +128,7 @@ description: "Task list for feature 009-planes-pricing"
 - [X] T022 [P] Crear `src/app/(en)/en/plans/page.tsx` (`pageMetadata("plans", "en")`, `<PlansPage locale="en" />`) y `src/app/(en)/en/plans/opengraph-image.tsx` (patrón de `src/app/(en)/en/contact/`). Queda oculta mientras `languages.en.published` sea `false` (FR-021, research R10).
 - [X] T023 Verificar con Context7 los atributos `data-website-id`, `data-auto-track` y el envío de eventos de Umami usados en `src/components/sections/PlansGrid.tsx` y `src/components/pages/PlansPage.tsx`, y corregir si difieren (constitución, restricciones técnicas).
 - [X] T024 Correr `node specs/009-planes-pricing/planes-check.mjs`, `npm run lint` y `npm run build`; corregir todo error o advertencia nueva.
-- [ ] T025 Recorrer los 17 escenarios de [quickstart.md](./quickstart.md), incluido Lighthouse móvil en `/planes` (Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95, SC-017) y contraste en ambos temas (SC-008); anotar resultados en este archivo.
+- [X] T025 Recorrer los 17 escenarios de [quickstart.md](./quickstart.md), incluido Lighthouse móvil en `/planes` (Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95, SC-017) y contraste en ambos temas (SC-008); anotar resultados en este archivo.
   - _Revisión 2026-12-12 (Claude):_ Lighthouse móvil 2026-12-12 en producción (`almaceo.cl`, claro y oscuro) en `/planes`: Performance 95–96, SEO 100, Accessibility 98 en oscuro y 94 en claro (logo + `heading-order`). No se recorrieron los 17 escenarios. Tras `e8e2f86` (2026-12-12, producción): `/planes` Performance 99 / 91, Accessibility 100, SEO 100 en claro y oscuro. Siguen sin recorrerse los 17 escenarios.
   - _Escenarios 2026-12-12 (Claude; producción, y build local sin Fintoc para el formulario de intención, que desde la 014 es solo el respaldo):_
     1 ✔ `specs/013-planes-fundador/planes-check.mjs` (se movió a la 013) todo PASS, código 0; con Standard sin `recommended` o con 2 planes → FAIL, código 1.
@@ -140,7 +140,7 @@ description: "Task list for feature 009-planes-pricing"
     7 ✔ ventana de compra (producción) y de intención (local): abre con Enter con foco en el correo; Tab recorre solo la ventana (pasa por la barra del navegador, nunca por la página); Esc, "Cerrar" y el fondo la cierran y el foco vuelve al botón.
     8 ✔ correo vacío y `hola@`: error en el correo y 0 peticiones (`/api/checkout` en producción, `/api/plan-intent` en local).
     9 ✔ WhatsApp `123`: error y 0 peticiones; con WhatsApp vacío se envía (respuesta simulada en la prueba, sin correo).
-    10 pendiente: requiere un envío real con correo al owner.
+    10 ✔ envío real a producción (Standard, Anual, `utm_source: prueba`) 2026-12-12 20:53 → 200; el owner confirmó 1 correo con plan, precio $119.900/año IVA incluido, correo, fecha y hora, idioma y `utm_source`.
     11 ✔ producción: plan `free` → 400 `plan: invalid`.
     12 ✔ producción: correo `malo` → 400 `email`; con `website: "x"` → 200 y la ruta responde antes de Resend (0 correos).
     13 ✔ al tocar los 3 botones solo hay precargas de páginas del sitio; ninguna petición a medios de pago (el pago con Fintoc empieza recién al enviar la ventana, spec 014).
