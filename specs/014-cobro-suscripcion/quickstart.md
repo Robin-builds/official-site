@@ -54,6 +54,16 @@ Para cada combinación Standard/Premium × mensual/anual, con la bandera Fundado
 6. Antes del caso siguiente, liberar la cuenta: cancelar la suscripción en el panel de Fintoc o
    seguir el paso 4 de abajo.
 
+Resultados (2026-12-12, vista previa de la rama, Almaceo-sandbox):
+- Standard mensual (16:55): avisos 200, pero `finished` e `invoice.paid` llegaron en paralelo y
+  el segundo se tomó como duplicado (cobro `duplicado`, suscripción cancelada en Fintoc).
+  Corregido en el repo de la app, migración `20261212200000_billing_carrera_mismo_intento.sql`
+  (commit `a2bc454`), con su caso en `supabase/tests/billing_fintoc.sql`.
+- Premium mensual (17:04), ya con el arreglo: avisos 200 en paralelo, suscripción `activa`,
+  cobro `pagado`, sin cancelación en Fintoc. Correo sin cuenta → `SIN_CUENTA`.
+- Nota de configuración: el webhook de Preview necesita `?x-vercel-protection-bypass=<código>` en
+  la URL (sin los signos `<` `>`), o Vercel responde 401 "Protected by Vercel Authentication".
+
 Anotar aquí el resultado y lo que se verificó del proveedor:
 - Intervalo anual aceptado (`year` o `month`×12): ______ (research R4)
 - Calendario de los 5 reintentos: ______ → ¿cabe en 7 días? ______ (research R7)
