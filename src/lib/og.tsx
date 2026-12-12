@@ -92,3 +92,8 @@ export function guideOgImage(slug: string, locale: Locale) {
   const title = guide ? guide.locales[locale].title : getPage("help").locales[locale].title;
   return renderOgImage({ title, note: ui[locale].ogNote });
 }
+
+/** Imagen para compartir de la página de retorno del cobro (spec 014). */
+export function paymentOgImage(title: string, locale: Locale) {
+  return renderOgImage({ title, note: ui[locale].ogNote });
+}

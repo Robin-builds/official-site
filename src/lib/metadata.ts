@@ -93,3 +93,21 @@ export function layoutMetadata(locale: Locale): Metadata {
     description: getPage("home").locales[locale].description,
   };
 }
+
+/**
+ * Página de retorno del cobro (spec 014, FR-009): no está en el registro de páginas (queda fuera
+ * del sitemap y del menú) y no se indexa. Mantiene título, descripción, hreflang y OG (Principio VI).
+ */
+export function paymentReturnMetadata(locale: Locale, title: string, description: string): Metadata {
+  return {
+    ...build({
+      locale,
+      title,
+      description,
+      hrefs: URLS.paymentReturn,
+      spanishExists: true,
+      englishExists: languages.en.published,
+    }),
+    robots: { index: false, follow: false },
+  };
+}

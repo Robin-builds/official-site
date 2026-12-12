@@ -7,7 +7,9 @@ import { URLS, ui, whatsappLink } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { buttonClasses } from "@/components/ui/Button";
 import { PlanCard } from "@/components/sections/PlanCard";
+import { PlanCheckoutDialog } from "@/components/sections/PlanCheckoutDialog";
 import { PlanIntentDialog } from "@/components/sections/PlanIntentDialog";
+import { billingActive } from "@/lib/billing-plans";
 import type { PaidPlanId } from "@/lib/planes";
 import { fillTemplate } from "@/lib/text";
 
@@ -19,6 +21,10 @@ import { fillTemplate } from "@/lib/text";
  * El script de Umami se carga solo en esta página con data-auto-track="false", que apaga TODO su
  * seguimiento automático (páginas y también los atributos data-umami-event, según su
  * documentación); por eso el clic se envía a mano. Sin datos personales.
+ *
+ * Cobro (spec 014, FR-001, FR-035): si el sitio tiene el cobro configurado (`billing`) y la
+ * combinación plan × periodicidad tiene cobro activo, el botón abre la contratación (kind
+ * "checkout"); si no, el formulario de intención (kind "intent"), como antes.
  */
 
 // Función del tracker de Umami (docs: tracker-functions). No existe si el script no cargó.
@@ -39,17 +45,17 @@ const useHydrated = () =>
 
 const PERIODS: Period[] = ["monthly", "annual"];
 
-export function PlansGrid({ locale }: { locale: Locale }) {
+export function PlansGrid({ locale, billing }: { locale: Locale; billing: boolean }) {
   const c = planes[locale];
   const hydrated = useHydrated();
   const [period, setPeriod] = useState<Period>("monthly"); // Mensual por defecto (FR-008)
-  const [open, setOpen] = useState<{ plan: PaidPlanId; period: Period } | null>(null);
+  const [open, setOpen] = useState<{ plan: PaidPlanId; period: Period; checkout: boolean } | null>(null);
   // Botón que abrió la ventana: recibe el foco al cerrarla (FR-011)
   const opener = useRef<HTMLButtonElement | null>(null);
 
   // Evento plan-cta (contracts/events.md); `period` es el visible al tocar. Si el script no cargó
   // (sin variable, bloqueador) no pasa nada y el botón funciona igual.
-  const track = (plan: string, kind: "intent" | "activation") => {
+  const track = (plan: string, kind: "intent" | "activation" | "checkout") => {
     try {
       window.umami?.track("plan-cta", { plan, period, kind, lang: locale });
     } catch {
@@ -129,9 +135,10 @@ export function PlansGrid({ locale }: { locale: Locale }) {
                 type="button"
                 className={classes}
                 onClick={(e) => {
-                  track(id, "intent");
+                  const checkout = billing && billingActive(id, period);
+                  track(id, checkout ? "checkout" : "intent");
                   opener.current = e.currentTarget;
-                  setOpen({ plan: id, period });
+                  setOpen({ plan: id, period, checkout });
                 }}
               >
                 {label}
@@ -145,7 +152,20 @@ export function PlansGrid({ locale }: { locale: Locale }) {
         })}
       </div>
 
-      {open && (
+      {open?.checkout && (
+        <PlanCheckoutDialog
+          plan={open.plan}
+          period={open.period}
+          locale={locale}
+          onClose={() => {
+            setOpen(null);
+            opener.current?.focus();
+          }}
+          // Cobro no disponible: misma elección, ahora en el formulario de intención (FR-008)
+          onFallback={() => setOpen({ ...open, checkout: false })}
+        />
+      )}
+      {open && !open.checkout && (
         <PlanIntentDialog
           plan={open.plan}
           period={open.period}

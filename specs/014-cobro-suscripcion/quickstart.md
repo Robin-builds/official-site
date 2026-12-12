@@ -7,6 +7,9 @@ Guía de validación de punta a punta. Contratos: [routes.md](contracts/routes.m
 
 1. **Base**: migración de billing aplicada a **Almaceo-sandbox** desde el repo de la app
    (research R2). Su test SQL termina en `OK billing_fintoc`.
+   Clon de trabajo: `Desktop/Desarrollo/storeflow` (github.com/Robin-builds/storeflow, rama
+   `014-cobro-suscripcion`, hooks con `git config core.hooksPath .githooks`). Archivos:
+   `supabase/migrations/20261212120000_billing_fintoc.sql` y `supabase/tests/billing_fintoc.sql`.
 2. **Fintoc**: cuenta en modo test, con un endpoint de webhook apuntando a
    `<url de la vista previa>/api/fintoc/webhook` y suscrito a: `checkout_session.finished`,
    `checkout_session.expired`, `invoice.paid`, `invoice.payment_failed` y, si existe,

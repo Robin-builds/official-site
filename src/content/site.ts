@@ -74,6 +74,11 @@ export const URLS = {
   // Script de medición de clics, solo en Planes: sin cookies ni datos personales
   // (constitución 5.0.0, Principio IV; spec 009 research R1)
   umamiScript: "https://cloud.umami.is/script.js",
+  // Cobro de suscripción (spec 014). API de Fintoc v2: solo la usa el servidor. FINTOC_API_BASE
+  // existe solo para las pruebas e2e, que la apuntan a un servidor simulado (research R15).
+  fintocApi: process.env.FINTOC_API_BASE || "https://api.fintoc.com/v2",
+  // Página de retorno del checkout, por idioma; Fintoc vuelve aquí con ?i=<intento>
+  paymentReturn: { es: "/planes/pago", en: "/en/plans/payment" },
 } as const;
 
 /** Qué enlace de WhatsApp usa cada idioma. */

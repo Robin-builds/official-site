@@ -387,26 +387,26 @@ verificar que en ambos casos se ofrece el formulario de intención y no se cobra
 
 ### Measurable Outcomes
 
-- **SC-001** *(automatizado)*: En modo de prueba del proveedor, las 4 combinaciones plan ×
+- **SC-001** *(manual, modo test de Fintoc)*: En modo de prueba del proveedor, las 4 combinaciones plan ×
   periodicidad, con bandera Fundador encendida y apagada (8 casos), cobran exactamente el monto de
   la tarjeta y con la frecuencia correcta: 8/8.
-- **SC-002** *(automatizado)*: En la batería de avisos (válidos, repetidos, desordenados, sin firma,
+- **SC-002** *(auto)*: En la batería de avisos (válidos, repetidos, desordenados, sin firma,
   con firma inválida, checkout terminado sin cobro): 0 suscripciones activas sin cobro pagado, 0
   avisos procesados dos veces y el 100 % de los avisos sin firma válida rechazados sin cambio. La
   prueba corre en cada integración y bloquea la publicación si falla.
-- **SC-003** *(automatizado)*: Con credenciales públicas o de cliente, el 100 % de los intentos de
+- **SC-003** *(auto, SQL en el repo de la app)*: Con credenciales públicas o de cliente, el 100 % de los intentos de
   escribir suscripciones o cobros falla.
-- **SC-004** *(automatizado)*: Con la sesión de una cuenta de prueba, la consulta de plan vigente
+- **SC-004** *(auto, SQL en el repo de la app)*: Con la sesión de una cuenta de prueba, la consulta de plan vigente
   devuelve el plan correcto en los 4 estados (pendiente, activa, con pago pendiente, cancelada) y
   el 100 % de los intentos de leer otro correo o listar suscripciones falla.
-- **SC-005** *(automatizado)*: Ningún botón de Free, de una combinación sin cobro activo o de algo
+- **SC-005** *(auto)*: Ningún botón de Free, de una combinación sin cobro activo o de algo
   "Próximamente" puede iniciar un cobro (prueba sobre el contenido y sobre el servidor).
-- **SC-006** *(automatizado)*: La página de retorno muestra "Pago confirmado" a más tardar 10
+- **SC-006** *(auto)*: La página de retorno muestra "Pago confirmado" a más tardar 10
   segundos después de que el registro marca la suscripción activa.
-- **SC-007** *(automatizado, Lighthouse móvil)*: `/planes` en ambos idiomas mantiene Performance ≥
+- **SC-007** *(manual, Lighthouse móvil)*: `/planes` en ambos idiomas mantiene Performance ≥
   90, Accessibility ≥ 95 y SEO ≥ 95; la página de retorno alcanza Accessibility ≥ 95 y Performance
   ≥ 80 y declara no indexarse.
-- **SC-008** *(automatizado)*: 360 px sin scroll horizontal en el formulario del plan y la página de
+- **SC-008** *(auto)*: 360 px sin scroll horizontal en el formulario del plan y la página de
   retorno, en tema claro y oscuro, ambos idiomas.
 - **SC-009** *(manual, pendiente de producción)*: El cliente completa la contratación, desde tocar
   el botón hasta "Pago confirmado" con tarjeta, en menos de 3 minutos. Sin medición automatizada:
@@ -417,24 +417,43 @@ verificar que en ambos casos se ofrece el formulario de intención y no se cobra
 
 ### Trazabilidad requisito → criterio
 
-| Requisitos | Se verifican en |
-|---|---|
-| FR-001, FR-006 | SC-005 |
-| FR-002 | prueba del formulario (validación de correo, RUT, nombre) + SC-008 |
-| FR-003, FR-004, FR-005 | SC-001 + prueba de servidor que envía montos alterados |
-| FR-007, FR-019 | prueba de registro: segunda suscripción del mismo correo falla |
-| FR-008 | prueba de servidor con el proveedor caído |
-| FR-009, FR-010, FR-011 | SC-006 + prueba de los 3 estados de la página de retorno |
-| FR-012 | SC-007 + prueba de mapa del sitio |
-| FR-013, FR-014, FR-015, FR-018 | SC-002 |
-| FR-016 | SC-003 |
-| FR-017 | prueba de esquema: el registro no tiene campos de RUT, nombre ni datos de pago |
-| FR-020, FR-021, FR-022, FR-023 | SC-004 + prueba de que el sitio no tiene rutas nuevas fuera de checkout y aviso |
-| FR-024 a FR-027 | batería de avisos de renovación (parte de SC-002) |
-| FR-028 a FR-030 | SC-001 (casos Fundador) + prueba del correo al owner |
-| FR-031 a FR-033 | prueba de plantillas de correo por evento e idioma |
-| FR-034 | build (tipo que exige ambos idiomas) + revisión de copy (Principios I y VII) |
-| FR-035 | prueba de los eventos de medición |
+| FR | Criterios | Verificación |
+|---|---|---|
+| FR-001 | SC-005 | contenido |
+| FR-002 | SC-008 | checkout |
+| FR-003 | SC-001 | checkout |
+| FR-004 | SC-001 | checkout |
+| FR-005 | SC-001 | checkout |
+| FR-006 | SC-005 | contenido |
+| FR-007 | — | SQL (repo app) |
+| FR-008 | — | checkout |
+| FR-009 | SC-006 | retorno |
+| FR-010 | SC-006 | retorno |
+| FR-011 | SC-006 | retorno |
+| FR-012 | SC-007 | retorno |
+| FR-013 | SC-002 | webhook |
+| FR-014 | SC-002 | webhook + SQL |
+| FR-015 | SC-002 | SQL (repo app) |
+| FR-016 | SC-003 | SQL (repo app) |
+| FR-017 | — | SQL (repo app) |
+| FR-018 | SC-002 | SQL (repo app) |
+| FR-019 | — | SQL (repo app) |
+| FR-020 | SC-004 | SQL (repo app) |
+| FR-021 | SC-004 | SQL (repo app) |
+| FR-022 | — | rutas de API |
+| FR-023 | SC-004 | SQL (repo app) |
+| FR-024 | SC-002 | SQL (repo app) |
+| FR-025 | SC-002 | SQL (repo app) |
+| FR-026 | SC-002 | SQL (repo app) |
+| FR-027 | SC-002 | SQL (repo app) |
+| FR-028 | SC-001 | SQL (repo app) |
+| FR-029 | SC-001 | SQL (repo app) |
+| FR-030 | SC-001 | SQL + correo |
+| FR-031 | — | correos |
+| FR-032 | — | correos |
+| FR-033 | SC-006 | retorno + correos |
+| FR-034 | — | build + revisión de copy |
+| FR-035 | — | medición |
 
 Un requisito sin fila en esta tabla no está listo; la prueba de trazabilidad del plan MUST fallar
 si alguno queda sin cobertura.

@@ -32,17 +32,17 @@ el owner en T001; research R2). Todas las demás van en este repositorio.
 
 **Purpose**: confirmar dónde va cada cosa y preparar entornos. Sin código del producto.
 
-- [ ] T001 Pedir al owner la ruta del **clon de trabajo** del repo de la app; la copia en `portafolio/stpckflow.v.0.1-copioa de seguridad-09-12-2026` no se toca (research R2). Anotar la ruta en `specs/014-cobro-suscripcion/quickstart.md` § Prerrequisitos 1. Bloquea todas las tareas `APP:`.
+- [X] T001 Pedir al owner la ruta del **clon de trabajo** del repo de la app; la copia en `portafolio/stpckflow.v.0.1-copioa de seguridad-09-12-2026` no se toca (research R2). Anotar la ruta en `specs/014-cobro-suscripcion/quickstart.md` § Prerrequisitos 1. Bloquea todas las tareas `APP:`.
 - [ ] T002 [P] Pedir al owner las claves de **modo test** de Fintoc y la creación del endpoint de webhook de Preview (quickstart § Prerrequisitos 2). Cargar en Vercel, entorno **Preview**, `FINTOC_SECRET_KEY`, `FINTOC_WEBHOOK_SECRET`, `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` de **Almaceo-sandbox** (research R15). Verificar con `vercel env ls`; nunca escribirlas en archivos del repo.
-- [ ] T003 [P] Pedir al owner que verifique `almaceo.cl` en Resend (registros DNS) para el remitente `Almaceo <pagos@almaceo.cl>` (research R12). No bloquea el desarrollo; bloquea FR-031 en producción (T052).
-- [ ] T004 [P] Adaptar la tabla de trazabilidad de `specs/014-cobro-suscripcion/spec.md` al formato que lee `tests/e2e/traceability.spec.ts`: **una fila por FR** (`| FR-0NN | SC-0NN, … | tipo |`, de FR-001 a FR-035). Ese verificador solo busca tests en `tests/e2e/`, así que:
+- [X] T003 [P] Pedir al owner que verifique `almaceo.cl` en Resend (registros DNS) para el remitente `Almaceo <pagos@almaceo.cl>` (research R12). No bloquea el desarrollo; bloquea FR-031 en producción (T052).
+- [X] T004 [P] Adaptar la tabla de trazabilidad de `specs/014-cobro-suscripcion/spec.md` al formato que lee `tests/e2e/traceability.spec.ts`: **una fila por FR** (`| FR-0NN | SC-0NN, … | tipo |`, de FR-001 a FR-035). Ese verificador solo busca tests en `tests/e2e/`, así que:
   - se marcan `*(auto)*` solo los SC con test Playwright: SC-002 (T016), SC-005 (T023), SC-006 y SC-008 (T024);
   - SC-003 y SC-004 se marcan `*(auto, SQL en el repo de la app)*` (los cubren T008 y T034);
   - SC-001 se marca `*(manual, modo test de Fintoc)*` (T046);
   - SC-007 se marca `*(manual, Lighthouse)*` (T049).
 
   Así ningún SC queda disfrazado de verificable (método de la skill de especificación).
-- [ ] T005 Agregar `"014"` a `SPEC_NUMBERS` en `tests/e2e/traceability.spec.ts` (depende de T004). Debe fallar hasta que existan los tests de SC de las fases siguientes: es el verificador de que nada quede sin test.
+- [X] T005 Agregar `"014"` a `SPEC_NUMBERS` en `tests/e2e/traceability.spec.ts` (depende de T004). Debe fallar hasta que existan los tests de SC de las fases siguientes: es el verificador de que nada quede sin test.
 
 ---
 
@@ -66,17 +66,17 @@ el owner en T001; research R2). Todas las demás van en este repositorio.
 
 ### Sitio
 
-- [ ] T010 [P] Crear `src/lib/rut.ts`: `normalizeRut()` y `isValidRut()` (dígito verificador módulo 11, acepta puntos, guion y K/k). Funciones puras, sin dependencias, usables en navegador y servidor.
-- [ ] T011 [P] Agregar en `src/content/planes.ts` la marca de cobro activo por plan × periodicidad (`billing: Record<"monthly"|"annual", boolean>` en `standard` y `premium`, todas `true`; supuesto de la spec) y documentarla en el comentario de cabecera (FR-001). Free no la tiene: FR-006 lo hace imposible por tipo.
-- [ ] T012 [P] Crear `src/content/cobro.ts` con el tipo `Localized<CobroContent>` y los textos es/en:
+- [X] T010 [P] Crear `src/lib/rut.ts`: `normalizeRut()` y `isValidRut()` (dígito verificador módulo 11, acepta puntos, guion y K/k). Funciones puras, sin dependencias, usables en navegador y servidor.
+- [X] T011 [P] Agregar en `src/content/planes.ts` la marca de cobro activo por plan × periodicidad (`billing: Record<"monthly"|"annual", boolean>` en `standard` y `premium`, todas `true`; supuesto de la spec) y documentarla en el comentario de cabecera (FR-001). Free no la tiene: FR-006 lo hace imposible por tipo.
+- [X] T012 [P] Crear `src/content/cobro.ts` con el tipo `Localized<CobroContent>` y los textos es/en:
   - **Diálogo**: título, campos correo/RUT/nombre con sus errores, resumen ("se cobra cada mes/año"), aviso de que el pago lo procesa Fintoc y de que su página puede estar en español, enviar/enviando.
   - **Errores del servidor**: `ALREADY_SUBSCRIBED`, `MANUAL_PAYMENT_ACTIVE`, `UNAVAILABLE` (con enlace al formulario de intención).
   - **Página de retorno**: 3 estados, "te avisaremos por correo", reintentar, escribir al owner, cancelar/cambiar/devolver = escribir al owner (FR-033).
   - **Plantillas de correo**: cliente `CONFIRMADO`, `COBRO_FALLIDO`, `CANCELADA`; owner `NUEVA_SUSCRIPCION`, `COBRO_FALLIDO`, `CANCELADA`, `SIN_CUENTA`, `DUPLICADO`.
 
   Tuteo y sin jerga (Principio VII, FR-034). El inglés no dice más que el español.
-- [ ] T013 [P] Agregar a `URLS` de `src/content/site.ts` la base de la API de Fintoc (`https://api.fintoc.com/v2`) y las rutas de la página de retorno por idioma (`/planes/pago`, `/en/plans/payment`): ninguna URL externa queda en componentes ni en `lib` (Principio II).
-- [ ] T014 Crear `src/lib/billing.ts` (solo servidor; importa `server-only` **solo si ya está disponible en Next sin instalar nada**; si no, lo indica un comentario):
+- [X] T013 [P] Agregar a `URLS` de `src/content/site.ts` la base de la API de Fintoc (`https://api.fintoc.com/v2`) y las rutas de la página de retorno por idioma (`/planes/pago`, `/en/plans/payment`): ninguna URL externa queda en componentes ni en `lib` (Principio II).
+- [X] T014 Crear `src/lib/billing.ts` (solo servidor; importa `server-only` **solo si ya está disponible en Next sin instalar nada**; si no, lo indica un comentario):
   - `billingConfigured()`: las 4 variables presentes.
   - `rpc<T>(fn, args)`: `fetch` a `${SUPABASE_URL}/rest/v1/rpc/${fn}` con `apikey` y `Authorization: Bearer` de la service role.
   - Errores tipados sin datos personales en los logs.
@@ -86,7 +86,7 @@ el owner en T001; research R2). Todas las demás van en este repositorio.
   - cómo simular `billing: false` sin tocar `src/content/planes.ts`: una variable de solo pruebas leída en `PlansPage.tsx`, documentada en el comentario.
 
   Puertos distintos de 3100 para no chocar con el servidor e2e existente (memoria del proyecto). Bloquea T016, T023, T024 y T045.
-- [ ] T015 Crear `src/lib/fintoc.ts` (solo servidor) con las firmas de la API de Fintoc según research R4/R5/R6, cuerpos en las fases correspondientes: `createSubscriptionCheckout()`, `cancelSubscription(id)`, `verifySignature(raw, header, secret, now)`, `normalizeEvent(event)`.
+- [X] T015 Crear `src/lib/fintoc.ts` (solo servidor) con las firmas de la API de Fintoc según research R4/R5/R6, cuerpos en las fases correspondientes: `createSubscriptionCheckout()`, `cancelSubscription(id)`, `verifySignature(raw, header, secret, now)`, `normalizeEvent(event)`.
 
 **Checkpoint**: Sandbox con billing y permisos probados; helpers y contenido base listos.
 
@@ -130,10 +130,10 @@ cobro) y comparación del estado en Sandbox (spec US2).
   - en `invoice.paid` con empresa, llama a `private.registrar_pago(empresa, plan, periodo_fin + billing.margen_cobro(), 'fintoc')` y registra el cobro `pagado`.
 
   Devuelve las acciones `{correos, cancelar_en_fintoc}`. Aplicar en Sandbox y dejar T017 en verde.
-- [ ] T019 [US2] Implementar en `src/lib/fintoc.ts`:
+- [X] T019 [US2] Implementar en `src/lib/fintoc.ts`:
   - `verifySignature()`: separar `t=…,v1=…`; HMAC-SHA256 con `node:crypto` sobre `` `${t}.${raw}` ``; `timingSafeEqual` con largos iguales; tolerancia 300 s.
   - `normalizeEvent()`: lleva `checkout_session.*` e `invoice.*` al `p_datos` de [billing-db.md](contracts/billing-db.md): `checkout_id`, `subscription_id`, `customer_id`, `invoice_id`, `total`, `period_start`/`period_end` de `lines[0]`, `next_payment_attempt_at`, `attempt_count`, `hosted_invoice_url`.
-- [ ] T020 [US2] Crear `src/app/api/fintoc/webhook/route.ts` según [routes.md](contracts/routes.md):
+- [X] T020 [US2] Crear `src/app/api/fintoc/webhook/route.ts` según [routes.md](contracts/routes.md):
   1. `await request.text()` antes de parsear;
   2. firma → 401;
   3. `billing_procesar_evento`;
@@ -143,7 +143,7 @@ cobro) y comparación del estado en Sandbox (spec US2).
   Cabecera de comentario como `src/app/api/plan-intent/route.ts`, citando el Principio VIII. Dejar T016 en verde.
 - [ ] T055 [US2] APP: cobro duplicado (FR-019, research R10 punto 3). En `billing_procesar_evento`, si un `invoice.paid` corresponde a otra suscripción de Fintoc de un correo que ya tiene una vigente, el índice único lo impide: registrar el cobro `duplicado` (sin `suscripcion_id`), no llamar a `registrar_pago` y devolver las acciones `DUPLICADO` (owner, para la devolución) y `cancelar_en_fintoc`. Caso en `supabase/tests/billing_fintoc.sql`. El webhook ejecuta la cancelación con `cancelSubscription` (T039).
 - [ ] T056 [US2] Crear `.github/workflows/billing-webhook.yml` (CI del Principio VIII: "test en CI que un webhook con firma inválida responde 401"): en cada push y pull request, `npm ci`, `npx playwright install --with-deps chromium` y `npx playwright test tests/e2e/billing-webhook.spec.ts` con el proyecto (c) de T054. Sin secretos reales: usa un `FINTOC_WEBHOOK_SECRET` de prueba definido en el propio workflow. No instala dependencias nuevas en el proyecto.
-- [ ] T021 [US2] Crear `src/lib/billing-email.ts`: arma asunto y texto plano por plantilla e idioma desde `src/content/cobro.ts` y envía con Resend (`fetch`, mismo patrón que `/api/plan-intent`). Remitente: `Almaceo <pagos@almaceo.cl>` si existe `BILLING_FROM_EMAIL`, y si no, `onboarding@resend.dev` (solo llega al owner, research R12). El webhook lo usa para las acciones `correos`.
+- [X] T021 [US2] Crear `src/lib/billing-email.ts`: arma asunto y texto plano por plantilla e idioma desde `src/content/cobro.ts` y envía con Resend (`fetch`, mismo patrón que `/api/plan-intent`). Remitente: `Almaceo <pagos@almaceo.cl>` si existe `BILLING_FROM_EMAIL`, y si no, `onboarding@resend.dev` (solo llega al owner, research R12). El webhook lo usa para las acciones `correos`.
 - [ ] T022 [US2] Prueba de punta a punta en la vista previa: firmar a mano con el secreto de Preview un `checkout_session.finished` y un `invoice.paid` de prueba (cuerpos tomados de la documentación de Fintoc), enviarlos con `vercel curl` en ambos órdenes y repetidos, y verificar en Sandbox el estado final idéntico y un solo cobro. Anotar el resultado en `quickstart.md` § 3.
 
 **Checkpoint**: el webhook cumple el Principio VIII de punta a punta, sin checkout todavía.
@@ -177,13 +177,13 @@ monto exacto con la frecuencia correcta y la página de retorno muestra el estad
 ### Implementación de US1
 
 - [ ] T026 [US1] APP: implementar `billing_crear_intento`, `billing_adjuntar_checkout`, `billing_descartar_intento` y `billing_estado_intento` (sin `monto`, Principio I) (con `email_oculto` = 2 primeras letras + `***@dominio`) según [billing-db.md](contracts/billing-db.md). Aplicar en Sandbox y dejar T025 en verde.
-- [ ] T027 [US1] Implementar `createSubscriptionCheckout()` en `src/lib/fintoc.ts` según research R4:
+- [X] T027 [US1] Implementar `createSubscriptionCheckout()` en `src/lib/fintoc.ts` según research R4:
   - `flow: "subscription"`, `payment_method_types: ["card","pac"]`, `customer_data` con RUT normalizado;
   - `line_items[0].price_data.recurring`: `{ interval: "month", interval_count: 1 }` para mensual; para anual, `{ interval: "year", interval_count: 1 }` **detrás de una constante** que T046 confirma o cambia a `month`×12;
   - `success_url`/`cancel_url` con `?i=<intento>` desde `URLS`, `metadata.intento_id`.
 
   Devuelve `{ redirectUrl, checkoutId, customerId }`.
-- [ ] T028 [US1] Crear `src/app/api/checkout/route.ts` según [routes.md](contracts/routes.md):
+- [X] T028 [US1] Crear `src/app/api/checkout/route.ts` según [routes.md](contracts/routes.md):
   - solo lee `plan, period, email, rut, name, locale, website` (el campo trampa responde ok sin hacer nada);
   - valida con `isValidRut` y las reglas de `src/lib/planes.ts`;
   - calcula el monto con `priceFor()` y `fundador_mostrado` con `founderOffer()` (FR-003, FR-004);
@@ -191,18 +191,18 @@ monto exacto con la frecuencia correcta y la página de retorno muestra el estad
   - 409 con `reason`, 503 si `!billingConfigured()` o si falla un servicio.
 
   Dejar T023 en verde.
-- [ ] T029 [US1] Crear `src/components/sections/PlanCheckoutDialog.tsx` (`"use client"`), con el mismo patrón de accesibilidad que `PlanIntentDialog.tsx`: foco atrapado, errores en `role="status"` y cierre con Esc.
+- [X] T029 [US1] Crear `src/components/sections/PlanCheckoutDialog.tsx` (`"use client"`), con el mismo patrón de accesibilidad que `PlanIntentDialog.tsx`: foco atrapado, errores en `role="status"` y cierre con Esc.
   - Campos: correo, RUT y nombre, validados en el navegador con las mismas funciones.
   - Resumen de FR-002.
   - Al recibir 200, `window.location.assign(redirectUrl)`.
   - En 409, el mensaje de `cobro.ts`; en 503, un botón que abre el formulario de intención.
   - 360 px sin scroll horizontal (Principio V).
-- [ ] T030 [US1] Conectar el botón en `src/components/sections/PlansGrid.tsx` / `PlanCard.tsx`:
+- [X] T030 [US1] Conectar el botón en `src/components/sections/PlansGrid.tsx` / `PlanCard.tsx`:
   - Si la combinación seleccionada tiene `billing` y el sitio se compiló con `billingConfigured()` (prop calculada en el Server Component `PlansPage.tsx`), abre `PlanCheckoutDialog`; si no, `PlanIntentDialog` como hoy.
   - El evento de Umami existente envía `tipo: "cobro"` o `"intencion"` (FR-035), sin correo, RUT, nombre ni monto.
   - El respaldo por WhatsApp sin JavaScript queda igual.
-- [ ] T031 [US1] Crear `src/components/sections/PaymentStatus.tsx` (Server Component): los 3 estados con plan, periodicidad, próxima fecha de cobro (**sin montos**: el Principio I solo los permite en Planes), correo oculto, "el plan se habilita en la app al entrar con ese correo" y cómo cancelar o cambiar (FR-009, FR-011, FR-033). Crear también `src/components/sections/PaymentStatusRefresher.tsx` (`"use client"`): `router.refresh()` cada 3 s mientras el estado sea `EN_PROCESO`, máximo 2 min, y después el texto "te avisaremos por correo"; con `prefers-reduced-motion`, sin animaciones (FR-010). Sin JavaScript queda un enlace "Actualizar".
-- [ ] T032 [US1] Crear `src/app/(es)/planes/pago/page.tsx` y `src/app/(en)/en/plans/payment/page.tsx`:
+- [X] T031 [US1] Crear `src/components/sections/PaymentStatus.tsx` (Server Component): los 3 estados con plan, periodicidad, próxima fecha de cobro (**sin montos**: el Principio I solo los permite en Planes), correo oculto, "el plan se habilita en la app al entrar con ese correo" y cómo cancelar o cambiar (FR-009, FR-011, FR-033). Crear también `src/components/sections/PaymentStatusRefresher.tsx` (`"use client"`): `router.refresh()` cada 3 s mientras el estado sea `EN_PROCESO`, máximo 2 min, y después el texto "te avisaremos por correo"; con `prefers-reduced-motion`, sin animaciones (FR-010). Sin JavaScript queda un enlace "Actualizar".
+- [X] T032 [US1] Crear `src/app/(es)/planes/pago/page.tsx` y `src/app/(en)/en/plans/payment/page.tsx`:
   - dinámicas, leen `searchParams.i` y llaman a `billing_estado_intento` en el servidor;
   - `metadata` con `title`, `description`, Open Graph propio (`opengraph-image.tsx` como las demás páginas), `robots: { index: false, follow: false }`, `lang` correcto y hreflang entre ambas (Restricciones técnicas);
   - se excluyen de `src/app/sitemap.ts` y de la navegación (FR-012).
@@ -250,7 +250,7 @@ pagado y fallida sin reintento (spec US4).
   - si no hay → `private.registrar_baja(empresa, 'fintoc')`, `cancelada`, acción `cancelar_en_fintoc` y correos `CANCELADA`.
 
   Agregar también `subscription.canceled` (mismo efecto, sin acción de cancelar). Aplicar en Sandbox; T037 en verde.
-- [ ] T039 [US4] Implementar `cancelSubscription(id)` en `src/lib/fintoc.ts` (`POST /v2/subscriptions/{id}/cancel`; un 409 `subscription_not_editable` cuenta como éxito, porque ya estaba cancelada) y ejecutarla desde el webhook cuando la acción lo pide.
+- [X] T039 [US4] Implementar `cancelSubscription(id)` en `src/lib/fintoc.ts` (`POST /v2/subscriptions/{id}/cancel`; un 409 `subscription_not_editable` cuenta como éxito, porque ya estaba cancelada) y ejecutarla desde el webhook cuando la acción lo pide.
 - [ ] T040 [US4] Correos `COBRO_FALLIDO` (cliente con `hosted_invoice_url` y fecha del próximo intento; owner) y `CANCELADA` (ambos) en `src/lib/billing-email.ts`, es/en (FR-031, FR-032).
 
 ---
@@ -270,7 +270,7 @@ re-suscripción tras cancelación (spec US5).
   - re-suscripción tras `cancelada` → no Fundador (FR-029).
 - [ ] T042 [US5] APP: en `billing_procesar_evento`, leer el resultado de `registrar_pago` (`{fundador, motivo}`) y agregar `fundador` y `fundador_n` a la acción `NUEVA_SUSCRIPCION` (FR-030). Sin lógica de cupo propia: la pone la app (research R11). T041 en verde.
 - [ ] T043 [US5] En `src/lib/billing-email.ts`, la plantilla `NUEVA_SUSCRIPCION` agrega "Oferta Fundador: sí" y "Fundador N de 100" cuando `fundador` es verdadero (FR-032). En `PlanCheckoutDialog.tsx`, el resumen muestra la oferta solo si `founderOffer()` la devuelve (Principio I).
-- [ ] T044 [US5] Documentar en el comentario de `founder` de `src/content/planes.ts` la operación de cierre de research R11: al apagar la bandera, fijar el cupo de la ola 1 en lo ya otorgado (consulta en `quickstart.md` § 4).
+- [X] T044 [US5] Documentar en el comentario de `founder` de `src/content/planes.ts` la operación de cierre de research R11: al apagar la bandera, fijar el cupo de la ola 1 en lo ya otorgado (consulta en `quickstart.md` § 4).
 
 ---
 
