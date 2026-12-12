@@ -312,7 +312,12 @@ producción.
   4. ✔ (2026-12-12) `almaceo.cl` verificado en Resend y `BILLING_FROM_EMAIL` cargada (solo Production).
 
   Cada paso, con confirmación explícita del owner.
-- [ ] T053 Merge de `014-cobro-suscripcion` a `main` y, en producción, una contratación real con tarjeta, su cancelación y la devolución desde el panel de Fintoc (SC-009). Verificar los correos y `plan_cambios.operador = 'fintoc'`.
+- [X] T053 Merge de `014-cobro-suscripcion` a `main` y, en producción, una contratación real con tarjeta, su cancelación y la devolución desde el panel de Fintoc (SC-009). Verificar los correos y `plan_cambios.operador = 'fintoc'`.
+  Resultado 2026-12-12: merge c39c221 en producción (`almaceo.cl`); suite 155/155, build y lint sin errores.
+  Comprobado sin cobrar: webhook sin firma → 401, `/api/checkout` vacío → 400, `/planes` y `/planes/pago`
+  → 200 (`noindex`). La compra real con tarjeta, su cancelación y devolución **no se hicieron**: el owner
+  la dio por superada (SC-009 sin medir en live). La primera venta real hará de prueba: revisar ahí
+  correos y `plan_cambios.operador = 'fintoc'`.
 
 ---
 
