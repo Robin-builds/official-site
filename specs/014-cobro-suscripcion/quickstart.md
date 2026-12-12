@@ -41,8 +41,8 @@ Para cada combinación Standard/Premium × mensual/anual, con la bandera Fundado
 1. En la vista previa, `/planes`, tocar el botón del plan y completar correo de la cuenta de prueba,
    RUT válido y nombre.
 2. Pagar con la tarjeta de prueba de Fintoc.
-3. Esperado en la página de retorno: "Pago confirmado" con el monto exacto de la tarjeta y la
-   próxima fecha de cobro.
+3. Esperado en la página de retorno: "Pago confirmado" con plan, periodicidad y próxima fecha de
+   cobro, sin montos. El monto exacto se verifica en el panel de Fintoc y en el correo.
 4. Esperado en la app (Sandbox, sesión de la cuenta de prueba): `obtener_entitlement()` devuelve
    el plan (Premium si quedó Fundador) y `vencimiento` = fin del período + 7 días (+7 más si es
    Fundador).

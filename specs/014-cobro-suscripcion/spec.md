@@ -97,8 +97,8 @@ estado mostrado en la página de retorno.
 2. **Given** Anual está seleccionado, **When** contrata Standard, **Then** el cargo es de
    $119.900 cada año (10 meses), no mensual.
 3. **Given** el primer cobro se confirmó, **When** el cliente vuelve al sitio, **Then** ve "Pago
-   confirmado" con plan, periodicidad, monto, próxima fecha de cobro y el correo parcialmente
-   oculto.
+   confirmado" con plan, periodicidad, próxima fecha de cobro y el correo parcialmente oculto
+   (sin monto, Principio I; el monto llega en el correo de confirmación).
 4. **Given** el cliente volvió pero el cobro no se confirma aún (por ejemplo, PAC en
    inscripción), **When** ve la página, **Then** dice "Pago en proceso", nunca "confirmado", y
    cambia sola cuando llega la confirmación.
@@ -289,7 +289,8 @@ verificar que en ambos casos se ofrece el formulario de intención y no se cobra
   cliente a la página.
 - **FR-010**: En "Pago en proceso" MUST actualizarse sola, consultando el estado durante un máximo
   de 2 minutos; después MUST decir que la confirmación llegará por correo.
-- **FR-011**: En "Pago confirmado" MUST mostrar plan, periodicidad, monto, próxima fecha de cobro,
+- **FR-011**: En "Pago confirmado" MUST mostrar plan, periodicidad, próxima fecha de cobro (sin
+  montos: el Principio I solo permite montos en la página Planes; el monto va en el correo),
   correo parcialmente oculto (p. ej. `ro***@gmail.com`) y que el plan se habilita en la app al
   entrar con ese correo.
 - **FR-012**: La página de retorno MUST declarar que no se indexa y MUST NOT aparecer en el mapa
@@ -307,9 +308,9 @@ verificar que en ambos casos se ofrece el formulario de intención y no se cobra
 - **FR-016**: Solo el servidor que procesa los avisos MUST poder crear o modificar suscripciones y
   cobros; ninguna credencial pública ni de cliente MUST poder escribirlos.
 - **FR-017**: El registro MUST guardar por suscripción: correo normalizado, referencia del cliente
-  y de la suscripción en el proveedor, plan contratado, plan otorgado, periodicidad, monto,
-  Fundador sí/no, estado (pendiente, activa, con pago pendiente, cancelada) y período pagado
-  (desde–hasta); y por cobro: monto, fecha, resultado y referencia del proveedor. MUST NOT guardar
+  y de la suscripción en el proveedor, plan contratado, periodicidad, monto, estado (pendiente, activa, con pago pendiente, cancelada) y período pagado
+  (desde–hasta); el plan otorgado y la marca Fundador MUST poder consultarse en el mismo registro
+  (los calcula el modelo de planes de la app); y por cobro: monto, fecha, resultado y referencia del proveedor. MUST NOT guardar
   RUT, nombre, datos de tarjeta o cuenta, ni datos de navegación.
 - **FR-018**: El resultado final de procesar un conjunto de avisos MUST ser el mismo en cualquier
   orden de llegada.

@@ -34,7 +34,7 @@ externos por HTTP: Fintoc API v2, Supabase PostgREST (RPC), Resend. **No se agre
 esquema `billing` nuevo + funciones existentes `private.registrar_pago` y
 `private.registrar_baja` ([data-model.md](data-model.md))
 
-**Testing**: Playwright 1.65 (peticiones HTTP y páginas contra `next start` en :3100); test SQL con
+**Testing**: CI mínimo en GitHub Actions para el test de firma (Principio VIII: "test en CI"; T056); Playwright 1.65 (peticiones HTTP y páginas contra `next start` en :3100); test SQL con
 ROLLBACK contra Sandbox en el repo de la app; pruebas manuales guiadas en modo test de Fintoc
 ([quickstart.md](quickstart.md))
 
@@ -70,7 +70,8 @@ diálogo, 1 migración (4 tablas, 5 funciones, 1 trigger)
 | V. Mobile-first/accesible | Diálogo y página de retorno desde 360 px, foco visible, errores anunciados en `role="status"` como el diálogo de intención | ✅ |
 | VI. Performance | `/planes` sigue estática: el diálogo carga con el botón; la página de retorno tiene umbral propio, ≥ 80 | ✅ |
 | VII. Idioma | Tuteo, sin jerga ("se cobra solo cada mes", no "suscripción recurrente") | ✅ |
-| VIII. Integridad del cobro | `billing.eventos.fintoc_event_id` PK; firma + test 401; RLS sin políticas + `revoke` + grants solo a `service_role` + test; `activa` solo con `invoice.paid`, con check en la base; `past_due` → reintentos de Fintoc → `canceled` al agotarse (R6, R7) | ✅ |
+| Restricciones técnicas: "cada página se genera de forma estática" | Única excepción: la página de retorno, que es dinámica porque muestra un estado que llega por webhook. El Principio VI la reconoce expresamente ("depende de estado que llega por webhook", umbral propio). Todas las demás páginas, incluida `/planes`, siguen estáticas; la decisión de mostrar el diálogo de cobro se toma al compilar | ✅ (excepción autorizada por VI) |
+| VIII. Integridad del cobro | `billing.webhook_events.fintoc_event_id` PK; firma + test 401; RLS sin políticas + `revoke` + grants solo a `service_role` + test; `activa` solo con `invoice.paid`, con check en la base; `past_due` → reintentos de Fintoc → `canceled` al agotarse (R6, R7) | ✅ |
 | Restricciones técnicas | APIs de Fintoc verificadas en la documentación (Context7, 2026-12-12) y re-verificadas en modo test (R4, R6, R7); las APIs de Next se verifican en `node_modules/next/dist/docs/` antes de escribir | ✅ |
 | Flujo | Rama propia; los verificadores del Principio VIII en verde son criterio de salida | ✅ |
 

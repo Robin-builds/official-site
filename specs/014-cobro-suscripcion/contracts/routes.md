@@ -34,7 +34,8 @@ de los otros formularios.
 | 503 | `{ ok: false, reason: "UNAVAILABLE" }` | faltan variables, o Fintoc o Supabase fallan; la UI ofrece el formulario de intención (FR-008) |
 
 **Orden**: `billing_crear_intento` → Fintoc `POST /v2/checkout_sessions` → `billing_adjuntar_checkout`.
-Si Fintoc falla, el intento queda `creado` sin checkout. No hay cobro posible y no se muestra.
+Si Fintoc falla, se llama a `billing_descartar_intento`: no queda el correo de alguien que no pagó
+(Principio IV).
 
 Los registros (logs) no incluyen correo, RUT ni nombre; solo códigos de error.
 

@@ -37,11 +37,16 @@ Entrada: `{ email, plan, periodicidad, monto, fundador_mostrado, locale }`.
 
 Guarda los ids devueltos por Fintoc al crear la sesión.
 
+### `billing_descartar_intento(p_intento uuid) returns void`
+
+Borra un intento sin checkout cuando Fintoc no pudo crear la sesión (Principio IV: sin correos de
+visitantes que no pagaron).
+
 ### `billing_procesar_evento(p_evento_id text, p_tipo text, p_datos jsonb) returns jsonb`
 
 Una transacción:
 
-1. `insert into billing.eventos (fintoc_event_id, …)`. Si viola la PK → `{ duplicado: true }` y
+1. `insert into billing.webhook_events (fintoc_event_id, …)`. Si viola la PK → `{ duplicado: true }` y
    termina sin cambios (FR-014).
 2. Según `p_tipo`, aplica la transición de [data-model.md](../data-model.md) y, si corresponde,
    `private.registrar_pago` o `private.registrar_baja`.
@@ -66,9 +71,11 @@ Para la página de retorno:
 
 ```json
 { "estado": "CONFIRMADO|EN_PROCESO|SIN_COBRO",
-  "plan": "STANDARD", "periodicidad": "MENSUAL", "monto": 11990,
+  "plan": "STANDARD", "periodicidad": "MENSUAL",
   "proximo_cobro": "…", "email_oculto": "ro***@gmail.com" }
 ```
+
+Sin `monto`: la página de retorno no muestra montos (Principio I).
 
 Con un intento inexistente devuelve `{ "estado": "SIN_COBRO" }`, sin más datos.
 
@@ -104,3 +111,6 @@ donde se define el margen.
 | segunda suscripción activa del mismo correo | violación del índice único → cobro `duplicado` | FR-019 |
 | `anon` y `authenticated`: insert/update/select en `billing.*` y execute de las RPC | todo falla | FR-016, SC-003 |
 | `activa` sin `periodo_fin` | violación del check | Principio VIII |
+| `checkout_session.expired` | intento `expirado` con `email` null; `expirado` con correo viola el check | Principio IV |
+| columnas de `billing.*` | ninguna se llama `rut`, `nombre`/`name` ni guarda datos de pago (`information_schema.columns`) | FR-017 |
+| segundo `invoice.paid` de otra suscripción Fintoc del mismo correo | cobro `duplicado`, acciones `DUPLICADO` (owner) y `cancelar_en_fintoc` | FR-019 |

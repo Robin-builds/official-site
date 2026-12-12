@@ -25,6 +25,12 @@ escribe. Se integra con el modelo de planes existente (`public.suscripciones`,
 
 No guarda RUT ni nombre (FR-017): viajan a Fintoc y se descartan.
 
+**Correo de quien no pagó** (Principio IV: el registro no guarda datos personales de visitantes):
+al pasar a `expirado` (`checkout_session.expired`), el intento queda con `email = null`; si Fintoc
+no pudo crear la sesión, la ruta de checkout borra el intento. Restricción:
+`check (estado <> 'expirado' or email is null)`. El correo solo permanece en intentos que llegaron
+a una suscripción.
+
 ### `billing.suscripciones`
 
 | Campo | Tipo | Reglas |
@@ -67,7 +73,7 @@ El **plan otorgado** y la **marca Fundador** no se duplican aquí: los calcula l
 `unique (fintoc_invoice_id, resultado)`, con `resultado = 'pagado'` (índice parcial): una factura
 se paga una sola vez.
 
-### `billing.eventos` (avisos del proveedor)
+### `billing.webhook_events` (avisos del proveedor)
 
 | Campo | Tipo | Reglas |
 |---|---|---|

@@ -55,13 +55,13 @@ el owner en T001; research R2). Todas las demás van en este repositorio.
 ### Base (repo de la app)
 
 - [ ] T006 APP: crear `supabase/migrations/<timestamp>_billing_fintoc.sql` con el esquema `billing` y sus 4 tablas, exactamente como [data-model.md](data-model.md):
-  - **`billing.intentos`**: `plan` "`STANDARD` | `PREMIUM`"; `periodicidad` "`MENSUAL` | `ANUAL`"; `monto` "> 0"; `locale` "`es` | `en`"; `fintoc_checkout_id` UNIQUE; `estado` "`creado` → `terminado` | `expirado`".
+  - **`billing.intentos`**: `check (estado <> 'expirado' or email is null)` (Principio IV); `plan` "`STANDARD` | `PREMIUM`"; `periodicidad` "`MENSUAL` | `ANUAL`"; `monto` "> 0"; `locale` "`es` | `en`"; `fintoc_checkout_id` UNIQUE; `estado` "`creado` → `terminado` | `expirado`".
   - **`billing.suscripciones`**: `empresa_id` "null mientras el correo no tenga cuenta"; `fintoc_subscription_id` UNIQUE null; `unique (email) where estado in ('pendiente','activa','pago_pendiente')`; `check (estado <> 'activa' or periodo_fin is not null)`.
   - **`billing.cobros`**: `resultado` "`pagado` | `fallido` | `duplicado`"; índice único parcial `(fintoc_invoice_id) where resultado = 'pagado'`.
-  - **`billing.eventos`**: `fintoc_event_id` **PK**; `resultado` "`aplicado` | `sin_efecto` | `pendiente_union`".
+  - **`billing.webhook_events`**: `fintoc_event_id` **PK**; `resultado` "`aplicado` | `sin_efecto` | `pendiente_union`".
   - Permisos de [billing-db.md](contracts/billing-db.md) § Permisos: `revoke all` a `public`, `anon` y `authenticated`; RLS activado **sin políticas**. Sin columnas de RUT ni nombre (FR-017).
-- [ ] T007 APP: en la misma migración, `billing.margen_cobro()` → `interval '7 days'` (research R7) y las firmas de las 5 RPC públicas de [billing-db.md](contracts/billing-db.md): `billing_crear_intento`, `billing_adjuntar_checkout`, `billing_procesar_evento`, `billing_estado_intento` y el trigger `billing.aplicar_pendientes`. Todas `security definer`, `set search_path = ''`, `revoke execute` a `public`/`anon`/`authenticated` y `grant execute to service_role`. Cuerpos completos en las fases de cada historia.
-- [ ] T008 APP: crear `supabase/tests/billing_fintoc.sql` (transacción + `ROLLBACK`, fixtures al estilo de `supabase/tests/planes_fundador.sql`, termina en `OK billing_fintoc`). Primer bloque: como `anon` y como `authenticated`, `select`/`insert`/`update` en cada tabla `billing.*` y `execute` de cada RPC **fallan**; `activa` sin `periodo_fin` viola el check (FR-016, SC-003, Principio VIII).
+- [ ] T007 APP: en la misma migración, `billing.margen_cobro()` → `interval '7 days'` (research R7) y las firmas de las RPC públicas de [billing-db.md](contracts/billing-db.md): `billing_crear_intento`, `billing_adjuntar_checkout`, `billing_descartar_intento`, `billing_procesar_evento`, `billing_estado_intento` y el trigger `billing.aplicar_pendientes`. Todas `security definer`, `set search_path = ''`, `revoke execute` a `public`/`anon`/`authenticated` y `grant execute to service_role`. Cuerpos completos en las fases de cada historia.
+- [ ] T008 APP: crear `supabase/tests/billing_fintoc.sql` (transacción + `ROLLBACK`, fixtures al estilo de `supabase/tests/planes_fundador.sql`, termina en `OK billing_fintoc`). Primer bloque: como `anon` y como `authenticated`, `select`/`insert`/`update` en cada tabla `billing.*` y `execute` de cada RPC **fallan**; `activa` sin `periodo_fin` viola el check (FR-016, SC-003, Principio VIII); `expirado` con correo viola el check (Principio IV); ninguna columna de `billing.*` guarda RUT, nombre ni datos de pago, según `information_schema.columns` (FR-017).
 - [ ] T009 APP: aplicar la migración a **Almaceo-sandbox** con el flujo del repo de la app y correr `supabase/tests/billing_fintoc.sql` contra Sandbox. Debe imprimir `OK billing_fintoc`. Commit en el repo de la app (su `pre-push` corre los tests SQL).
 
 ### Sitio
@@ -80,6 +80,12 @@ el owner en T001; research R2). Todas las demás van en este repositorio.
   - `billingConfigured()`: las 4 variables presentes.
   - `rpc<T>(fn, args)`: `fetch` a `${SUPABASE_URL}/rest/v1/rpc/${fn}` con `apikey` y `Authorization: Bearer` de la service role.
   - Errores tipados sin datos personales en los logs.
+- [ ] T054 Infraestructura de pruebas e2e en `playwright.config.ts` + `tests/e2e/support/billing-mocks.ts`:
+  - un servidor simulado local de Fintoc (crear sesión, cancelar) y de PostgREST (las RPC de billing con respuestas fijas por `i` y por correo);
+  - varios `webServer`/proyectos con entornos distintos: (a) **sin** variables de cobro (T023 503, T045); (b) con secretos de prueba, `SUPABASE_URL`/`FINTOC_API_BASE` al simulado (T023, T024); (c) con `SUPABASE_URL` a un host inexistente (T016);
+  - cómo simular `billing: false` sin tocar `src/content/planes.ts`: una variable de solo pruebas leída en `PlansPage.tsx`, documentada en el comentario.
+
+  Puertos distintos de 3100 para no chocar con el servidor e2e existente (memoria del proyecto). Bloquea T016, T023, T024 y T045.
 - [ ] T015 Crear `src/lib/fintoc.ts` (solo servidor) con las firmas de la API de Fintoc según research R4/R5/R6, cuerpos en las fases correspondientes: `createSubscriptionCheckout()`, `cancelSubscription(id)`, `verifySignature(raw, header, secret, now)`, `normalizeEvent(event)`.
 
 **Checkpoint**: Sandbox con billing y permisos probados; helpers y contenido base listos.
@@ -118,7 +124,7 @@ cobro) y comparación del estado en Sandbox (spec US2).
 
 ### Implementación de US2
 
-- [ ] T018 [US2] APP: implementar `billing_procesar_evento(p_evento_id, p_tipo, p_datos)`. Primero inserta en `billing.eventos`; si la PK choca, devuelve `{duplicado:true}` sin cambios. Después aplica las transiciones de [data-model.md](data-model.md) para `checkout_session.finished`, `checkout_session.expired` e `invoice.paid`:
+- [ ] T018 [US2] APP: implementar `billing_procesar_evento(p_evento_id, p_tipo, p_datos)`. Primero inserta en `billing.webhook_events`; si la PK choca, devuelve `{duplicado:true}` sin cambios. Después aplica las transiciones de [data-model.md](data-model.md) para `checkout_session.finished`, `checkout_session.expired` (el intento pasa a `expirado` con `email = null`, Principio IV) e `invoice.paid`:
   - une por `fintoc_customer_id` / `fintoc_subscription_id`;
   - si aún no puede unir, deja el evento `pendiente_union` y lo reaplica al llegar el que permite unirlo (FR-018);
   - en `invoice.paid` con empresa, llama a `private.registrar_pago(empresa, plan, periodo_fin + billing.margen_cobro(), 'fintoc')` y registra el cobro `pagado`.
@@ -135,6 +141,8 @@ cobro) y comparación del estado en Sandbox (spec US2).
   5. acciones post-commit (correos y cancelación, T021/T034) con errores registrados y **200** igual.
 
   Cabecera de comentario como `src/app/api/plan-intent/route.ts`, citando el Principio VIII. Dejar T016 en verde.
+- [ ] T055 [US2] APP: cobro duplicado (FR-019, research R10 punto 3). En `billing_procesar_evento`, si un `invoice.paid` corresponde a otra suscripción de Fintoc de un correo que ya tiene una vigente, el índice único lo impide: registrar el cobro `duplicado` (sin `suscripcion_id`), no llamar a `registrar_pago` y devolver las acciones `DUPLICADO` (owner, para la devolución) y `cancelar_en_fintoc`. Caso en `supabase/tests/billing_fintoc.sql`. El webhook ejecuta la cancelación con `cancelSubscription` (T039).
+- [ ] T056 [US2] Crear `.github/workflows/billing-webhook.yml` (CI del Principio VIII: "test en CI que un webhook con firma inválida responde 401"): en cada push y pull request, `npm ci`, `npx playwright install --with-deps chromium` y `npx playwright test tests/e2e/billing-webhook.spec.ts` con el proyecto (c) de T054. Sin secretos reales: usa un `FINTOC_WEBHOOK_SECRET` de prueba definido en el propio workflow. No instala dependencias nuevas en el proyecto.
 - [ ] T021 [US2] Crear `src/lib/billing-email.ts`: arma asunto y texto plano por plantilla e idioma desde `src/content/cobro.ts` y envía con Resend (`fetch`, mismo patrón que `/api/plan-intent`). Remitente: `Almaceo <pagos@almaceo.cl>` si existe `BILLING_FROM_EMAIL`, y si no, `onboarding@resend.dev` (solo llega al owner, research R12). El webhook lo usa para las acciones `correos`.
 - [ ] T022 [US2] Prueba de punta a punta en la vista previa: firmar a mano con el secreto de Preview un `checkout_session.finished` y un `invoice.paid` de prueba (cuerpos tomados de la documentación de Fintoc), enviarlos con `vercel curl` en ambos órdenes y repetidos, y verificar en Sandbox el estado final idéntico y un solo cobro. Anotar el resultado en `quickstart.md` § 3.
 
@@ -168,7 +176,7 @@ monto exacto con la frecuencia correcta y la página de retorno muestra el estad
 
 ### Implementación de US1
 
-- [ ] T026 [US1] APP: implementar `billing_crear_intento`, `billing_adjuntar_checkout` y `billing_estado_intento` (con `email_oculto` = 2 primeras letras + `***@dominio`) según [billing-db.md](contracts/billing-db.md). Aplicar en Sandbox y dejar T025 en verde.
+- [ ] T026 [US1] APP: implementar `billing_crear_intento`, `billing_adjuntar_checkout`, `billing_descartar_intento` y `billing_estado_intento` (sin `monto`, Principio I) (con `email_oculto` = 2 primeras letras + `***@dominio`) según [billing-db.md](contracts/billing-db.md). Aplicar en Sandbox y dejar T025 en verde.
 - [ ] T027 [US1] Implementar `createSubscriptionCheckout()` en `src/lib/fintoc.ts` según research R4:
   - `flow: "subscription"`, `payment_method_types: ["card","pac"]`, `customer_data` con RUT normalizado;
   - `line_items[0].price_data.recurring`: `{ interval: "month", interval_count: 1 }` para mensual; para anual, `{ interval: "year", interval_count: 1 }` **detrás de una constante** que T046 confirma o cambia a `month`×12;
@@ -179,7 +187,7 @@ monto exacto con la frecuencia correcta y la página de retorno muestra el estad
   - solo lee `plan, period, email, rut, name, locale, website` (el campo trampa responde ok sin hacer nada);
   - valida con `isValidRut` y las reglas de `src/lib/planes.ts`;
   - calcula el monto con `priceFor()` y `fundador_mostrado` con `founderOffer()` (FR-003, FR-004);
-  - orden `billing_crear_intento` → Fintoc → `billing_adjuntar_checkout`;
+  - orden `billing_crear_intento` → Fintoc → `billing_adjuntar_checkout`; si Fintoc falla, `billing_descartar_intento` antes del 503;
   - 409 con `reason`, 503 si `!billingConfigured()` o si falla un servicio.
 
   Dejar T023 en verde.
@@ -193,10 +201,10 @@ monto exacto con la frecuencia correcta y la página de retorno muestra el estad
   - Si la combinación seleccionada tiene `billing` y el sitio se compiló con `billingConfigured()` (prop calculada en el Server Component `PlansPage.tsx`), abre `PlanCheckoutDialog`; si no, `PlanIntentDialog` como hoy.
   - El evento de Umami existente envía `tipo: "cobro"` o `"intencion"` (FR-035), sin correo, RUT, nombre ni monto.
   - El respaldo por WhatsApp sin JavaScript queda igual.
-- [ ] T031 [US1] Crear `src/components/sections/PaymentStatus.tsx` (Server Component): los 3 estados con plan, periodicidad, monto (`formatCLP`), próxima fecha de cobro, correo oculto, "el plan se habilita en la app al entrar con ese correo" y cómo cancelar o cambiar (FR-009, FR-011, FR-033). Crear también `src/components/sections/PaymentStatusRefresher.tsx` (`"use client"`): `router.refresh()` cada 3 s mientras el estado sea `EN_PROCESO`, máximo 2 min, y después el texto "te avisaremos por correo"; con `prefers-reduced-motion`, sin animaciones (FR-010). Sin JavaScript queda un enlace "Actualizar".
+- [ ] T031 [US1] Crear `src/components/sections/PaymentStatus.tsx` (Server Component): los 3 estados con plan, periodicidad, próxima fecha de cobro (**sin montos**: el Principio I solo los permite en Planes), correo oculto, "el plan se habilita en la app al entrar con ese correo" y cómo cancelar o cambiar (FR-009, FR-011, FR-033). Crear también `src/components/sections/PaymentStatusRefresher.tsx` (`"use client"`): `router.refresh()` cada 3 s mientras el estado sea `EN_PROCESO`, máximo 2 min, y después el texto "te avisaremos por correo"; con `prefers-reduced-motion`, sin animaciones (FR-010). Sin JavaScript queda un enlace "Actualizar".
 - [ ] T032 [US1] Crear `src/app/(es)/planes/pago/page.tsx` y `src/app/(en)/en/plans/payment/page.tsx`:
   - dinámicas, leen `searchParams.i` y llaman a `billing_estado_intento` en el servidor;
-  - `metadata` con `robots: { index: false, follow: false }`, `lang` correcto y hreflang entre ambas;
+  - `metadata` con `title`, `description`, Open Graph propio (`opengraph-image.tsx` como las demás páginas), `robots: { index: false, follow: false }`, `lang` correcto y hreflang entre ambas (Restricciones técnicas);
   - se excluyen de `src/app/sitemap.ts` y de la navegación (FR-012).
 
   Dejar T024 en verde.
@@ -292,7 +300,7 @@ producción.
 - [ ] T047 Modo test: casos de borde de `quickstart.md` § 3 (PAC en proceso, cancelar en el checkout, correo ya suscrito, correo sin cuenta, cobro fallido, reintentos agotados, aviso reenviado desde el panel de Fintoc). Anotar resultados.
 - [ ] T048 [P] Revisión de copy de `src/content/cobro.ts` contra los Principios I y VII. El inglés lo revisa el owner antes de publicarse (Principio VII).
 - [ ] T049 [P] Lighthouse móvil en la vista previa: `/planes` y `/en/plans` ≥ 90/95/95; página de retorno Accessibility ≥ 95 y Performance ≥ 80 (SC-007). Anotar en `quickstart.md`.
-- [ ] T050 Suite completa: `npm run build`, `npm run lint` y `npx playwright test`, incluido `traceability.spec.ts` con la 014. Revisar antes que no quede un `next start` huérfano en :3100 (memoria del proyecto). En el repo de la app, `supabase/tests/billing_fintoc.sql` en verde. Criterio de salida de la constitución para specs de cobro.
+- [ ] T050 Suite completa: `npm run build`, `npm run lint` y `npx playwright test`, incluido `traceability.spec.ts` con la 014 y un test que liste `src/app/api/` y exija exactamente `contact`, `plan-intent`, `checkout` y `fintoc/webhook` (FR-022, Principio IV). Revisar antes que no quede un `next start` huérfano en :3100 (memoria del proyecto). En el repo de la app, `supabase/tests/billing_fintoc.sql` en verde. Criterio de salida de la constitución para specs de cobro.
 - [ ] T051 Actualizar el Sync Impact Report de `.specify/memory/constitution.md` solo si la implementación obligó a cambiar alguna regla. Si no, no se toca. Actualizar `README.md` con las variables nuevas, sin valores.
 
 ### Antes del merge y de producción (quickstart § 5)
@@ -319,7 +327,9 @@ producción.
 - **US3 (5)**: depende de T018 (US2). Puede ir en paralelo con US1.
 - **US4 (6)** y **US5 (7)**: dependen de US2. Son independientes entre sí.
 - **US6 (8)**: depende de T030 (US1).
-- **Polish (9)**: depende de todas las historias. T052 → T053.
+- **Polish (9)**: depende de todas las historias. **T046 bloquea T052**: sin el calendario real de reintentos medido y el margen ajustado, se podría cortar el acceso antes de agotar los reintentos (Principio VIII). T052 → T053.
+- **T054** (infraestructura de pruebas) bloquea T016, T023, T024 y T045. **T055** depende de T018 y T039. **T056** depende de T016 y T054.
+- Los IDs T054–T056 se agregaron después de `/speckit-analyze` y están en su fase, no al final.
 
 ### Dentro de cada historia
 
