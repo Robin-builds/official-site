@@ -73,7 +73,7 @@ const es = {
         title: "Historial que no se puede editar",
         description: "Cada movimiento queda con su fecha y no se edita ni se borra.",
       },
-      { icon: "flag", title: "Hecho en Chile", description: "Desarrollado por chileapps.cl." },
+      { icon: "flag", title: "Hecho en Chile", description: "Desarrollado en Chile para pymes chilenas." },
       {
         icon: "shield",
         title: "Datos aislados por empresa",
@@ -227,7 +227,7 @@ export const inicio: Localized<InicioContent> = {
           title: "History that can't be edited",
           description: "Every movement is saved with its date and can't be edited or deleted.",
         },
-        { icon: "flag", title: "Made in Chile", description: "Built by chileapps.cl." },
+        { icon: "flag", title: "Made in Chile", description: "Built in Chile for small businesses." },
         {
           icon: "shield",
           title: "Data kept separate per company",

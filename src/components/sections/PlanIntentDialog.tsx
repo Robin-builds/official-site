@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { planes, plans } from "@/content/planes";
 import type { Period } from "@/content/planes";
-import { URLS, ui } from "@/content/site";
+import { ui } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { buttonClasses } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { pageHref } from "@/lib/i18n";
+import { pageHref, privacyHref } from "@/lib/i18n";
 import { MAX_LENGTH, priceLabel, readOrigin, validateIntentField } from "@/lib/planes";
 import type { IntentErrors, IntentField, PaidPlanId } from "@/lib/planes";
 import { fillTemplate } from "@/lib/text";
@@ -38,6 +38,8 @@ export function PlanIntentDialog({
   onClose: () => void;
 }) {
   const c = planes[locale].dialog;
+  // Página propia, política externa o null (sin enlace)
+  const privacy = privacyHref(locale);
   const planName = plans.find((p) => p.id === plan)?.name ?? plan;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [data, setData] = useState({ email: "", whatsapp: "" });
@@ -230,18 +232,23 @@ export function PlanIntentDialog({
               {sending ? c.sending : c.submit}
             </button>
 
-            {/* Para qué se usan los datos y enlace a la política (FR-017) */}
+            {/* Para qué se usan los datos y, si existe, enlace a la política (FR-017) */}
             <p className="mt-4 text-sm text-fg-2">
-              {c.privacyNote.text}{" "}
-              <a
-                href={URLS.privacyPolicy}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-link underline underline-offset-4"
-              >
-                {c.privacyNote.link}
-                <span className="sr-only"> {ui[locale].a11y.newTab}</span>
-              </a>
+              {c.privacyNote.text}
+              {privacy && (
+                <>
+                  {" "}
+                  <a
+                    href={privacy}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-link underline underline-offset-4"
+                  >
+                    {c.privacyNote.link}
+                    <span className="sr-only"> {ui[locale].a11y.newTab}</span>
+                  </a>
+                </>
+              )}
             </p>
           </form>
         )}

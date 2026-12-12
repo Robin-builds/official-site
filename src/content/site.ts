@@ -66,9 +66,9 @@ export const URLS = {
   whatsappGeneralEn: whatsappLink("Hi, I'd like to know more about Almaceo"),
   whatsappPartner: whatsappLink("Hola, quiero ser partner de Almaceo"),
   whatsappPartnerEn: whatsappLink("Hi, I'd like to become an Almaceo partner"),
-  // PLACEHOLDER: URL real de la política de privacidad.
-  privacyPolicy: "https://chileapps.cl/privacidad",
-  chileapps: "https://chileapps.cl",
+  // Política externa: null mientras no exista una. Sin ella ni página propia, no se enlaza
+  // privacidad en ningún lado (ver privacyHref en lib/i18n).
+  privacyPolicy: null as string | null,
   // Inicio de sesión de la versión web (panel web) para usuarios existentes
   webAppLogin: "https://stockflow-web-eight.vercel.app/login",
   // Script de medición de clics, solo en Planes: sin cookies ni datos personales
@@ -347,7 +347,7 @@ const uiEs = {
   footer: {
     navLabel: "Enlaces de Almaceo",
     tagline: "Control de inventario para pymes chilenas.",
-    byline: "Almaceo by chileapps.cl",
+    byline: "Almaceo · Hecho en Chile",
     pagesTitle: "Sitio",
     moreTitle: "Contacto y cuenta",
     privacyLabel: "Política de privacidad",
@@ -400,7 +400,7 @@ export const ui: Localized<typeof uiEs> = {
     footer: {
       navLabel: "Almaceo links",
       tagline: "Inventory control for small businesses.",
-      byline: "Almaceo by chileapps.cl",
+      byline: "Almaceo · Made in Chile",
       pagesTitle: "Site",
       moreTitle: "Contact and account",
       privacyLabel: "Privacy policy",

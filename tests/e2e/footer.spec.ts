@@ -3,13 +3,13 @@
  */
 import { expect, test } from "@playwright/test";
 import { URLS } from "@/content/site";
-import { isPublished, pageHref } from "@/lib/i18n";
+import { privacyHref } from "@/lib/i18n";
 import { VIEWPORTS, gotoReady, publishedRoutes, setTheme } from "./fixtures";
 
 const routes = publishedRoutes("es");
-// Privacidad: la página propia si tiene texto; si no, la política externa (research R11)
-const privacyHref = isPublished("privacy", "es") ? pageHref("privacy", "es") : URLS.privacyPolicy;
-const expected = [...routes, URLS.webAppLogin, privacyHref];
+// Privacidad: la página propia, la política externa o ninguna (research R11)
+const privacy = privacyHref("es");
+const expected = [...routes, URLS.webAppLogin, ...(privacy ? [privacy] : [])];
 
 for (const route of routes) {
   test(`SC-009 ${route}: el pie enlaza todos los destinos publicados`, async ({ page }) => {
