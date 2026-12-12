@@ -95,6 +95,9 @@ Anotar aquí el resultado y lo que se verificó del proveedor:
 2. Variables de Production con claves **live** y la base de producción.
 3. Endpoint de webhook live en Fintoc → `https://almaceo.cl/api/fintoc/webhook`.
 4. `almaceo.cl` verificado en Resend.
-5. Lighthouse móvil: `/planes` (es/en) ≥ 90/95/95; página de retorno Accessibility ≥ 95 y
+5. Resultado 2026-12-12 (Lighthouse 12, móvil, build de producción local): `/planes` 92/98/100;
+   `/planes/pago` Performance 93, Accessibility 100 (SEO 66 solo por `noindex`, intencional).
+   `/en/plans` pendiente hasta publicar el inglés (`en.published = false`).
+   Lighthouse móvil: `/planes` (es/en) ≥ 90/95/95; página de retorno Accessibility ≥ 95 y
    Performance ≥ 80 (SC-007).
 6. Una contratación real con tarjeta y su cancelación con devolución (SC-009).
