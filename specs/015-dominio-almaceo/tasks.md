@@ -91,7 +91,12 @@ literal `https://almaceo.cl` en los tests. Los tests se escriben primero y deben
 
 **Independent Test**: T008 cubre la regex; SC-008 se mide en la vista previa real.
 
-- [ ] T011 [US3] Tras el push de la rama, correr `curl -sI <url de la vista previa>` (SC-008): no debe ser un 308 a `almaceo.cl`. En el HTML de `/` de la vista previa, `canonical` y `og:url` en `https://almaceo.cl`. Anotar el resultado en este archivo.
+- [X] T011 [US3] Tras el push de la rama, correr `curl -sI <url de la vista previa>` (SC-008): no debe ser un 308 a `almaceo.cl`. En el HTML de `/` de la vista previa, `canonical` y `og:url` en `https://almaceo.cl`. Anotar el resultado en este archivo.
+  - **Resultado 2026-12-11** (vista previa `storeflow-official-site-fr1z8llq8-robin-builds.vercel.app`,
+    commit `17dafad`): `curl -sI /planes?x=1` → `302` al login SSO de Vercel (protección activa) con
+    `X-Robots-Tag: noindex`; no es un 308 a `almaceo.cl` ✓. HTML de `/` (vía `vercel curl`): canonical
+    `https://almaceo.cl`, `og:url` `https://almaceo.cl`, hreflang `es-CL` y `x-default` en
+    `https://almaceo.cl` ✓.
 
 ---
 
