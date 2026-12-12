@@ -307,8 +307,8 @@ producción.
 
 - [ ] T052 Con la 015 ya en `main`:
   1. ✔ (2026-12-12) APP: aplicar la migración de billing a **Almaceo** (producción) y correr su test SQL;
-  2. variables de **Production** con claves live y la base de producción;
-  3. webhook live → `https://almaceo.cl/api/fintoc/webhook`;
+  2. ✔ (2026-12-12) variables de **Production** con claves live y la base de producción;
+  3. ✔ (2026-12-12) webhook live → `https://almaceo.cl/api/fintoc/webhook` (7 eventos, como el de prueba); `FINTOC_WEBHOOK_SECRET` separado: live solo en Production, prueba solo en Preview;
   4. `almaceo.cl` verificado en Resend y `BILLING_FROM_EMAIL` cargada.
 
   Cada paso, con confirmación explícita del owner.
