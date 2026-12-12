@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { BILLING_ENV, BILLING_FX, BILLING_URL, MOCK_URL, NO_VARS_URL } from "./tests/e2e/support/billing-mocks";
 
 /**
  * Suite e2e de la spec 010 (research R8, contracts/verification.md).
@@ -19,12 +20,48 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
-  webServer: {
-    command: "npm run build && npm run start -- -p 3100",
-    url: "http://localhost:3100",
-    // En local reutiliza un servidor ya levantado en :3100; en CI siempre uno nuevo
-    reuseExistingServer: !process.env.CI,
-    // El build de Next tarda; 3 minutos de margen
-    timeout: 180_000,
-  },
+  webServer: [
+    // Build normal, sin variables de cobro. E2E_ONLY=billing lo omite (CI del webhook, T056).
+    ...(process.env.E2E_ONLY === "billing"
+      ? []
+      : [
+          {
+            command: "npm run build && npm run start -- -p 3100",
+            url: "http://localhost:3100",
+            // En local reutiliza un servidor ya levantado en :3100; en CI siempre uno nuevo
+            reuseExistingServer: !process.env.CI,
+            // El build de Next tarda; 3 minutos de margen
+            timeout: 180_000,
+          },
+        ]),
+    // Cobro (spec 014, T054): simulador de Fintoc y Supabase, sin red real
+    {
+      command: "node tests/e2e/support/billing-mock-server.mjs",
+      url: `${MOCK_URL}/__health`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 15_000,
+    },
+    // Segundo build en .next-billing con claves de prueba que apuntan al simulador
+    {
+      command: `npx next build && npx next start -p ${BILLING_FX.ports.billing}`,
+      url: BILLING_URL,
+      env: BILLING_ENV,
+      reuseExistingServer: !process.env.CI,
+      timeout: 240_000,
+    },
+    // El mismo build, sin claves al ejecutar: /api/checkout 503 y el webhook 500
+    {
+      command: `npx next start -p ${BILLING_FX.ports.noVars}`,
+      url: NO_VARS_URL,
+      env: {
+        NEXT_DIST_DIR: ".next-billing",
+        FINTOC_SECRET_KEY: "",
+        FINTOC_WEBHOOK_SECRET: "",
+        SUPABASE_URL: "",
+        SUPABASE_SERVICE_ROLE_KEY: "",
+      },
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+    },
+  ],
 });

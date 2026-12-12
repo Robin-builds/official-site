@@ -1,0 +1,37 @@
+# Principio VIII (constitución 7.0.0): "test en CI que un webhook con firma inválida responde 401".
+# Spec 014, T056. Corre en cada push y pull request; si falla, no se publica.
+#
+# Levanta solo el build de cobro de prueba y el simulador local de Fintoc/Supabase
+# (E2E_ONLY=billing, ver playwright.config.ts). Sin secretos reales: las claves son de juguete y
+# están en tests/e2e/support/billing-fixtures.json.
+name: billing-webhook
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  webhook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      E2E_ONLY: billing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/e2e/billing-webhook.spec.ts
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

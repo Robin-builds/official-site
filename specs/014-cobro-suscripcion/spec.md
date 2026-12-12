@@ -387,31 +387,31 @@ verificar que en ambos casos se ofrece el formulario de intención y no se cobra
 
 ### Measurable Outcomes
 
-- **SC-001** *(manual, modo test de Fintoc)*: En modo de prueba del proveedor, las 4 combinaciones plan ×
+- **SC-001**: *(manual, modo test de Fintoc)* En modo de prueba del proveedor, las 4 combinaciones plan ×
   periodicidad, con bandera Fundador encendida y apagada (8 casos), cobran exactamente el monto de
   la tarjeta y con la frecuencia correcta: 8/8.
-- **SC-002** *(auto)*: En la batería de avisos (válidos, repetidos, desordenados, sin firma,
+- **SC-002**: *(auto)* En la batería de avisos (válidos, repetidos, desordenados, sin firma,
   con firma inválida, checkout terminado sin cobro): 0 suscripciones activas sin cobro pagado, 0
   avisos procesados dos veces y el 100 % de los avisos sin firma válida rechazados sin cambio. La
   prueba corre en cada integración y bloquea la publicación si falla.
-- **SC-003** *(auto, SQL en el repo de la app)*: Con credenciales públicas o de cliente, el 100 % de los intentos de
+- **SC-003**: *(auto, SQL en el repo de la app)* Con credenciales públicas o de cliente, el 100 % de los intentos de
   escribir suscripciones o cobros falla.
-- **SC-004** *(auto, SQL en el repo de la app)*: Con la sesión de una cuenta de prueba, la consulta de plan vigente
+- **SC-004**: *(auto, SQL en el repo de la app)* Con la sesión de una cuenta de prueba, la consulta de plan vigente
   devuelve el plan correcto en los 4 estados (pendiente, activa, con pago pendiente, cancelada) y
   el 100 % de los intentos de leer otro correo o listar suscripciones falla.
-- **SC-005** *(auto)*: Ningún botón de Free, de una combinación sin cobro activo o de algo
+- **SC-005**: *(auto)* Ningún botón de Free, de una combinación sin cobro activo o de algo
   "Próximamente" puede iniciar un cobro (prueba sobre el contenido y sobre el servidor).
-- **SC-006** *(auto)*: La página de retorno muestra "Pago confirmado" a más tardar 10
+- **SC-006**: *(auto)* La página de retorno muestra "Pago confirmado" a más tardar 10
   segundos después de que el registro marca la suscripción activa.
-- **SC-007** *(manual, Lighthouse móvil)*: `/planes` en ambos idiomas mantiene Performance ≥
+- **SC-007**: *(manual, Lighthouse móvil)* `/planes` en ambos idiomas mantiene Performance ≥
   90, Accessibility ≥ 95 y SEO ≥ 95; la página de retorno alcanza Accessibility ≥ 95 y Performance
   ≥ 80 y declara no indexarse.
-- **SC-008** *(auto)*: 360 px sin scroll horizontal en el formulario del plan y la página de
+- **SC-008**: *(auto)* 360 px sin scroll horizontal en el formulario del plan y la página de
   retorno, en tema claro y oscuro, ambos idiomas.
-- **SC-009** *(manual, pendiente de producción)*: El cliente completa la contratación, desde tocar
+- **SC-009**: *(manual, pendiente de producción)* El cliente completa la contratación, desde tocar
   el botón hasta "Pago confirmado" con tarjeta, en menos de 3 minutos. Sin medición automatizada:
   se verifica con una contratación real en producción.
-- **SC-010** *(manual, pendiente de producción)*: Durante el primer mes, el owner no activa ningún
+- **SC-010**: *(manual, pendiente de producción)* Durante el primer mes, el owner no activa ningún
   plan a mano para las combinaciones con cobro activo. Se verifica revisando el registro contra
   los cobros del panel del proveedor.
 

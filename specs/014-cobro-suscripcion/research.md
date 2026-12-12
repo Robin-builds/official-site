@@ -241,8 +241,10 @@ el checkout, y a `intencion` cuando abre el formulario (FR-035). Sin correo, RUT
 | `SUPABASE_URL` | Sandbox | Almaceo | solo servidor (sin `NEXT_PUBLIC_`) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Sandbox | Almaceo | solo servidor; nunca al cliente |
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL` | existentes | existentes | |
-| `BILLING_FROM_EMAIL` | sin definir (remitente de prueba, solo llega al owner) | `Almaceo <pagos@almaceo.cl>` | requiere el dominio verificado (R12) |
+| `BILLING_FROM_EMAIL` | `Almaceo <pagos@almaceo.cl>` (dominio verificado el 2026-12-12); sin ella, remitente de prueba que solo llega al owner | `Almaceo <pagos@almaceo.cl>` | requiere el dominio verificado (R12) |
 | `FINTOC_API_BASE` | solo en pruebas e2e (servidor simulado) | sin definir | si falta, se usa la URL de `URLS` |
+| `NEXT_PUBLIC_BILLING_TEST_DISABLE` | sin definir | sin definir | solo pruebas e2e: apaga combinaciones (`premium:annual`) sin tocar el contenido |
+| `NEXT_DIST_DIR` | sin definir | sin definir | solo pruebas e2e: el build de cobro de prueba va a `.next-billing` |
 
 Sin variables de Fintoc o Supabase, el botón cae al formulario de intención (FR-008): una Preview
 sin configurar no rompe la página.

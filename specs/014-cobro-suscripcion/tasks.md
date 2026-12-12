@@ -80,7 +80,7 @@ el owner en T001; research R2). Todas las demás van en este repositorio.
   - `billingConfigured()`: las 4 variables presentes.
   - `rpc<T>(fn, args)`: `fetch` a `${SUPABASE_URL}/rest/v1/rpc/${fn}` con `apikey` y `Authorization: Bearer` de la service role.
   - Errores tipados sin datos personales en los logs.
-- [ ] T054 Infraestructura de pruebas e2e en `playwright.config.ts` + `tests/e2e/support/billing-mocks.ts`:
+- [X] T054 Infraestructura de pruebas e2e en `playwright.config.ts` + `tests/e2e/support/billing-mocks.ts`:
   - un servidor simulado local de Fintoc (crear sesión, cancelar) y de PostgREST (las RPC de billing con respuestas fijas por `i` y por correo);
   - varios `webServer`/proyectos con entornos distintos: (a) **sin** variables de cobro (T023 503, T045); (b) con secretos de prueba, `SUPABASE_URL`/`FINTOC_API_BASE` al simulado (T023, T024); (c) con `SUPABASE_URL` a un host inexistente (T016);
   - cómo simular `billing: false` sin tocar `src/content/planes.ts`: una variable de solo pruebas leída en `PlansPage.tsx`, documentada en el comentario.
@@ -106,7 +106,7 @@ cobro) y comparación del estado en Sandbox (spec US2).
 
 ### Tests de US2
 
-- [ ] T016 [P] [US2] Crear `tests/e2e/billing-webhook.spec.ts` con `request` de Playwright, sin base:
+- [X] T016 [P] [US2] Crear `tests/e2e/billing-webhook.spec.ts` con `request` de Playwright, sin base:
   - `test("SC-002 …")`: sin cabecera `Fintoc-Signature`, con `v1` alterado y con `t` de hace 301 s → **401**.
   - Un cuerpo válido firmado con otro secreto → 401.
   - Sin `FINTOC_WEBHOOK_SECRET` → 500 sin procesar.
@@ -142,7 +142,7 @@ cobro) y comparación del estado en Sandbox (spec US2).
 
   Cabecera de comentario como `src/app/api/plan-intent/route.ts`, citando el Principio VIII. Dejar T016 en verde.
 - [X] T055 [US2] APP: cobro duplicado (FR-019, research R10 punto 3). En `billing_procesar_evento`, si un `invoice.paid` corresponde a otra suscripción de Fintoc de un correo que ya tiene una vigente, el índice único lo impide: registrar el cobro `duplicado` (sin `suscripcion_id`), no llamar a `registrar_pago` y devolver las acciones `DUPLICADO` (owner, para la devolución) y `cancelar_en_fintoc`. Caso en `supabase/tests/billing_fintoc.sql`. El webhook ejecuta la cancelación con `cancelSubscription` (T039).
-- [ ] T056 [US2] Crear `.github/workflows/billing-webhook.yml` (CI del Principio VIII: "test en CI que un webhook con firma inválida responde 401"): en cada push y pull request, `npm ci`, `npx playwright install --with-deps chromium` y `npx playwright test tests/e2e/billing-webhook.spec.ts` con el proyecto (c) de T054. Sin secretos reales: usa un `FINTOC_WEBHOOK_SECRET` de prueba definido en el propio workflow. No instala dependencias nuevas en el proyecto.
+- [X] T056 [US2] Crear `.github/workflows/billing-webhook.yml` (CI del Principio VIII: "test en CI que un webhook con firma inválida responde 401"): en cada push y pull request, `npm ci`, `npx playwright install --with-deps chromium` y `npx playwright test tests/e2e/billing-webhook.spec.ts` con el proyecto (c) de T054. Sin secretos reales: usa un `FINTOC_WEBHOOK_SECRET` de prueba definido en el propio workflow. No instala dependencias nuevas en el proyecto.
 - [X] T021 [US2] Crear `src/lib/billing-email.ts`: arma asunto y texto plano por plantilla e idioma desde `src/content/cobro.ts` y envía con Resend (`fetch`, mismo patrón que `/api/plan-intent`). Remitente: `Almaceo <pagos@almaceo.cl>` si existe `BILLING_FROM_EMAIL`, y si no, `onboarding@resend.dev` (solo llega al owner, research R12). El webhook lo usa para las acciones `correos`.
 - [ ] T022 [US2] Prueba de punta a punta en la vista previa: firmar a mano con el secreto de Preview un `checkout_session.finished` y un `invoice.paid` de prueba (cuerpos tomados de la documentación de Fintoc), enviarlos con `vercel curl` en ambos órdenes y repetidos, y verificar en Sandbox el estado final idéntico y un solo cobro. Anotar el resultado en `quickstart.md` § 3.
 
@@ -161,12 +161,12 @@ monto exacto con la frecuencia correcta y la página de retorno muestra el estad
 
 ### Tests de US1
 
-- [ ] T023 [P] [US1] Crear `tests/e2e/billing-checkout.spec.ts`:
+- [X] T023 [P] [US1] Crear `tests/e2e/billing-checkout.spec.ts`:
   - `POST /api/checkout` con RUT inválido, correo inválido, nombre vacío o de más de 100 caracteres → 400 con `errors` (FR-002).
   - `test("SC-005 …")`: `plan=free`, combinación con `billing` en `false` (fixture de contenido) → 400 (FR-006).
   - Un `amount`/`price`/`founder` enviado no cambia el monto que se pide a Fintoc: se verifica con un servidor de Fintoc simulado, sin red real, pasando `FINTOC_API_BASE` en el entorno de prueba (FR-003).
   - Sin variables → 503 `UNAVAILABLE` (FR-008).
-- [ ] T024 [P] [US1] Crear `tests/e2e/billing-return.spec.ts`:
+- [X] T024 [P] [US1] Crear `tests/e2e/billing-return.spec.ts`:
   - `test("SC-006 …")` y los 3 estados de `/planes/pago?i=` y `/en/plans/payment?i=`, con la RPC simulada mediante `SUPABASE_URL` apuntando a un servidor de prueba local.
   - `?i=` inexistente → "No se realizó el cobro" sin datos.
   - Correo siempre oculto (`ro***@…`).
@@ -280,7 +280,7 @@ re-suscripción tras cancelación (spec US5).
 
 **Independent Test**: combinación con `billing: false` y servidor sin variables (spec US6).
 
-- [ ] T045 [US6] Agregar a `tests/e2e/planes.spec.ts`:
+- [X] T045 [US6] Agregar a `tests/e2e/planes.spec.ts`:
   - con `billing.annual = false` en Premium (fixture), su botón abre el diálogo de intención y su `POST` va a `/api/plan-intent`;
   - con el build sin variables de Fintoc, todos los botones pagos abren el diálogo de intención;
   - el respaldo de WhatsApp sin JavaScript sigue presente;
@@ -300,7 +300,7 @@ producción.
 - [ ] T047 Modo test: casos de borde de `quickstart.md` § 3 (PAC en proceso, cancelar en el checkout, correo ya suscrito, correo sin cuenta, cobro fallido, reintentos agotados, aviso reenviado desde el panel de Fintoc). Anotar resultados.
 - [ ] T048 [P] Revisión de copy de `src/content/cobro.ts` contra los Principios I y VII. El inglés lo revisa el owner antes de publicarse (Principio VII).
 - [ ] T049 [P] Lighthouse móvil en la vista previa: `/planes` y `/en/plans` ≥ 90/95/95; página de retorno Accessibility ≥ 95 y Performance ≥ 80 (SC-007). Anotar en `quickstart.md`.
-- [ ] T050 Suite completa: `npm run build`, `npm run lint` y `npx playwright test`, incluido `traceability.spec.ts` con la 014 y un test que liste `src/app/api/` y exija exactamente `contact`, `plan-intent`, `checkout` y `fintoc/webhook` (FR-022, Principio IV). Revisar antes que no quede un `next start` huérfano en :3100 (memoria del proyecto). En el repo de la app, `supabase/tests/billing_fintoc.sql` en verde. Criterio de salida de la constitución para specs de cobro.
+- [X] T050 Suite completa: `npm run build`, `npm run lint` y `npx playwright test`, incluido `traceability.spec.ts` con la 014 y un test que liste `src/app/api/` y exija exactamente `contact`, `plan-intent`, `checkout` y `fintoc/webhook` (FR-022, Principio IV). Revisar antes que no quede un `next start` huérfano en :3100 (memoria del proyecto). En el repo de la app, `supabase/tests/billing_fintoc.sql` en verde. Criterio de salida de la constitución para specs de cobro.
 - [ ] T051 Actualizar el Sync Impact Report de `.specify/memory/constitution.md` solo si la implementación obligó a cambiar alguna regla. Si no, no se toca. Actualizar `README.md` con las variables nuevas, sin valores.
 
 ### Antes del merge y de producción (quickstart § 5)

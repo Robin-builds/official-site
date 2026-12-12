@@ -3,7 +3,7 @@
  * acciones que devuelve billing_procesar_evento, después del commit en la base.
  *
  * Texto plano, como los demás correos del sitio: nada se interpreta como HTML. Remitente:
- * BILLING_FROM_EMAIL ("Almaceo <pagos@almaceo.cl>", exige el dominio verificado en Resend,
+ * BILLING_FROM_EMAIL (la dirección de pagos del dominio propio, ya verificado en Resend;
  * research R12); sin ella, el remitente de prueba de Resend, que solo entrega al dueño de la cuenta.
  */
 import { BRAND_NAME } from "@/content/site";
