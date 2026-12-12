@@ -78,6 +78,17 @@ Anotar aquí el resultado y lo que se verificó del proveedor:
 
 ## 3. Casos de borde en modo test
 
+**T047 (2026-12-12), resultados:**
+- Correo ya suscrito → "Ese correo ya tiene una suscripción…" (409), sin abrir el pago. OK.
+- Abandonar el pago a mitad (cerrar la ventana) → intento en `creado`, sin suscripción ni cobro;
+  pasa a `expirado` cuando llegue `checkout_session.expired`.
+- RUT que ya es cliente en Fintoc → antes 409 `conflicted_request` y "No pudimos preparar el pago";
+  corregido en `ef1f5ec` (se busca el cliente por RUT y se reutiliza). Verificado en la vista
+  previa con un RUT que chocaba: abre el pago de Fintoc.
+- `success_url` y `cancel_url` son la misma página: al volver con "cancelar" se ve "Pago en
+  proceso" hasta que la sesión vence, no "No se realizó el cobro" de inmediato. Pendiente de mejora,
+  no bloquea.
+
 **T022 (2026-12-12), avisos firmados a mano y enviados con `vercel curl` a la vista previa:**
 A = `finished` → `paid`, B = `paid` → `finished`; cada aviso enviado dos veces. Los 8 respondieron
 200. En Sandbox, ambos terminan iguales: suscripción `activa` con período hasta 12-01-2027,
