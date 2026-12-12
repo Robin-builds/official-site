@@ -62,9 +62,9 @@ export function PlanCard({
         </div>
       )}
 
-      <h3 id={titleId} className="text-2xl font-bold tracking-tight text-fg">
+      <h2 id={titleId} className="text-2xl font-bold tracking-tight text-fg">
         {plan.name}
-      </h3>
+      </h2>
       <p className="mt-2 text-fg-2">{text.tagline}</p>
 
       {/* Precio: los pagos con unidad e impuesto ("IVA incluido"); Free con "Gratis para siempre" (R4) */}

@@ -122,6 +122,8 @@ for (const fg of ["--text-1", "--text-2", "--text-3", "--primary", "--link", "--
 checkPair("--on-primary", "--primary", 4.5);
 checkPair("--on-ok", "--ok", 4.5);
 for (const bg of F) checkPair("--card-accent", bg, 3);
+// "CEO" del logo (texto grande en negrita: 3:1)
+for (const bg of F) checkPair("--wordmark-ceo", bg, 3);
 for (const bg of ["--bg-top", "--surface", "--surface-2"]) checkPair("--card-border", bg, 1.5);
 checkPair("--surface", "--bg-top", 1.15);
 checkPair("--surface", "--surface-2", 1.1);

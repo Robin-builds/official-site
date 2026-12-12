@@ -140,20 +140,26 @@ for (const theme of ["light", "dark"] as const) {
       // El wordmark visible es el span aria-hidden con dos partes; al lado, el nombre accesible
       const parts = region.locator('span[aria-hidden="true"]:has(> span + span)').first().locator("> span");
       await expect(parts).toHaveText([first, second]);
-      const [c1, c2, orange] = await Promise.all([
-        parts.nth(0).evaluate((e) => getComputedStyle(e).color),
-        parts.nth(1).evaluate((e) => getComputedStyle(e).color),
-        page.evaluate(() => {
-          // Color naranja de marca resuelto en el tema actual, para comparar
+      const color = (cls: string) =>
+        page.evaluate((cls) => {
+          // Color de una clase resuelto en el tema actual, para comparar
           const probe = document.createElement("span");
-          probe.className = "text-brand-orange";
+          probe.className = cls;
           document.body.append(probe);
           const c = getComputedStyle(probe).color;
           probe.remove();
           return c;
-        }),
+        }, cls);
+      const [c1, c2, ceo, orange] = await Promise.all([
+        parts.nth(0).evaluate((e) => getComputedStyle(e).color),
+        parts.nth(1).evaluate((e) => getComputedStyle(e).color),
+        color("text-wordmark-ceo"),
+        color("text-brand-orange"),
       ]);
-      expect(c2).toBe(orange);
+      expect(c2).toBe(ceo);
+      // Oscuro: naranja de marca. Claro: naranjo oscuro, para el contraste sobre fondos claros
+      if (theme === "dark") expect(c2).toBe(orange);
+      else expect(c2).toBe("rgb(180, 83, 9)");
       expect(c1).not.toBe(c2);
       await expect(region.locator(".sr-only", { hasText: BRAND_NAME }).first()).toHaveText(BRAND_NAME);
     }

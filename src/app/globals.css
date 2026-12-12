@@ -60,6 +60,7 @@
   --ok: #5dcaa5;
   --on-ok: #0d1519;
   --wordmark-store: var(--brand-cyan);
+  --wordmark-ceo: var(--brand-orange);
   --elev-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
   /* Sombra de tarjeta resaltada (spec 004, brillo spec 007): más profunda y con un brillo
      derivado del acento de tarjeta (sin colores nuevos; en oscuro = primario, spec 008).
@@ -110,6 +111,7 @@
   --ok: #065f46;
   --on-ok: #ffffff;
   --wordmark-store: var(--brand-ink);
+  --wordmark-ceo: #b45309;
   --elev-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px -12px rgb(15 23 42 / 0.18);
   --elev-card-hover:
     0 2px 4px rgb(15 23 42 / 0.06), 0 20px 40px -12px rgb(15 23 42 / 0.2),
@@ -156,6 +158,7 @@
     --ok: #065f46;
     --on-ok: #ffffff;
     --wordmark-store: var(--brand-ink);
+    --wordmark-ceo: #b45309;
     --elev-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px -12px rgb(15 23 42 / 0.18);
     --elev-card-hover:
       0 2px 4px rgb(15 23 42 / 0.06), 0 20px 40px -12px rgb(15 23 42 / 0.2),
@@ -228,6 +231,7 @@
   --color-brand-orange: var(--brand-orange);
   --color-brand-ink: var(--brand-ink);
   --color-wordmark-store: var(--wordmark-store);
+  --color-wordmark-ceo: var(--wordmark-ceo);
 
   --shadow-card: var(--elev-card);
   --shadow-card-hover: var(--elev-card-hover);

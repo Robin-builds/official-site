@@ -9,6 +9,8 @@ type LogoProps = {
  * Logo de marca: ícono de la app sobre su tile oscuro (#0D1519, en ambos temas, como en el
  * teléfono) + wordmark "ALMA"/"CEO" en texto real.
  * El wordmark visible es aria-hidden y se anuncia "Almaceo" para que el lector no deletree.
+ * "CEO" es naranja de marca en oscuro y naranjo oscuro en claro (--wordmark-ceo), igual que "ALMA"
+ * pasa a tinta: el naranja de marca no alcanza 3:1 sobre los fondos claros.
  */
 export function Logo({ size = "header" }: LogoProps) {
   // El wordmark es igual en ambos idiomas
@@ -29,7 +31,7 @@ export function Logo({ size = "header" }: LogoProps) {
       <span className="sr-only">{accessibleName}</span>
       <span aria-hidden="true" className={`leading-none font-extrabold tracking-tight ${text}`}>
         <span className="text-wordmark-store">{first}</span>
-        <span className="text-brand-orange">{second}</span>
+        <span className="text-wordmark-ceo">{second}</span>
       </span>
     </span>
   );

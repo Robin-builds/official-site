@@ -44,7 +44,7 @@ const PRICES: Record<Locale, Record<"monthly" | "annual", string[]>> = {
   },
 };
 
-/** Tarjeta de un plan: el `article` que contiene su `h3`. */
+/** Tarjeta de un plan: el `article` que contiene su `h2`. */
 const card = (page: Page, name: string) =>
   page.locator("article", { has: page.getByRole("heading", { name, exact: true }) });
 
@@ -232,11 +232,11 @@ test("SC-008 insignia Fundador sin tapar el nombre a 360 px", async ({ page }) =
   const badge = await std.getByText(planes.es.founder.badge, { exact: true }).boundingBox();
   const title = await std.getByRole("heading", { name: "Standard", exact: true }).boundingBox();
   expect(badge, "no se encontró la insignia").not.toBeNull();
-  expect(title, "no se encontró el h3").not.toBeNull();
+  expect(title, "no se encontró el título").not.toBeNull();
   const a = badge!;
   const b = title!;
   const intersects = a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
-  expect(intersects, `insignia ${JSON.stringify(a)} cruza el h3 ${JSON.stringify(b)}`).toBe(false);
+  expect(intersects, `insignia ${JSON.stringify(a)} cruza el título ${JSON.stringify(b)}`).toBe(false);
 });
 
 // US5: "Todo lo de …" como encabezado de la lista (FR-015)
