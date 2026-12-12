@@ -305,11 +305,11 @@ producción.
 
 ### Antes del merge y de producción (quickstart § 5)
 
-- [ ] T052 Con la 015 ya en `main`:
+- [X] T052 Con la 015 ya en `main`:
   1. ✔ (2026-12-12) APP: aplicar la migración de billing a **Almaceo** (producción) y correr su test SQL;
   2. ✔ (2026-12-12) variables de **Production** con claves live y la base de producción;
   3. ✔ (2026-12-12) webhook live → `https://almaceo.cl/api/fintoc/webhook` (7 eventos, como el de prueba); `FINTOC_WEBHOOK_SECRET` separado: live solo en Production, prueba solo en Preview;
-  4. `almaceo.cl` verificado en Resend y `BILLING_FROM_EMAIL` cargada.
+  4. ✔ (2026-12-12) `almaceo.cl` verificado en Resend y `BILLING_FROM_EMAIL` cargada (solo Production).
 
   Cada paso, con confirmación explícita del owner.
 - [ ] T053 Merge de `014-cobro-suscripcion` a `main` y, en producción, una contratación real con tarjeta, su cancelación y la devolución desde el panel de Fintoc (SC-009). Verificar los correos y `plan_cambios.operador = 'fintoc'`.
