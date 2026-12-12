@@ -102,7 +102,8 @@ export const plans: Plan[] = [
     includesFrom: "free",
     // El owner la apaga a mano al completar los 100 (supuesto S-3): desaparecen juntas la
     // insignia, la línea de la tarjeta y la línea del correo
-    founder: true,
+    // TEMPORAL (T046, spec 014): apagada solo para probar en la vista previa. Volver a true antes del merge.
+    founder: false,
     billing: { monthly: true, annual: true },
   },
   {
