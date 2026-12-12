@@ -6,6 +6,12 @@
   "outputDirectory": ".next",
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "^storeflow-official-site\\.vercel\\.app$" }],
+      "destination": "https://almaceo.cl/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "^storeflow-official-site\\.vercel\\.app$" }],
       "destination": "https://almaceo.cl/:path*",

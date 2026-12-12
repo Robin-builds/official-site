@@ -92,25 +92,28 @@ type Redirect = {
 test("FR-005 FR-006 (015) la regla de vercel.json redirige solo el host viejo", () => {
   const config = JSON.parse(readFileSync(path.join(ROOT, "vercel.json"), "utf8")) as { redirects?: Redirect[] };
   const byHost = (config.redirects ?? []).filter((r) => r.has?.some((h) => h.type === "host"));
-  expect(byHost, "una sola regla por host").toHaveLength(1);
+  // En Vercel, "/:path*" no captura la portada: la raíz lleva su propia regla.
+  expect(byHost.map((r) => [r.source, r.destination])).toEqual([
+    ["/", `${SITE}/`],
+    ["/:path*", `${SITE}/:path*`],
+  ]);
 
-  const [rule] = byHost;
-  expect(rule.source).toBe("/:path*");
-  expect(rule.destination).toBe(`${SITE}/:path*`);
-  expect(rule.permanent).toBe(true); // 308
-  expect(rule.statusCode).toBeUndefined();
+  for (const rule of byHost) {
+    expect(rule.permanent, rule.source).toBe(true); // 308
+    expect(rule.statusCode, rule.source).toBeUndefined();
 
-  const host = new RegExp(rule.has!.find((h) => h.type === "host")!.value!);
-  expect(host.test(OLD_HOST), OLD_HOST).toBe(true);
-  // No toca el dominio nuevo, previews ni local: sin bucle (FR-006)
-  for (const other of [
-    "almaceo.cl",
-    "www.almaceo.cl",
-    `${OLD_PROJECT}-git-main-robin.${VERCEL}`,
-    `${OLD_PROJECT}-abc123-robin.${VERCEL}`,
-    "localhost",
-  ]) {
-    expect(host.test(other), other).toBe(false);
+    const host = new RegExp(rule.has!.find((h) => h.type === "host")!.value!);
+    expect(host.test(OLD_HOST), OLD_HOST).toBe(true);
+    // No toca el dominio nuevo, previews ni local: sin bucle (FR-006)
+    for (const other of [
+      "almaceo.cl",
+      "www.almaceo.cl",
+      `${OLD_PROJECT}-git-main-robin.${VERCEL}`,
+      `${OLD_PROJECT}-abc123-robin.${VERCEL}`,
+      "localhost",
+    ]) {
+      expect(host.test(other), other).toBe(false);
+    }
   }
 });
 
@@ -143,7 +146,7 @@ function grep(roots: string[], pattern: RegExp): string[] {
 test("SC-004 (015) el dominio de Vercel aparece solo en las dos excepciones", () => {
   // Acepta la forma con puntos escapados de la regla JSON, que un grep literal no ve (research R5)
   const vercel = grep(SCAN, /vercel\\*\.app/i);
-  const files = vercel.map((hit) => hit.replace(/:\d+$/, "")).sort();
+  const files = [...new Set(vercel.map((hit) => hit.replace(/:\d+$/, "")))].sort();
   expect(files, vercel.join("\n")).toEqual(["src/content/site.ts", "vercel.json"]);
 
   // En el código del sitio, el dominio nuevo solo como respaldo y el host viejo en ninguna parte
