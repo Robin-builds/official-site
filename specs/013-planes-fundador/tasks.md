@@ -287,7 +287,7 @@ SC-001.
     que servía el build viejo (`reuseExistingServer`); se detuvo y la suite se corrió con build nuevo.
 - [X] T035 Revisar que ningún componente tenga copy nuevo escrito a mano (Principio III): `PlanCard.tsx` y `PlansPage.tsx` solo leen de `content`. Buscar en `src/` con `grep -rni "referencial\|+ IVA\|+ VAT\|14 días\|vienen pronto"` y confirmar que no queda ninguna coincidencia.
   - **Resultado**: sin coincidencias en `src/`; `PlanCard` y `PlansPage` solo leen de `content`.
-- [X] T036 Revisión manual con `npm run dev` según `quickstart.md` §1 y §3: _(cerrada por el owner 2026-12-12: ya en producción)_
+- [ ] T036 Revisión manual con `npm run dev` según `quickstart.md` §1 y §3:
   - apagar Fundador (`founder: false`), ver que desaparecen la insignia y la línea sin dejar espacio, y volver a `true`;
   - SC-012 a 1440 y 360 px, tema claro y oscuro;
   - sin JavaScript.
@@ -307,7 +307,7 @@ SC-001.
   - `feat:` Fundador, insignias, encabezado de lista y línea del correo.
   - Pedir confirmación y hacer push de la rama `013-planes-fundador` (no de `main`). Vercel genera una vista previa de la rama.
   - **Resultado (2026-12-08)**: el owner confirmó los commits y el push de la rama.
-- [X] T039 En la vista previa de la rama, **antes del merge** (`quickstart.md` §4; Principio VI y flujo de desarrollo de la constitución): _(cerrada por el owner 2026-12-12: ya en producción)_
+- [ ] T039 En la vista previa de la rama, **antes del merge** (`quickstart.md` §4; Principio VI y flujo de desarrollo de la constitución):
   - Lighthouse móvil en `/planes`: Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95. Anotar los valores en este archivo.
     - **Resultado (2026-12-08)**, vista previa `storeflow-official-site-git-013-planes-fundador-robin-builds.vercel.app/planes` (acceso con el token OIDC de desarrollo, sin tocar la protección), 3 corridas: Performance **95 / 98 / 99**, Accessibility **98**, Best Practices 100, LCP 1,0–1,2 s, CLS 0. ✅
     - SEO **58** en la vista previa solo por el entorno: `is-crawlable` (Vercel pone `x-robots-tag: noindex` en toda vista previa) y `robots-txt` (Lighthouse pide el robots.txt sin la cabecera y recibe el login de Vercel; el archivo real responde 200 y es válido). Sin esas dos auditorías, SEO = **100**. Referencia: producción `/planes` da SEO 100 (Performance 99, Accessibility 98). ✅
