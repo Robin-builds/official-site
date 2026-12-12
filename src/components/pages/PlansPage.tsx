@@ -5,6 +5,7 @@ import type { Locale } from "@/content/types";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { PlansGrid } from "@/components/sections/PlansGrid";
 import { Container } from "@/components/ui/Container";
+import { billingConfigured } from "@/lib/billing";
 
 /**
  * Planes (specs 009 y 013): encabezado sin CTA y el apartado de planes. El `id="planes"` es el
@@ -17,6 +18,9 @@ export function PlansPage({ locale }: { locale: Locale }) {
   // Sitio en Umami Cloud (variable de Vercel, no secreta). Sin ella no se carga el script: la
   // página y el formulario funcionan igual, solo no se cuentan clics (research R1).
   const umamiId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
+  // Cobro en línea (spec 014): se decide al construir, con la página estática. Sin las variables de
+  // Fintoc y Supabase, los botones pagos abren el formulario de intención como antes (FR-008).
+  const billing = billingConfigured();
 
   return (
     <>
@@ -29,7 +33,7 @@ export function PlansPage({ locale }: { locale: Locale }) {
       <PageHeader title={c.header.title} subtitle={c.header.subtitle} locale={locale} />
       <section id="planes" aria-label={c.header.title} className="scroll-mt-24 bg-canvas py-section">
         <Container>
-          <PlansGrid locale={locale} />
+          <PlansGrid locale={locale} billing={billing} />
         </Container>
       </section>
     </>

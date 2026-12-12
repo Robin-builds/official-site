@@ -1,5 +1,35 @@
 <!--
 Sync Impact Report
+- Versión: 6.0.0 → 7.0.0 (MAJOR: se redefine el Principio IV —el sitio deja de ser
+  estático puro— y se agrega el Principio VIII "Integridad del cobro"; el cobro de
+  suscripción pasa a vivir en el sitio vía Fintoc. Spec 014-cobro-suscripcion, sesión
+  2026-12-08)
+- Principios modificados:
+  - I. Veracidad del contenido: el cobro de los planes deja de gestionarse solo fuera de
+    la app; el sitio ahora inicia y registra el cobro vía Fintoc. Lo que el checkout
+    ofrece MUST ser verdadero y funcionar; un plan en "Próximamente" no inicia cobro.
+  - II. Una conversión principal por página: en Planes, el CTA del plan recomendado pasa
+    de abrir el formulario de intención a iniciar la suscripción (checkout de Fintoc). El
+    formulario de intención queda como fallback para planes sin cobro activo.
+  - IV. Simplicidad: el sitio deja de ser estático puro. Se permite Supabase como store de
+    billing y rutas de servidor para iniciar el Checkout Session y recibir el webhook de
+    Fintoc. Se MANTIENE la prohibición de cuentas de usuario (opción A): sin login ni auth
+    de cliente en el sitio.
+  - VI. Performance como requisito: las metas Lighthouse se declaran sobre las páginas
+    públicas estáticas; la página de retorno post-checkout tiene su propio umbral.
+- Principios añadidos:
+  - VIII. Integridad del cobro (NON-NEGOTIABLE): el estado de suscripción deriva de un
+    cobro pagado; idempotencia por constraint de BD; webhook con firma verificada; el
+    estado lo escribe solo el servidor, nunca el cliente.
+- Restricciones técnicas: + Supabase como store de billing; + FINTOC_SECRET_KEY y
+  FINTOC_WEBHOOK_SECRET en env de Vercel (MUST NOT en código ni repo); + verificación de
+  la API de Fintoc contra el SDK instalado.
+- Plantillas: sin cambios (leen la constitución en tiempo de ejecución).
+- Impacto en specs existentes: 013-planes-fundador se mantiene; nace 014-cobro-suscripcion
+  (el botón de intención de 009/013 convive como fallback).
+- TODOs: ninguno
+
+Sync Impact Report anterior
 - Versión: 5.0.2 → 6.0.0 (MAJOR: se redefine la excepción "Planes" del Principio I, spec
   013-planes-fundador, sesión 2026-12-07)
 - Principios modificados:
@@ -137,8 +167,9 @@ Sync Impact Report anterior
   que no sean reales y verificables.
 - Excepción "Planes": solo la página Planes puede mostrar montos, y MUST ser los precios finales que
   el owner cobra hoy por cada plan, con el IVA incluido y dicho junto al precio. No requiere aviso de
-  precios referenciales. Puede decir que los planes pagados se contratan hoy (el pago lo gestiona el
-  owner). Las condiciones comerciales que muestre (ofertas, cupos, beneficios) MUST ser compromisos
+  precios referenciales. Puede decir que los planes pagados se contratan hoy; el cobro lo inicia y registra el
+  sitio vía Fintoc (ver Principio VIII). Lo que el checkout ofrezca MUST ser verdadero y
+  funcionar; un plan marcado "Próximamente" MUST NOT iniciar cobro. Las condiciones comerciales que muestre (ofertas, cupos, beneficios) MUST ser compromisos
   vigentes del owner y MUST retirarse cuando dejen de estarlo. MUST marcar como "Próximamente" toda
   función de un plan que hoy no exista en la app publicada. Ninguna otra página MUST mostrar montos.
 - La sección de testimonios MUST renderizarse solo si el array `testimonios` contiene datos reales.
@@ -163,9 +194,10 @@ Una afirmación falsa en el sitio invalida toda la estrategia de canal.
   - "Contacto": su CTA principal es el envío del formulario, que manda los datos del visitante
     por correo a Almaceo. El botón directo a WhatsApp y el código QR MUST ser visualmente
     subordinados a ese envío.
-  - "Planes": su CTA principal es el botón del plan recomendado (Standard), que abre el formulario
-    de intención. Los botones de los otros planes (incluido "Empezar gratis", que va a Google Play)
-    MUST ser visualmente subordinados a ese botón.
+  - "Planes": su CTA principal es el botón del plan recomendado (Standard), que inicia la
+    suscripción (checkout hospedado de Fintoc). El formulario de intención queda como fallback
+    para planes sin cobro activo. Los botones de los otros planes (incluido "Empezar gratis", que
+    va a Google Play) MUST ser visualmente subordinados a ese botón.
 - Las CTA secundarias (por ejemplo "Ver cómo funciona", "Ver la guía") MUST ser visualmente
   subordinadas a la principal de esa página.
 - Los enlaces del menú de navegación y del pie no cuentan como CTA y MUST NOT competir visualmente
@@ -193,14 +225,23 @@ cambia (prueba cerrada → producción) y no debe requerir buscar enlaces en el 
 implicar tocar JSX, y repartir el contenido por página evita un archivo inmanejable.
 
 ### IV. Simplicidad
-- El sitio MUST ser estático: sin backend, sin Supabase, sin cuentas, sin CMS, sin buscador con
-  servidor y sin formularios que envíen datos.
-- Excepciones (solo estas dos rutas de servidor):
+- El sitio NO tiene cuentas de usuario: MUST NOT haber login, auth de cliente ni portal de
+  autogestión en el sitio. El checkout lo hospeda Fintoc y el cliente se suscribe sin crear
+  cuenta. MUST NOT agregarse librería de auth ni sesión de usuario sin una nueva enmienda.
+- El sitio MUST mantenerse estático salvo por las rutas de servidor y el store de billing que esta
+  constitución autoriza: sin CMS, sin buscador con servidor y sin otros formularios que envíen o
+  guarden datos.
+- Rutas de servidor permitidas (solo estas):
   - `/api/contact` recibe el formulario de Contacto y lo envía por correo al owner con Resend.
   - La ruta del formulario de intención de la página Planes recibe plan, periodicidad, precio
-    mostrado, correo, idioma y origen, y los envía por correo al owner con Resend.
-  - Ambas MUST validar en el servidor y MUST NOT guardar, registrar ni medir los datos (fuera del
-    correo mismo). Cualquier otra ruta de servidor requiere una nueva enmienda.
+    mostrado, correo, idioma y origen, y los envía por correo al owner con Resend. Estas dos MUST
+    validar en el servidor y MUST NOT guardar, registrar ni medir los datos (fuera del correo mismo).
+  - La ruta que crea el Checkout Session de Fintoc (cobro de suscripción) y la ruta que recibe el
+    webhook de Fintoc. Ambas se rigen por el Principio VIII.
+  - Cualquier otra ruta de servidor requiere una nueva enmienda.
+- Store de billing: se permite Supabase SOLO para el estado de suscripción, los cobros y los eventos
+  de webhook (Principio VIII). MUST NOT usarse para datos personales de visitantes ni para medir
+  navegación.
 - Medición: se permite una sola herramienta de medición liviana, sin cookies de seguimiento ni datos
   personales, y solo para contar los clics en los botones de la página Planes (plan, periodicidad,
   tipo e idioma). MUST NOT usarse para medir otras páginas o acciones sin una nueva enmienda.
@@ -226,7 +267,10 @@ es la señal de disposición a pagar que se quiere validar antes de construir el
 **Justificación:** el público usa la app en el celular; el sitio lo ven en el mismo dispositivo.
 
 ### VI. Performance como requisito
-- Cada página MUST alcanzar en Lighthouse móvil Performance ≥ 90, Accessibility ≥ 95 y SEO ≥ 95.
+- Cada página pública y estática MUST alcanzar en Lighthouse móvil Performance ≥ 90,
+  Accessibility ≥ 95 y SEO ≥ 95.
+- La página de retorno post-checkout (depende de estado que llega por webhook) MUST alcanzar
+  Accessibility ≥ 95 y SEO ≥ 95; su umbral de Performance se fija en la spec del cobro.
 - Las imágenes MUST servirse con `next/image` y las fuentes con `next/font`.
 - `"use client"` MUST usarse solo en componentes con interacción real.
 - `npm run build` sin errores es condición necesaria, NO suficiente, para dar algo por terminado.
@@ -252,6 +296,31 @@ es la señal de disposición a pagar que se quiere validar antes de construir el
 **Justificación:** el lector es un dueño de minimarket o un contador, no un desarrollador; y una guía
 que nombra distinto lo que ve en pantalla lo confunde.
 
+### VIII. Integridad del cobro (NON-NEGOTIABLE)
+- El estado `active` de una suscripción MUST derivar de un cobro efectivamente pagado, NO de que
+  el cliente haya terminado el checkout.
+- El sitio MUST NOT dar ni mantener acceso de pago sin un cobro correspondiente, ni cobrar sin una
+  suscripción vigente.
+- Ningún evento de Fintoc MUST procesarse dos veces (idempotencia).
+- El endpoint del webhook MUST NOT aceptar un evento sin firma válida de Fintoc.
+- El estado de suscripción lo escribe SOLO el flujo de servidor que procesa el webhook; el cliente
+  MUST NOT poder mutarlo.
+
+**Enforcement (cómo se hace cumplir, nivel mecánico):**
+- Idempotencia: tabla `webhook_events` con `fintoc_event_id` UNIQUE; un duplicado falla por
+  constraint de BD, no por recordarlo.
+- Firma válida: verificación obligatoria en el endpoint + test en CI que un webhook con firma
+  inválida responde 401 y no muta estado.
+- Cliente no escribe estado: RLS en Supabase impide a los roles anon/cliente escribir en las tablas
+  de billing; solo el service role del servidor lo hace + test que lo prueba.
+- `active` ⇐ pago real: el estado se setea en el evento de invoice/charge pagado, no en
+  `checkout_session.finished` por sí solo.
+- Pagos fallidos: un cobro fallido MUST marcar `past_due` y disparar reintentos/aviso antes de
+  cortar acceso; el corte a `canceled` ocurre solo al agotar los reintentos definidos en la spec.
+
+**Justificación:** es el segundo activo del proyecto después de la confianza del canal. Un cobro
+incorrecto o un acceso regalado no se recupera con una disculpa.
+
 ## Restricciones técnicas
 
 - Stack: Next.js (App Router) + TypeScript (strict) + Tailwind CSS, deploy en Vercel.
@@ -262,6 +331,12 @@ que nombra distinto lo que ve en pantalla lo confunde.
 - Server Components por defecto; cada página se genera de forma estática.
 - `/api/contact` y la ruta de intención de Planes leen `RESEND_API_KEY` y `CONTACT_TO_EMAIL` de las
   variables de entorno de Vercel; MUST NOT escribirse en el código ni en el repositorio.
+- El cobro usa Fintoc. `FINTOC_SECRET_KEY` y `FINTOC_WEBHOOK_SECRET` se leen de las variables de
+  entorno de Vercel; MUST NOT escribirse en el código ni en el repositorio.
+- El estado de billing vive en Supabase; su URL y su service role se leen de env de Vercel y MUST
+  NOT escribirse en el código ni el repositorio. El service role MUST NOT exponerse al cliente.
+- Antes de usar una API de Fintoc o de su SDK, su firma y sintaxis MUST verificarse contra la
+  versión instalada (Context7 o docs oficiales). MUST NOT inventarse firmas.
 - Antes de usar una API de Next.js o Tailwind, su firma y sintaxis MUST verificarse contra la versión
   instalada (Context7 o docs oficiales). MUST NOT asumirse Tailwind v3 vs v4.
 - Metadata obligatoria por página e idioma: title, description, Open Graph propios, `lang`
@@ -285,7 +360,8 @@ que nombra distinto lo que ve en pantalla lo confunde.
 - Commits en Conventional Commits (`feat:`, `fix:`, `style:`, `content:`, `docs:`); una rama por
   spec, merge a `main` cuando cumple sus criterios de aceptación.
 - Criterios de aceptación de cada spec: build limpio + Principios V y VI verificados en cada página
-  afectada + revisión del copy contra el Principio I.
+  afectada + revisión del copy contra el Principio I. Para specs que toquen cobro, además los
+  verificadores del Principio VIII (idempotencia, firma, RLS, estado ⇐ pago) en verde.
 
 ## Gobernanza
 
@@ -298,4 +374,4 @@ que nombra distinto lo que ve en pantalla lo confunde.
   - MINOR: se agrega un principio o sección, o se amplía materialmente una regla.
   - PATCH: aclaraciones de redacción sin cambio de significado.
 
-**Version**: 6.0.0 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-12-07
+**Version**: 7.0.0 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-12-08

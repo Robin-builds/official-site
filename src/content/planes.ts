@@ -15,6 +15,11 @@
  * Solo usa `import type`: así `specs/013-planes-fundador/planes-check.mjs` lo importa con Node
  * sin compilar (research R9).
  *
+ * Cobro en línea (spec 014): la marca `billing` de cada plan pagado decide, por periodicidad, si el
+ * botón inicia el checkout de Fintoc o abre el formulario de intención. Apagar una combinación es
+ * cambiar su `true` por `false` aquí; el resto del sitio lo lee con billingActive() de
+ * src/lib/billing-plans.ts.
+ *
  * Plantillas: "{plan}", "{n}", "{period}" y "{price}" se reemplazan al mostrar.
  */
 import type { Locale, Localized } from "./types";
@@ -32,7 +37,14 @@ export type Plan = {
   warehouses: number | "unlimited"; // límite principal, en bodegas (FR-004)
   recommended: boolean; // exactamente uno: standard (FR-003)
   includesFrom: PlanId | null; // la lista abre con "Todo lo de <plan>" (FR-002b)
-  founder: boolean; // oferta Fundador; solo standard (FR-011: una sola bandera)
+  // Oferta Fundador; solo standard (FR-011: una sola bandera). Con cobro en línea (spec 014) el
+  // cupo lo cuida la app (registrar_pago). Para cerrar la oferta (research R11): poner false aquí,
+  // desplegar y fijar el cupo de la ola 1 en lo ya otorgado (consulta en
+  // specs/014-cobro-suscripcion/quickstart.md § 4).
+  founder: boolean;
+  // Cobro en línea por periodicidad (spec 014, FR-001): true = el botón inicia el checkout de
+  // Fintoc; false = abre el formulario de intención. Free no la tiene: nunca inicia un cobro (FR-006)
+  billing?: Record<Period, boolean>;
 };
 
 export type PlanText = { tagline: string; items: PlanItem[] };
@@ -91,6 +103,7 @@ export const plans: Plan[] = [
     // El owner la apaga a mano al completar los 100 (supuesto S-3): desaparecen juntas la
     // insignia, la línea de la tarjeta y la línea del correo
     founder: true,
+    billing: { monthly: true, annual: true },
   },
   {
     id: "premium",
@@ -100,6 +113,7 @@ export const plans: Plan[] = [
     recommended: false,
     includesFrom: "standard",
     founder: false,
+    billing: { monthly: true, annual: true },
   },
 ];
 

@@ -15,6 +15,8 @@ import { isPublished, pageHref } from "@/lib/i18n";
 import { buildIntentEmail } from "@/lib/planes";
 import { fillTemplate } from "@/lib/text";
 import { VIEWPORTS, gotoReady, setTheme } from "./fixtures";
+import { BILLING_URL } from "./support/billing-mocks";
+import { cobro } from "@/content/cobro";
 
 const LOCALES: Locale[] = ["es", "en"];
 
@@ -257,3 +259,73 @@ for (const { path, l } of PLAN_PAGES) {
     }
   });
 }
+
+// ---------------------------------------------------------------- Cobro en línea (spec 014, US6, T045)
+// :3100 es el build sin variables de cobro; BILLING_URL (:3101) el build con cobro de prueba, donde
+// Premium anual está apagado con NEXT_PUBLIC_BILLING_TEST_DISABLE (tests/e2e/support/billing-mocks.ts).
+
+const paidButton = (page: Page, l: Locale, plan: string) =>
+  page.getByRole("button", { name: fillTemplate(planes[l].cta.paid, { plan }), exact: true });
+
+test("SC-005 sin variables de cobro, todos los botones pagos abren el formulario de intención", async ({ page }) => {
+  const c = planes.es;
+  await gotoReady(page, "/planes");
+  for (const period of ["monthly", "annual"] as const) {
+    if (period === "annual") await chooseAnnual(page, "es");
+    else await waitHydrated(page);
+    for (const plan of ["Standard", "Premium"]) {
+      await paidButton(page, "es", plan).click();
+      const dialog = page.getByRole("dialog", { name: fillTemplate(c.dialog.title, { plan }) });
+      await expect(dialog, `${plan}/${period}`).toBeVisible();
+      await dialog.getByRole("button", { name: c.dialog.close, exact: true }).click();
+      await expect(dialog).toBeHidden();
+    }
+  }
+});
+
+test("SC-005 con cobro activo, una combinación apagada cae al formulario de intención", async ({ page }) => {
+  const c = planes.es;
+  let intentPosts = 0;
+  await page.route("**/api/plan-intent", (r) => {
+    intentPosts += 1;
+    return r.fulfill({ json: { ok: true } });
+  });
+  await page.route("**/api/checkout", () => {
+    throw new Error("una combinación apagada llamó a /api/checkout");
+  });
+  await gotoReady(page, `${BILLING_URL}/planes`);
+  await chooseAnnual(page, "es");
+
+  // Premium anual: apagado en este build → formulario de intención y POST a /api/plan-intent
+  await paidButton(page, "es", "Premium").click();
+  await expect(page.getByRole("dialog", { name: fillTemplate(c.dialog.title, { plan: "Premium" }) })).toBeVisible();
+  // Sin nombre: al enviar, el diálogo de intención cambia su título por el de confirmación
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel(c.dialog.fields.email.label, { exact: true }).fill("prueba@empresa.cl");
+  await dialog.getByRole("button", { name: c.dialog.submit, exact: true }).click();
+  await expect(dialog.getByRole("status")).toBeVisible();
+  expect(intentPosts).toBe(1);
+  await dialog.getByRole("button", { name: c.dialog.close, exact: true }).click();
+
+  // Standard anual sí cobra en línea: abre "Contratar Standard"
+  await paidButton(page, "es", "Standard").click();
+  await expect(page.getByRole("dialog", { name: fillTemplate(cobro.es.dialog.title, { plan: "Standard" }) })).toBeVisible();
+});
+
+test("SC-005 lo 'Próximamente' no tiene botón ni enlace de cobro", async ({ page }) => {
+  await gotoReady(page, `${BILLING_URL}/planes`);
+  const soon = page.locator("#planes li", { hasText: planes.es.soon });
+  expect(await soon.count()).toBeGreaterThan(0);
+  for (const item of await soon.all()) {
+    await expect(item.locator("button, a")).toHaveCount(0);
+  }
+});
+
+test.describe("cobro sin JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("con cobro activo sigue el respaldo de WhatsApp sin JavaScript", async ({ page }) => {
+    await page.goto(`${BILLING_URL}/planes`);
+    await expect(page.locator('#planes a[href*="wa.me"]').first()).toBeAttached();
+  });
+});

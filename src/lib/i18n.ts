@@ -93,6 +93,8 @@ export function languageAlternates(locale: Locale): Record<string, string> {
   for (const guide of readyGuides()) {
     table[guideHref(guide.key, locale)] = guideHref(guide.key, other);
   }
+  // Retorno del cobro (spec 014): fuera del registro de páginas, pero con su par en el otro idioma
+  table[URLS.paymentReturn[locale]] = isPublished("home", other) ? URLS.paymentReturn[other] : pageHref("home", other);
   return table;
 }
 

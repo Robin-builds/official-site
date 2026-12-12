@@ -4,6 +4,9 @@ import { privacidad } from "./src/content/privacidad";
 import { languages } from "./src/content/site";
 
 const nextConfig: NextConfig = {
+  // Solo pruebas e2e (spec 014, T054): un segundo build con variables de cobro de prueba vive en
+  // .next-billing para no pisar el build normal. En Vercel no se define y queda .next.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   turbopack: {
     // Fija la raíz al proyecto: hay un package-lock.json suelto en una carpeta superior
     // que Next tomaría como raíz y genera un warning en el build.
