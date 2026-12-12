@@ -1,0 +1,87 @@
+# Quickstart: validar el cobro de suscripción (spec 014)
+
+Guía de validación de punta a punta. Contratos: [routes.md](contracts/routes.md),
+[billing-db.md](contracts/billing-db.md). Modelo: [data-model.md](data-model.md).
+
+## Prerrequisitos
+
+1. **Base**: migración de billing aplicada a **Almaceo-sandbox** desde el repo de la app
+   (research R2). Su test SQL termina en `OK billing_fintoc`.
+2. **Fintoc**: cuenta en modo test, con un endpoint de webhook apuntando a
+   `<url de la vista previa>/api/fintoc/webhook` y suscrito a: `checkout_session.finished`,
+   `checkout_session.expired`, `invoice.paid`, `invoice.payment_failed` y, si existe,
+   `subscription.canceled`.
+3. **Vercel (Preview)**: `FINTOC_SECRET_KEY` (test), `FINTOC_WEBHOOK_SECRET`, `SUPABASE_URL` y
+   `SUPABASE_SERVICE_ROLE_KEY` de Sandbox (research R15). Las vistas previas tienen protección
+   SSO: se leen con `vercel curl` (memoria del proyecto).
+4. **Cuenta de prueba en la app** (Sandbox) con un correo conocido, por ejemplo
+   `qa-cobro@<dominio de prueba>`.
+
+## 1. Verificadores automáticos (sin Fintoc)
+
+```bash
+npm run build
+npx playwright test tests/e2e/billing-webhook.spec.ts tests/e2e/billing-checkout.spec.ts tests/e2e/traceability.spec.ts
+```
+
+Esperado:
+- Webhook sin firma, con firma inválida o con `t` de hace más de 5 min → 401 (SC-002).
+- Checkout con RUT inválido, correo inválido, `plan=free`, combinación sin cobro activo → 400; un
+  `amount` alterado no cambia el monto (FR-003, SC-005).
+- Sin variables de Fintoc → el botón abre el formulario de intención (FR-008).
+- Trazabilidad: ningún FR-0xx de la 014 queda sin test.
+
+> Antes de correr la suite e2e, revisar que no quede un `next start` huérfano en :3100 (memoria del
+> proyecto).
+
+## 2. Contratación en modo test (SC-001, 8 casos)
+
+Para cada combinación Standard/Premium × mensual/anual, con la bandera Fundador encendida y apagada:
+
+1. En la vista previa, `/planes`, tocar el botón del plan y completar correo de la cuenta de prueba,
+   RUT válido y nombre.
+2. Pagar con la tarjeta de prueba de Fintoc.
+3. Esperado en la página de retorno: "Pago confirmado" con el monto exacto de la tarjeta y la
+   próxima fecha de cobro.
+4. Esperado en la app (Sandbox, sesión de la cuenta de prueba): `obtener_entitlement()` devuelve
+   el plan (Premium si quedó Fundador) y `vencimiento` = fin del período + 7 días (+7 más si es
+   Fundador).
+5. Esperado en los correos: confirmación al cliente (requiere `almaceo.cl` verificado en Resend,
+   research R12) y "Nueva suscripción" al owner, con "Fundador N de 100" cuando aplica.
+6. Antes del caso siguiente, liberar la cuenta: cancelar la suscripción en el panel de Fintoc o
+   seguir el paso 4 de abajo.
+
+Anotar aquí el resultado y lo que se verificó del proveedor:
+- Intervalo anual aceptado (`year` o `month`×12): ______ (research R4)
+- Calendario de los 5 reintentos: ______ → ¿cabe en 7 días? ______ (research R7)
+- ¿Existe `subscription.canceled`? ______ (research R6)
+
+## 3. Casos de borde en modo test
+
+| Caso | Cómo | Esperado |
+|---|---|---|
+| Pago en proceso | pagar con PAC de prueba | "Pago en proceso" → cambia solo o, a los 2 min, "te avisaremos por correo" |
+| Cancelar en el checkout | volver con "cancelar" | "No se realizó el cobro"; nada en `billing.suscripciones` |
+| Correo ya suscrito | contratar de nuevo con el mismo correo | mensaje "ya tienes una suscripción" (409) |
+| Correo sin cuenta | pagar con un correo nuevo, luego crear la cuenta en la app | correo `SIN_CUENTA` al owner; al crear la cuenta, plan habilitado |
+| Cobro de renovación fallido | tarjeta de prueba que falla en la renovación (o reintento forzado) | `pago_pendiente`, plan sigue, correo con enlace de pago |
+| Reintentos agotados | forzar el último fallo | `cancelada`, app en Free, suscripción cancelada en Fintoc |
+| Aviso repetido | reenviar un evento desde el panel de Fintoc | 200 y sin cambios |
+
+## 4. Operaciones del owner
+
+- **Cerrar la oferta Fundador** (research R11): poner `founder: false` en Standard
+  (`src/content/planes.ts`), desplegar y fijar el cupo en lo ya otorgado:
+  `update fundador_olas set cupo = (select count(*) from fundador_otorgamientos where ola = 1) where ola = 1;`
+- **Cancelar o devolver**: en el panel de Fintoc. Si no llega el aviso de cancelación, aplicar
+  `private.registrar_baja(empresa, '<tu nombre>')` como hoy.
+
+## 5. Antes de producción
+
+1. Migración aplicada a **Almaceo** (producción) desde el repo de la app.
+2. Variables de Production con claves **live** y la base de producción.
+3. Endpoint de webhook live en Fintoc → `https://almaceo.cl/api/fintoc/webhook`.
+4. `almaceo.cl` verificado en Resend.
+5. Lighthouse móvil: `/planes` (es/en) ≥ 90/95/95; página de retorno Accessibility ≥ 95 y
+   Performance ≥ 80 (SC-007).
+6. Una contratación real con tarjeta y su cancelación con devolución (SC-009).

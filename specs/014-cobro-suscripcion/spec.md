@@ -61,6 +61,20 @@ real, o un cobro sin el plan que se pagó (Principio VIII).
   cliente. → Se piden en el sitio antes del checkout y se envían al proveedor; el registro del
   sitio guarda solo el correo y la referencia del cliente en el proveedor (FR-017).
 
+### Ajustes del plan (2026-12-12)
+
+Hallazgos de `/speckit-plan` (ver [research.md](research.md)) que precisan la spec sin cambiar
+las decisiones del owner:
+
+- **Activación**: la base de la app ya tiene el modelo de planes, con "registrar pago" y la
+  consulta del plan vigente. La activación automática se logra registrando el pago ahí: **la app
+  no requiere cambios** (R1). La respuesta de arriba sobre "cambios en la app" queda sin efecto.
+- **Reintentos**: el proveedor reintenta solo, hasta 5 veces. El plan se mantiene con un margen
+  de cobro de 7 días y se cancela al agotarse los reintentos (FR-025, FR-026; R6, R7).
+- **Fundador**: el registro ya impide superar el cupo de 100; la bandera del sitio solo muestra u
+  oculta la oferta (FR-028; R11).
+- **Correos al cliente**: requieren verificar `almaceo.cl` en el servicio de correo (R12).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Contratar Standard o Premium con cobro automático (Priority: P1)
@@ -189,8 +203,9 @@ marca Fundador, plan otorgado y número correlativo en el correo al owner.
    otorgado Premium.
 2. **Given** se confirma una suscripción Fundador, **When** se avisa al owner, **Then** el correo
    dice "Fundador N de 100", con N = cantidad de suscripciones Fundador confirmadas.
-3. **Given** la bandera está apagada, **When** alguien contrata Standard, **Then** la tarjeta no
-   muestra la oferta, no queda marcado Fundador y el plan otorgado es Standard.
+3. **Given** se otorgaron los 100 cupos, **When** alguien paga Standard (aunque la bandera siga
+   encendida), **Then** no queda marcado Fundador y el plan otorgado es Standard; con la bandera
+   apagada, además, la tarjeta no muestra la oferta.
 4. **Given** un Fundador renueva, **When** se paga la renovación, **Then** conserva la marca y
    Premium.
 5. **Given** un Fundador cuya suscripción se canceló, **When** vuelve a contratar, **Then** la
@@ -319,16 +334,21 @@ verificar que en ambos casos se ofrece el formulario de intención y no se cobra
 - **FR-024**: Cada renovación pagada MUST extender el período pagado en un mes o un año según la
   periodicidad.
 - **FR-025**: Un cobro de renovación fallido MUST dejar la suscripción con pago pendiente,
-  mantener habilitado el plan y avisar al cliente y al owner.
-- **FR-026**: Cuando el proveedor da la suscripción por perdida tras sus reintentos, MUST quedar
-  cancelada y se MUST avisar a ambos. El calendario de reintentos es el del proveedor y MUST
-  documentarse en el plan.
+  mantener habilitado el plan y avisar al cliente (con el enlace para pagar) y al owner. El plan
+  pagado MUST seguir habilitado hasta 7 días después del fin del período pagado (margen de
+  cobro), para cubrir la demora del PAC y los reintentos.
+- **FR-026**: Los reintentos son los automáticos del proveedor (hasta 5). Cuando se agotan sin
+  cobro, la suscripción MUST quedar cancelada en el registro y en el proveedor (para que no
+  genere más cobros), la cuenta MUST volver a Free y se MUST avisar a ambos. El calendario real de
+  reintentos MUST medirse en modo de prueba y, si supera el margen, ajustarse el margen.
 - **FR-027**: Un reintento pagado MUST volver la suscripción a activa.
 
 **Fundador**
 
-- **FR-028**: Con la bandera Fundador encendida, una suscripción Standard MUST quedar marcada
-  Fundador al confirmarse su primer cobro, con el monto de Standard y plan otorgado Premium.
+- **FR-028**: Una suscripción Standard MUST quedar marcada Fundador al confirmarse su primer
+  cobro, con el monto de Standard y plan otorgado Premium, mientras queden cupos. El registro MUST
+  impedir otorgar más de 100, aunque dos pagos se confirmen a la vez. La bandera del sitio solo
+  controla si la oferta se muestra; al apagarla, el owner fija el cupo en lo ya otorgado.
 - **FR-029**: La marca Fundador MUST conservarse en las renovaciones y MUST NOT trasladarse a una
   suscripción nueva del mismo correo tras una cancelación.
 - **FR-030**: El correo al owner de cada suscripción Fundador MUST incluir "Fundador N de 100", con
@@ -423,14 +443,16 @@ si alguno queda sin cobertura.
 - Las 4 combinaciones parten con cobro activo; el owner puede desactivar cualquiera (FR-001).
 - Montos de la spec 013 sin cambios: Standard $11.990/mes o $119.900/año; Premium $21.990/mes o
   $219.900/año; IVA incluido.
-- La app de Almaceo (Android y panel web) se modifica en su propio repositorio para consultar el
-  plan vigente según FR-020 y FR-021. Esta spec no se considera en producción hasta que esa
-  consulta funcione; si la app y el registro no comparten la misma base, el plan decide cómo
-  cumplir FR-021 sin violar FR-022.
-- El cupo Fundador se cierra a mano (aclaración). Riesgo aceptado: entre la suscripción 100 y el
-  apagado de la bandera puede venderse alguna más; el contador del correo (FR-030) existe para
-  achicar esa ventana.
-- El calendario de reintentos de cobros fallidos es el del proveedor (FR-026).
+- La app de Almaceo (Android y panel web) **no requiere cambios**: ya consulta el plan vigente de
+  la cuenta con sesión iniciada y ya tiene la acción de "registrar pago" que hoy usa el owner. El
+  cobro automático usa esa misma acción (ajuste del plan, research R1). FR-020 y FR-021 se
+  verifican contra esa consulta existente.
+- El registro de cobros vive en la base de la app; su migración se versiona en el repositorio de
+  la app, que es dueño de esa base (research R2).
+- La oferta Fundador se deja de mostrar a mano (aclaración); el tope de 100 lo garantiza el
+  registro (FR-028), así que no se puede vender el cupo 101.
+- Los correos al cliente requieren verificar el dominio `almaceo.cl` en el servicio de correo; los
+  correos al owner funcionan sin eso (research R12).
 - Cancelaciones, cambios de plan y devoluciones los gestiona el owner en el panel del proveedor;
   el registro se actualiza con el aviso correspondiente.
 - Los correos usan el mismo servicio que Contacto y el formulario de intención.
@@ -442,10 +464,11 @@ si alguno queda sin cobertura.
 - Login, cuentas de usuario o portal de autogestión en el sitio (cancelar, cambiar plan, cambiar
   medio de pago): todo por el owner (Principio IV).
 - Pagos únicos o por transferencia para planes pagados.
-- Cierre automático del cupo Fundador.
+- Ocultar la oferta Fundador automáticamente al completarse el cupo (se oculta a mano; el tope lo
+  garantiza el registro).
 - Boletas, facturas o integración con el SII (Principio I).
 - Cupones o descuentos distintos de la oferta Fundador; prorrateo al cambiar de plan.
 - Cambios de montos o del copy de las tarjetas, salvo lo que exija el flujo de cobro.
 - Cobro dentro de la app Android (Google Play Billing).
-- Los cambios de pantalla en la app para mostrar el plan: los define el repositorio de la app; esta
-  spec solo fija la consulta del plan vigente.
+- Cambios en la app Android o en el panel web: la app ya muestra y aplica el plan con su modelo
+  actual.
