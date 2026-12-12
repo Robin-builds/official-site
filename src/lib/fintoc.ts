@@ -61,6 +61,16 @@ async function fintoc<T>(path: string, body?: unknown): Promise<T> {
 }
 
 /**
+ * Origen al que vuelve el cliente tras pagar. En una vista previa de Vercel (modo test de Fintoc)
+ * vuelve a esa misma vista previa, que tiene este código; en producción, al dominio del sitio.
+ * VERCEL_BRANCH_URL es una variable de sistema de Vercel (host sin protocolo).
+ */
+function returnOrigin(): string {
+  const branch = process.env.VERCEL_ENV === "preview" ? process.env.VERCEL_BRANCH_URL : undefined;
+  return branch ? `https://${branch}` : URLS.site;
+}
+
+/**
  * Crea la Checkout Session que inscribe tarjeta o PAC y cobra solo cada período (FR-004, FR-005).
  * El monto llega ya calculado por chargeFor(): aquí no se decide ningún precio.
  */
@@ -73,7 +83,7 @@ export async function createSubscriptionCheckout(p: {
   locale: "es" | "en";
   customer: { email: string; rut: string; name: string };
 }): Promise<{ redirectUrl: string; checkoutId: string; customerId: string }> {
-  const back = `${URLS.site}${URLS.paymentReturn[p.locale]}?i=${p.intentoId}`;
+  const back = `${returnOrigin()}${URLS.paymentReturn[p.locale]}?i=${p.intentoId}`;
   const recurring = p.period === "annual" ? ANNUAL_INTERVAL : MONTHLY_INTERVAL;
   const productName = `Almaceo ${p.planName} (${p.period === "annual" ? "anual" : "mensual"})`;
 
