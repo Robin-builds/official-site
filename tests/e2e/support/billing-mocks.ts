@@ -35,4 +35,5 @@ export type MockLog = {
   checkouts: Record<string, unknown>[];
   rpc: { fn: string; args: Record<string, unknown> }[];
   cancels: string[];
+  customers: Record<string, string>[];
 };

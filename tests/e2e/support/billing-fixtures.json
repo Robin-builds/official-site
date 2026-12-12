@@ -20,5 +20,6 @@
     "yaSuscrito": "ya-suscrito@empresa.cl",
     "pagoManual": "pago-manual@empresa.cl",
     "fintocCae": "fintoc-cae@empresa.cl"
-  }
+  },
+  "rutExistente": { "rut": "7.654.321-6", "customerId": "cus_e2e_existente" }
 }

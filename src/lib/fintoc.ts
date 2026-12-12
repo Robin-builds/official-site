@@ -35,13 +35,13 @@ export class FintocError extends Error {
   }
 }
 
-async function fintoc<T>(path: string, body?: unknown): Promise<T> {
+async function fintoc<T>(path: string, body?: unknown, method: "GET" | "POST" = "POST"): Promise<T> {
   const key = process.env.FINTOC_SECRET_KEY;
   if (!key) throw new FintocError("[fintoc] Falta FINTOC_SECRET_KEY");
   let res: Response;
   try {
     res = await fetch(`${URLS.fintocApi}${path}`, {
-      method: "POST",
+      method,
       headers: { Authorization: key, "Content-Type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: "no-store",
@@ -87,35 +87,55 @@ export async function createSubscriptionCheckout(p: {
   const recurring = p.period === "annual" ? ANNUAL_INTERVAL : MONTHLY_INTERVAL;
   const productName = `Almaceo ${p.planName} (${p.period === "annual" ? "anual" : "mensual"})`;
 
-  const session = await fintoc<{
-    id: string;
-    redirect_url: string;
-    customer: string | { id: string };
-  }>("/checkout_sessions", {
-    flow: "subscription",
-    // CLP no tiene unidad menor: 11990 = $11.990
-    amount: p.amount,
-    currency: "CLP",
-    success_url: back,
-    cancel_url: back,
-    payment_method_types: ["card", "pac"],
-    customer_data: {
-      tax_id: { type: "cl_rut", value: p.customer.rut },
-      name: p.customer.name,
-      email: p.customer.email,
-    },
-    line_items: [
-      {
-        price_data: { currency: "CLP", unit_amount: p.amount, product_data: { name: productName }, recurring },
-        quantity: 1,
+  type Session = { id: string; redirect_url: string; customer: string | { id: string } };
+  const create = (customer: Record<string, unknown>) =>
+    fintoc<Session>("/checkout_sessions", {
+      flow: "subscription",
+      // CLP no tiene unidad menor: 11990 = $11.990
+      amount: p.amount,
+      currency: "CLP",
+      success_url: back,
+      cancel_url: back,
+      payment_method_types: ["card", "pac"],
+      ...customer,
+      line_items: [
+        {
+          price_data: { currency: "CLP", unit_amount: p.amount, product_data: { name: productName }, recurring },
+          quantity: 1,
+        },
+      ],
+      metadata: { intento_id: p.intentoId, plan: p.plan, period: p.period },
+    });
+
+  let session: Session;
+  try {
+    session = await create({
+      customer_data: {
+        tax_id: { type: "cl_rut", value: p.customer.rut },
+        name: p.customer.name,
+        email: p.customer.email,
       },
-    ],
-    metadata: { intento_id: p.intentoId, plan: p.plan, period: p.period },
-  });
+    });
+  } catch (e) {
+    // 409: ya existe un cliente de Fintoc con ese RUT (por ejemplo, alguien que vuelve a contratar).
+    // Fintoc pide reutilizarlo con `customer` en vez de `customer_data`.
+    if (!(e instanceof FintocError && e.status === 409)) throw e;
+    const existing = await customerByRut(p.customer.rut);
+    if (!existing) throw e;
+    session = await create({ customer: existing });
+  }
 
   const customerId = typeof session.customer === "string" ? session.customer : session.customer?.id;
   if (!session.redirect_url || !session.id || !customerId) throw new FintocError("[fintoc] Respuesta de checkout incompleta");
   return { redirectUrl: session.redirect_url, checkoutId: session.id, customerId };
+}
+
+/** Id del cliente de Fintoc con ese RUT, o null. Fintoc acepta el RUT con o sin puntos y guion. */
+async function customerByRut(rut: string): Promise<string | null> {
+  const q = new URLSearchParams({ tax_id: rut, tax_id_type: "cl_rut", limit: "1" });
+  const list = await fintoc<{ id?: string }[] | { data?: { id?: string }[] }>(`/customers?${q}`, undefined, "GET");
+  const first = Array.isArray(list) ? list[0] : list.data?.[0];
+  return typeof first?.id === "string" ? first.id : null;
 }
 
 /** Cancela una suscripción en Fintoc. "Ya estaba cancelada" (409) cuenta como éxito. */

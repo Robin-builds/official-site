@@ -119,6 +119,25 @@ test("si Fintoc falla: 503 y el intento se descarta, sin guardar el correo (Prin
   expect(log.rpc.some((r) => r.fn === "billing_descartar_intento")).toBe(true);
 });
 
+test("RUT que ya es cliente de Fintoc: se reutiliza ese cliente y el pago se crea (FR-029)", async ({ request }) => {
+  const email = uniqueEmail();
+  const { rut, customerId } = BILLING_FX.rutExistente;
+  const res = await request.post(`${BILLING_URL}/api/checkout`, { data: valid(email, { rut }) });
+  expect(res.status()).toBe(200);
+  expect((await res.json()).redirectUrl).toMatch(new RegExp(`^${MOCK_URL}/pagar/`));
+
+  const log = await mockLog(request);
+  // La ruta normaliza el RUT (sin puntos); Fintoc acepta ambos formatos
+  expect(log.customers.at(-1)).toMatchObject({ tax_id: rut.replace(/\./g, ""), tax_id_type: "cl_rut" });
+  // Segundo intento: con el cliente existente y sin customer_data (Fintoc no acepta ambos)
+  const retry = log.checkouts.at(-1) as { customer?: string; customer_data?: unknown };
+  expect(retry.customer).toBe(customerId);
+  expect(retry.customer_data).toBeUndefined();
+  // El customer que se adjunta al intento es el existente
+  const adjunto = log.rpc.filter((r) => r.fn === "billing_adjuntar_checkout").at(-1);
+  expect(JSON.stringify(adjunto?.args)).toContain(customerId);
+});
+
 test("sin variables de cobro → 503 UNAVAILABLE (FR-008)", async ({ request }) => {
   const res = await request.post(`${NO_VARS_URL}/api/checkout`, { data: valid(uniqueEmail()) });
   expect(res.status()).toBe(503);

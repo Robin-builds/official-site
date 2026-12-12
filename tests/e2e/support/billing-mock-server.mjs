@@ -4,6 +4,8 @@
  * Sin dependencias: Node puro. Datos fijos en billing-fixtures.json (los mismos que leen los tests).
  *
  *   POST /v2/checkout_sessions            → sesión de checkout (500 para el correo fintocCae)
+ *                                           (409 si customer_data trae el RUT de rutExistente)
+ *   GET  /v2/customers?tax_id=…           → [cliente] para rutExistente, [] para otros
  *   POST /v2/subscriptions/:id/cancel     → 200
  *   POST /rest/v1/rpc/billing_*           → respuestas fijas por intento y por correo
  *   GET  /__log  ·  POST /__reset         → lo que recibió el simulador, para verificar (FR-003)
@@ -14,8 +16,10 @@ import { readFileSync } from "node:fs";
 
 const fx = JSON.parse(readFileSync(new URL("./billing-fixtures.json", import.meta.url), "utf8"));
 const port = Number(process.env.MOCK_PORT || fx.ports.mock);
-let log = { checkouts: [], rpc: [], cancels: [] };
+let log = { checkouts: [], rpc: [], cancels: [], customers: [] };
 let seq = 0;
+// RUT sin puntos ni guion, como lo compara Fintoc
+const rutKey = (v) => String(v ?? "").replace(/[.\-\s]/g, "").toUpperCase();
 // Estados fijados por las pruebas (POST /__estado), por id de intento: SC-006 cambia uno en vivo
 const overrides = new Map();
 
@@ -61,7 +65,7 @@ createServer((req, res) => {
     if (req.method === "GET" && url.pathname === "/__health") return send(res, 200, { ok: true });
     if (req.method === "GET" && url.pathname === "/__log") return send(res, 200, log);
     if (req.method === "POST" && url.pathname === "/__reset") {
-      log = { checkouts: [], rpc: [], cancels: [] };
+      log = { checkouts: [], rpc: [], cancels: [], customers: [] };
       return send(res, 200, { ok: true });
     }
 
@@ -74,8 +78,19 @@ createServer((req, res) => {
       if (req.headers.authorization !== fx.env.FINTOC_SECRET_KEY) return send(res, 401, { error: { code: "invalid_api_key" } });
       log.checkouts.push(body);
       if (body?.customer_data?.email === fx.emails.fintocCae) return send(res, 500, { error: { code: "internal" } });
+      // Como Fintoc: un RUT que ya tiene cliente choca con customer_data (409)
+      if (rutKey(body?.customer_data?.tax_id?.value) === rutKey(fx.rutExistente.rut)) {
+        return send(res, 409, { error: { code: "conflicted_request" } });
+      }
       const id = `cs_e2e_${log.checkouts.length}`;
-      return send(res, 200, { id, redirect_url: `http://localhost:${port}/pagar/${id}`, customer: { id: `cus_e2e_${log.checkouts.length}` } });
+      const customer = typeof body?.customer === "string" ? body.customer : `cus_e2e_${log.checkouts.length}`;
+      return send(res, 200, { id, redirect_url: `http://localhost:${port}/pagar/${id}`, customer: { id: customer } });
+    }
+    if (req.method === "GET" && url.pathname === "/v2/customers") {
+      if (req.headers.authorization !== fx.env.FINTOC_SECRET_KEY) return send(res, 401, { error: { code: "invalid_api_key" } });
+      log.customers.push(Object.fromEntries(url.searchParams));
+      const hit = rutKey(url.searchParams.get("tax_id")) === rutKey(fx.rutExistente.rut);
+      return send(res, 200, hit ? [{ id: fx.rutExistente.customerId, object: "customer" }] : []);
     }
     const cancel = url.pathname.match(/^\/v2\/subscriptions\/([^/]+)\/cancel$/);
     if (req.method === "POST" && cancel) {
