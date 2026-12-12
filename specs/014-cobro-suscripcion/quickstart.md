@@ -85,6 +85,9 @@ Anotar aquí el resultado y lo que se verificó del proveedor:
 - RUT que ya es cliente en Fintoc → antes 409 `conflicted_request` y "No pudimos preparar el pago";
   corregido en `ef1f5ec` (se busca el cliente por RUT y se reutiliza). Verificado en la vista
   previa con un RUT que chocaba: abre el pago de Fintoc.
+- Aviso repetido: "Enviar webhook de prueba" de `invoice.paid` dos veces. Fintoc manda cada vez un
+  id de evento nuevo con la misma factura de ejemplo (`inv_00000000`, `sub_00000000`). Ambos 200 y
+  `pendiente_union`, sin cobros ni suscripciones nuevas. El mismo id repetido ya se probó en T022.
 - `success_url` y `cancel_url` son la misma página: al volver con "cancelar" se ve "Pago en
   proceso" hasta que la sesión vence, no "No se realizó el cobro" de inmediato. Pendiente de mejora,
   no bloquea.
