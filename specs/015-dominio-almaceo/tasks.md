@@ -115,7 +115,11 @@ literal `https://almaceo.cl` en los tests. Los tests se escriben primero y deben
   SC-007: `www.almaceo.cl` → 308 `https://almaceo.cl/`. SC-008: vista previa de `main` → 302 al SSO de
   Vercel, sin 308. SC-009: un salto y 200 final en `https://almaceo.cl`. Canonical, robots y sitemap
   con `https://almaceo.cl`.
-- [ ] T018 Lighthouse móvil de `https://almaceo.cl/` y `/planes` (SC-010): SEO ≥ última medición (013, T039). Anotar en este archivo.
+- [X] T018 Lighthouse móvil de `https://almaceo.cl/` y `/planes` (SC-010): SEO ≥ última medición (013, T039). Anotar en este archivo.
+  Resultado 2026-12-12 (Lighthouse móvil, producción): `https://almaceo.cl/` Performance 95,
+  Accessibility 100, Best Practices 100, SEO **100** (LCP 1,3 s, CLS 0); `https://almaceo.cl/planes`
+  Performance 98, Accessibility 98, Best Practices 100, SEO **100** (LCP 1,0 s, CLS 0). Referencia 013
+  (T039, producción `/planes`): SEO 100. Sin baja.
 - [ ] T019 Fuera del repo (quickstart §4, owner): Search Console con TXT en Vercel DNS y envío de `https://almaceo.cl/sitemap.xml` (SC-011); Umami si filtra por dominio. Actualizar la memoria del proyecto (hosting en `almaceo.cl`, spec 015 en producción).
 
 ---
