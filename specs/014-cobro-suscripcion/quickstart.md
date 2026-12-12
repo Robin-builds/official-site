@@ -65,7 +65,9 @@ Resultados (2026-12-12, vista previa de la rama, Almaceo-sandbox):
   la URL (sin los signos `<` `>`), o Vercel responde 401 "Protected by Vercel Authentication".
 
 Anotar aquí el resultado y lo que se verificó del proveedor:
-- Intervalo anual aceptado (`year` o `month`×12): ______ (research R4)
+- Standard anual (17:12): avisos 200, suscripción `activa`, cobro `pagado` de $119.900 con
+  período 12-12-2026 → 12-12-2027.
+- Intervalo anual aceptado (`year` o `month`×12): **`year`** (`ANNUAL_INTERVAL` no cambia) (research R4)
 - Calendario de los 5 reintentos: ______ → ¿cabe en 7 días? ______ (research R7)
 - ¿Existe `subscription.canceled`? ______ (research R6)
 
