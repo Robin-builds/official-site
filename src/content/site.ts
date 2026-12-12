@@ -29,9 +29,35 @@ export const whatsappLink =(message: string) => `https://wa.me/${WHATSAPP_NUMBER
  */
 export const BRAND_NAME = "Almaceo";
 
+/**
+ * Dirección canónica del sitio cuando `NEXT_PUBLIC_SITE_URL` no está definida (spec 015, FR-004).
+ * Única aparición del dominio en el código del sitio.
+ */
+const SITE_URL_FALLBACK = "https://almaceo.cl";
+
+/**
+ * Dirección del sitio a partir de la variable de build (spec 015, research R3): sin valor usa el
+ * respaldo; con valor exige un origen https sin ruta, query ni fragmento, y lo devuelve normalizado
+ * (sin barra final, host en minúsculas). Un valor inválido lanza un error y hace fallar el build.
+ */
+export function resolveSiteUrl(raw: string | undefined): string {
+  const value = raw?.trim();
+  if (!value) return SITE_URL_FALLBACK;
+  const invalid = () => new Error(`NEXT_PUBLIC_SITE_URL inválida: "${value}". Debe ser un origen https, p. ej. ${SITE_URL_FALLBACK} (spec 015, FR-004)`);
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw invalid();
+  }
+  const isOrigin = url.pathname === "/" && !url.search && !url.hash && !url.username && !url.password;
+  if (url.protocol !== "https:" || !isOrigin) throw invalid();
+  return url.origin;
+}
+
 export const URLS = {
-  // PLACEHOLDER: confirmar en el primer despliegue (research R14).
-  site: "https://storeflow-official-site.vercel.app",
+  // Se fija al construir: cambiar la variable en Vercel exige redeploy (spec 015, research R2)
+  site: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   // Hoy apunta a la prueba cerrada; cambiar a la ficha de producción cuando esté publicada.
   googlePlay: "https://play.google.com/apps/testing/cl.storeflow.app",
   whatsappNumber: WHATSAPP_NUMBER,

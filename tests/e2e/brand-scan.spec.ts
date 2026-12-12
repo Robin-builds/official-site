@@ -1,5 +1,6 @@
 /**
- * Marca del sitio (specs 011 y 012): SC-006. Escaneo del código, sin navegador (research R3 de la 011).
+ * Marca del sitio (specs 011 y 012): SC-006. Desde la spec 015 el dominio viejo ya no es excepción: solo
+ * vive en la regla de redirección de vercel.json, que este escaneo no revisa. Escaneo del código, sin navegador (research R3 de la 011).
  * Falla si un archivo de src/, public/, tests/, README.md o package.json nombra una marca anterior,
  * en su contenido o en su nombre, fuera de la lista de excepciones (data-model.md).
  */
@@ -19,8 +20,8 @@ const OLD_BRAND = new RegExp(["alm" + "acea", "st" + "ore ?fl" + "ow", "st" + "o
  */
 const EXCEPTIONS = [
   "cl.stor" + "eflow.app", // ID del paquete Android en la URL de Play, inmutable
-  "stock" + "flow-web-eight.vercel.app", // panel web, otro proyecto
-  "store" + "flow-official-site.vercel.app", // dominio actual; cambia en la spec del dominio
+  // panel web, otro proyecto; armado por partes para el escaneo de dominio de la 015 (domain.spec.ts)
+  "stock" + "flow-web-eight." + "vercel" + ".app",
 ];
 
 const SCAN = ["src", "public", "tests", "README.md", "package.json"];

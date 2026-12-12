@@ -1,7 +1,8 @@
 /**
  * Marca del sitio (specs 011 y 012, contracts/verification.md): SC-001 a SC-005, SC-007, SC-008 y SC-012.
  * Recorre lo que el sitio publica según su propio sitemap.xml (research R4 de la 011), así cubre toda
- * página y guía publicada, también las que se agreguen después.
+ * página y guía publicada, también las que se agreguen después. El valor base del dominio vive en
+ * domain.spec.ts (spec 015, que reemplaza el invariante de dominio de la 012).
  */
 import { expect, test, type Page } from "@playwright/test";
 import { BRAND_NAME, URLS, ui } from "@/content/site";
@@ -11,9 +12,8 @@ import { gotoReady, setTheme } from "./fixtures";
 // (brand-scan) no detecte este archivo
 const OLD_BRAND = new RegExp(["alm" + "acea", "st" + "ore ?fl" + "ow", "st" + "ock ?fl" + "ow"].join("|"), "i");
 
-// Valores base que esta spec no puede cambiar (data-model de la 012). Van literales a propósito:
-// si alguien cambia la constante, el test falla.
-const BASE_SITE = "https://storeflow-official-site.vercel.app";
+// Valor base de la ficha de Play (data-model de la 012). Va literal a propósito: si alguien cambia la
+// constante, el test falla.
 const BASE_GOOGLE_PLAY = "https://play.google.com/apps/testing/cl.storeflow.app";
 
 /** Rutas del sitemap servido, sin el dominio (el servidor de prueba es localhost). */
@@ -25,10 +25,7 @@ async function sitemapPaths(page: Page): Promise<string[]> {
   return locs.map((loc) => loc.slice(URLS.site.length) || "/");
 }
 
-test("SC-007 sitemap, robots y canonical usan la dirección del sitio, que no cambió", async ({ page }) => {
-  // FR-010: esta spec no cambia de dominio
-  expect(URLS.site).toBe(BASE_SITE);
-
+test("SC-007 sitemap, robots y canonical usan la dirección del sitio", async ({ page }) => {
   const paths = await sitemapPaths(page);
   expect(paths.length).toBeGreaterThan(0);
 

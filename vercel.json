@@ -3,5 +3,13 @@
   "framework": "nextjs",
   "installCommand": "npm install",
   "buildCommand": "npm run build",
-  "outputDirectory": ".next"
+  "outputDirectory": ".next",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "^storeflow-official-site\\.vercel\\.app$" }],
+      "destination": "https://almaceo.cl/:path*",
+      "permanent": true
+    }
+  ]
 }
