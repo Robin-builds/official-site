@@ -107,7 +107,14 @@ literal `https://almaceo.cl` en los tests. Los tests se escriben primero y deben
 - [X] T014 [P] En `tests/e2e/traceability.spec.ts` sumar `"015"` a `SPEC_NUMBERS` y al comentario de cabecera.
 - [X] T015 [P] En `README.md` (FR-011): dirección del sitio `https://almaceo.cl`; la variable `NEXT_PUBLIC_SITE_URL` (solo Production, respaldo `https://almaceo.cl`, valor inválido rompe el build); que cambiarla exige redeploy; y que el host `vercel.app` viejo redirige por `vercel.json`.
 - [X] T016 Correr la suite completa `npx playwright test` y `npm run lint`. Esperado: verde. Comprobar FR-004 a mano: `$env:NEXT_PUBLIC_SITE_URL = "almaceo.cl"; npm run build` falla nombrando la variable; luego `Remove-Item Env:NEXT_PUBLIC_SITE_URL`.
-- [ ] T017 Producción (quickstart §3; lo hace el owner o con su confirmación): cargar `NEXT_PUBLIC_SITE_URL=https://almaceo.cl` en Production, merge a `main`, redeploy si hace falta. Correr los `curl` de SC-006, SC-007 y SC-009 (contracts/verification.md) y anotar status y `location` en este archivo.
+- [X] T017 Producción (quickstart §3; lo hace el owner o con su confirmación): cargar `NEXT_PUBLIC_SITE_URL=https://almaceo.cl` en Production, merge a `main`, redeploy si hace falta. Correr los `curl` de SC-006, SC-007 y SC-009 (contracts/verification.md) y anotar status y `location` en este archivo.
+  Resultado 2026-12-12 (merge 0294385 + arreglo 6190c19): `NEXT_PUBLIC_SITE_URL` cargada en Production.
+  SC-006: `vercel.app/planes?x=1` → 308 `https://almaceo.cl/planes?x=1`; `vercel.app/` → 308
+  `https://almaceo.cl/` (antes 200: en Vercel `/:path*` no captura la raíz, se agregó la regla `/`);
+  `vercel.app/en/pricing?x=1` → 308 `https://almaceo.cl/en/pricing?x=1` (404 final, esperado).
+  SC-007: `www.almaceo.cl` → 308 `https://almaceo.cl/`. SC-008: vista previa de `main` → 302 al SSO de
+  Vercel, sin 308. SC-009: un salto y 200 final en `https://almaceo.cl`. Canonical, robots y sitemap
+  con `https://almaceo.cl`.
 - [ ] T018 Lighthouse móvil de `https://almaceo.cl/` y `/planes` (SC-010): SEO ≥ última medición (013, T039). Anotar en este archivo.
 - [ ] T019 Fuera del repo (quickstart §4, owner): Search Console con TXT en Vercel DNS y envío de `https://almaceo.cl/sitemap.xml` (SC-011); Umami si filtra por dominio. Actualizar la memoria del proyecto (hosting en `almaceo.cl`, spec 015 en producción).
 
