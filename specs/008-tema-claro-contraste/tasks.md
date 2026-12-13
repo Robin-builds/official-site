@@ -73,6 +73,7 @@ toda tarea que cambia un valor claro lo cambia en AMBOS bloques con el mismo val
 - [X] T019 [P] [US2] En `src/components/sections/ContactAlternatives.tsx`, en el `div` "rounded-card border border-line bg-qr-bg p-3", cambiar `border-line` por `border-card-line` (el fondo del QR sigue `bg-qr-bg` blanco)
 - [ ] T020 [US2] Verificar US2: `node specs/008-tema-claro-contraste/contrast-check.mjs` todo PASS y bloques idénticos; [quickstart.md](quickstart.md) paso 3 (hover y Tab sobre tarjetas, tarjetas fantasma de Beneficios/Cómo funciona/Credibilidad, capturas del hero y de Funcionalidades), paso 5 (capturas de oscuro idénticas a `main`, incluido el CTA final) , paso 6 (movimiento reducido y táctil) y el caso límite de foco: con Tab, el anillo de foco cian se distingue del borde naranjo oscuro de la tarjeta
   - _Revisión 2026-12-12 (Claude):_ `contrast-check.mjs` todo PASS y bloques idénticos; hover y Tab sobre tarjetas: borde naranjo oscuro `rgb(180,83,9)` + sombra, anillo de foco cian `rgb(21,94,117)` distinguible del borde; movimiento reducido sin desplazamiento. Falta el táctil en dispositivo real (`:active` no se reproduce en emulación).
+  - _Intento 2026-12-12:_ al presionar en tema claro: `scale: 0.98` y borde `rgb(180,83,9)`; que no quede pegado tras un scroll no se puede comprobar en emulación. Sigue requiriendo dispositivo real.
 
 **Checkpoint**: el tema claro tiene identidad naranja; el oscuro sigue igual.
 

@@ -141,8 +141,9 @@ adaptan primero y deben fallar antes del cambio de nombre.
 - [X] T025 Correr `grep -rniE "almacea|store ?flow|stock ?flow" src public tests README.md package.json`. Solo deben aparecer las tres excepciones de `data-model.md`.
 - [X] T026 Correr `npm run lint`, `npm run build` y `npm run test:e2e`, y dejarlos en verde.
 - [X] T027 Revisión visual (SC-004, `quickstart.md` paso 1): encabezado y pie en tema claro y oscuro, a 360, 768 y 1440 px. "ALMA" en cian y "CEO" en naranja, y bajo 400 px solo el ícono.
-- [ ] T028 Manuales, tras el merge y el deploy:
+- [X] T028 Manuales, tras el merge y el deploy:
   - _Revisión 2026-12-12 (Claude):_ SC-009: QR verificados por contenido; SC-010: OG con ALMACEO y título correcto en `/` y `/planes`; SC-013: SEO 100 en `/` y `/planes`. Falta SC-011 (correo de prueba con remitente "Almaceo sitio") y escanear los QR con un celular.
+  - _Cierre 2026-12-12 (Claude):_ SC-009: QR leído por software (jsQR) desde la página real `almaceo.cl/contacto` a 1440 y 768 px, en claro y oscuro: los 4 abren `wa.me/56957596588?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20Almaceo`; en celular el QR se oculta y queda el botón directo. SC-011: remitente "Almaceo sitio" <onboarding@resend.dev> en los correos reales del 2026-12-12 (20:53 y 20:57), revisado en la casilla de destino.
   - SC-009: escanear los QR;
   - SC-010: validador OG;
   - SC-011: correo de prueba con remitente "Almaceo sitio";
