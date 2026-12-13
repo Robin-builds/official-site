@@ -54,7 +54,8 @@ export function Navbar({ locale }: { locale: Locale }) {
             </Button>
             {languageSwitch}
           </div>
-          <Button href={t.nav.cta.href} locale={locale} size="sm" className="px-3 whitespace-nowrap sm:px-4">
+          {/* Ancho mínimo igual en ES y EN para que el selector de idioma no se corra al cambiar */}
+          <Button href={t.nav.cta.href} locale={locale} size="sm" className="px-3 whitespace-nowrap sm:px-4 lg:min-w-[8.5rem]">
             {t.nav.cta.label}
           </Button>
 

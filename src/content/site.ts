@@ -98,7 +98,7 @@ export const whatsapp: Localized<{ general: string; partner: string }> = {
  */
 export const languages: Record<Locale, { published: boolean }> = {
   es: { published: true },
-  en: { published: false },
+  en: { published: true },
 };
 
 /* ------------------------------------------------------------------ */
