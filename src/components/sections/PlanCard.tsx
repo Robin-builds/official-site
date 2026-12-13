@@ -82,7 +82,7 @@ export function PlanCard({
 
       {/* Línea Fundador junto al precio, destacada con fondo, borde y peso (spec 013, FR-010) */}
       {founder && (
-        <p className="mt-3 rounded-lg border-l-4 border-accent bg-accent/10 px-3 py-2 text-sm font-semibold text-fg">
+        <p className="mt-3 rounded-lg border border-accent/40 bg-accent/10 px-3 py-2 text-sm font-semibold text-fg transition-colors duration-200 hover:border-accent hover:bg-accent/20">
           {founder.line}
         </p>
       )}
