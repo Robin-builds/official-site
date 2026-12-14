@@ -70,7 +70,7 @@ export const URLS = {
   // privacidad en ningún lado (ver privacyHref en lib/i18n).
   privacyPolicy: null as string | null,
   // Inicio de sesión de la versión web (panel web) para usuarios existentes
-  webAppLogin: "https://stockflow-web-eight.vercel.app/login",
+  webAppLogin: "https://storeflow-dashboard-bice.vercel.app/",
   // Script de medición de clics, solo en Planes: sin cookies ni datos personales
   // (constitución 5.0.0, Principio IV; spec 009 research R1)
   umamiScript: "https://cloud.umami.is/script.js",
