@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-16
 
-**Status**: Implementada (pendiente SC-007 en producción; el merge espera el paso 1 de la spec hermana, T002)
+**Status**: En producción desde 2026-12-17 (SC-007 verificado por el owner)
 
 **Input**: User description: "Abrir el dashboard en almaceo.cl/dashboard. Repo `official-site`. Spec hermana:
 `005-dominio-almaceo`, en el dashboard; su paso 1 se publica antes que esta. 'Ingresar' saca al usuario de

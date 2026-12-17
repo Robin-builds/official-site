@@ -111,8 +111,10 @@ fallar antes del cambio.
 - [X] T025 En `specs/016-dashboard-almaceo/spec.md` dejar `**Status**` en "Implementada (pendiente SC-007 en producción)".
 - [X] T026 Commit en Conventional Commits (`feat: abrir el panel web en almaceo.cl/dashboard (spec 016)`) y pedir al owner aprobación para merge a `main` (el push a `main` despliega).
   **2026-12-16**: commit 95affa3 en la rama `016-dashboard-almaceo`, sin push ni merge. El merge espera T002.
-- [ ] T027 SC-007 (manual, tras el deploy, quickstart paso 4): en ventana privada, `https://almaceo.cl` → "Ingresar" → login → 3 pantallas → cerrar sesión, también desde el pie y desde `/en`; la barra muestra siempre `almaceo.cl/dashboard…` y no hay 404. `curl -sI https://almaceo.cl/dashboard` → 200 o redirección con `location` relativa o en `almaceo.cl`. Si falla por cookies, redirecciones, Server Actions o Supabase Auth, anotarlo para la spec hermana (research R8). Requiere al owner (credenciales).
-- [ ] T028 Actualizar la memoria del proyecto: "Ingresar" lleva a `almaceo.cl/dashboard` (reenvío en `next.config.ts`); la suite e2e apunta el panel a :3197 (apagado) y :3199 (simulador).
+- [X] T027 SC-007 (manual, tras el deploy, quickstart paso 4): en ventana privada, `https://almaceo.cl` → "Ingresar" → login → 3 pantallas → cerrar sesión, también desde el pie y desde `/en`; la barra muestra siempre `almaceo.cl/dashboard…` y no hay 404. `curl -sI https://almaceo.cl/dashboard` → 200 o redirección con `location` relativa o en `almaceo.cl`. Si falla por cookies, redirecciones, Server Actions o Supabase Auth, anotarlo para la spec hermana (research R8). Requiere al owner (credenciales).
+  **2026-12-17**: el owner inició sesión en `almaceo.cl/dashboard` y funciona sin cambiar de dominio. Antes, Claude verificó en producción enlaces de ingreso (es y en), redirección a `/dashboard/login`, estáticos 200, `noindex` y HTML sin el host de Vercel.
+- [X] T028 Actualizar la memoria del proyecto: "Ingresar" lleva a `almaceo.cl/dashboard` (reenvío en `next.config.ts`); la suite e2e apunta el panel a :3197 (apagado) y :3199 (simulador).
+  **2026-12-17**: memoria actualizada.
 
 ---
 
