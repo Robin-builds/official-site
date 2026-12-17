@@ -1,5 +1,5 @@
 /**
- * Trazabilidad FR → SC de las specs 010, 011, 012, 013, 014 y 015 (contracts/verification.md de cada una).
+ * Trazabilidad FR → SC de las specs 010 a 016 (contracts/verification.md de cada una).
  * No abre el navegador: lee spec.md y los archivos de test. Falla si un requisito no tiene
  * fila en la tabla de trazabilidad, o si un criterio automático no tiene un test que lo nombre.
  */
@@ -10,7 +10,11 @@ import { expect, test } from "@playwright/test";
 const ROOT = process.cwd();
 // Las carpetas se buscan por número (spec 012, research R4): el nombre de la 011 contiene una marca
 // anterior y no puede escribirse literal dentro de tests/, que el escaneo de código revisa
-const SPEC_NUMBERS = ["010", "011", "012", "013", "014", "015"];
+const SPEC_NUMBERS = ["010", "011", "012", "013", "014", "015", "016"];
+// Specs cuyos tests llevan el número en el título, p. ej. test("SC-001 (016) …") (spec 016, research R7).
+// Los SC se numeran desde 001 en cada spec: sin el número, el test de otra spec con el mismo id contaría
+// como cobertura y la falta de un test nuevo pasaría inadvertida.
+const TAGGED = new Set(["015", "016"]);
 const SPEC_DIRS = readdirSync(path.join(ROOT, "specs"));
 const SPECS = SPEC_NUMBERS.map((n) => {
   const dir = SPEC_DIRS.find((d) => d.startsWith(`${n}-`));
@@ -28,7 +32,8 @@ function section(md: string, title: string): string {
   return end < 0 ? rest : rest.slice(0, end);
 }
 
-for (const specPath of SPECS) test(`Trazabilidad FR → SC (${specPath})`, () => {
+SPECS.forEach((specPath, i) => test(`Trazabilidad FR → SC (${specPath})`, () => {
+  const n = SPEC_NUMBERS[i];
   const spec = readFileSync(path.join(ROOT, specPath), "utf8");
 
   // FR definidos: líneas "- **FR-0NN**:" de la sección de requisitos
@@ -56,6 +61,11 @@ for (const specPath of SPECS) test(`Trazabilidad FR → SC (${specPath})`, () =>
     .filter((f) => f.endsWith(".spec.ts"))
     .map((f) => readFileSync(path.join(TESTS_DIR, f), "utf8"))
     .join("\n");
-  const withoutTest = autoSc.filter((sc) => !new RegExp(`test\\(\\s*["'\`](?:SC-\\d{3} )*${sc}[ "'\`]`).test(sources));
+  // En las specs etiquetadas, además, el título lleva "(NNN)" después de los ids de SC
+  const titled = (sc: string) =>
+    TAGGED.has(n)
+      ? new RegExp(`test\\(\\s*["'\`](?:SC-\\d{3} )*${sc}(?: SC-\\d{3})* \\(${n}\\)`)
+      : new RegExp(`test\\(\\s*["'\`](?:SC-\\d{3} )*${sc}[ "'\`]`);
+  const withoutTest = autoSc.filter((sc) => !titled(sc).test(sources));
   expect(withoutTest, `SC automáticos sin test: ${withoutTest.join(", ")}`).toEqual([]);
-});
+}));

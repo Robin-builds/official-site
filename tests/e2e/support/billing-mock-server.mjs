@@ -10,13 +10,15 @@
  *   POST /rest/v1/rpc/billing_*           → respuestas fijas por intento y por correo
  *   GET  /__log  ·  POST /__reset         → lo que recibió el simulador, para verificar (FR-003)
  *   POST /__estado {id, estado}           → fija lo que devuelve billing_estado_intento para ese id
+ *   *    /dashboard[/…], /dashboard-static[/…] → dashboard simulado (spec 016, research R6): eco JSON de
+ *                                           método, ruta, query, cuerpo y cookie; queda en log.dashboard
  */
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 
 const fx = JSON.parse(readFileSync(new URL("./billing-fixtures.json", import.meta.url), "utf8"));
 const port = Number(process.env.MOCK_PORT || fx.ports.mock);
-let log = { checkouts: [], rpc: [], cancels: [], customers: [] };
+let log = { checkouts: [], rpc: [], cancels: [], customers: [], dashboard: [] };
 let seq = 0;
 // RUT sin puntos ni guion, como lo compara Fintoc
 const rutKey = (v) => String(v ?? "").replace(/[.\-\s]/g, "").toUpperCase();
@@ -57,6 +59,17 @@ createServer((req, res) => {
   req.on("data", (c) => (raw += c));
   req.on("end", () => {
     const url = new URL(req.url ?? "/", `http://localhost:${port}`);
+    // Dashboard simulado (spec 016): va primero y acepta cualquier método. El build :3101 reenvía aquí
+    // /dashboard/* y /dashboard-static/*; SC-002 compara el eco con lo enviado y SC-003 que no llegue nada más.
+    const p = url.pathname;
+    const isDashboard =
+      p === "/dashboard" || p.startsWith("/dashboard/") || p === "/dashboard-static" || p.startsWith("/dashboard-static/");
+    if (isDashboard) {
+      const echo = { method: req.method, path: p, query: url.search, body: raw, cookie: req.headers.cookie ?? "" };
+      log.dashboard.push(echo);
+      return send(res, 200, { dashboard: true, ...echo });
+    }
+
     let body = null;
     try {
       body = raw ? JSON.parse(raw) : null;
@@ -65,7 +78,7 @@ createServer((req, res) => {
     if (req.method === "GET" && url.pathname === "/__health") return send(res, 200, { ok: true });
     if (req.method === "GET" && url.pathname === "/__log") return send(res, 200, log);
     if (req.method === "POST" && url.pathname === "/__reset") {
-      log = { checkouts: [], rpc: [], cancels: [], customers: [] };
+      log = { checkouts: [], rpc: [], cancels: [], customers: [], dashboard: [] };
       return send(res, 200, { ok: true });
     }
 

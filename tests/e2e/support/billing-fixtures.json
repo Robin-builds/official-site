@@ -1,5 +1,5 @@
 {
-  "ports": { "billing": 3101, "noVars": 3102, "mock": 3199 },
+  "ports": { "billing": 3101, "noVars": 3102, "mock": 3199, "dashboardOff": 3197 },
   "env": {
     "FINTOC_SECRET_KEY": "sk_test_e2e_no_real",
     "FINTOC_WEBHOOK_SECRET": "whsec_e2e_no_real",
