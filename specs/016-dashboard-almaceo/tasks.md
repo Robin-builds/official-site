@@ -26,8 +26,9 @@ fallar antes del cambio.
 ## Phase 1: Setup
 
 - [X] T001 Crear la rama `016-dashboard-almaceo` desde `main`. Confirmar que no hay `next start` huérfano en :3100, :3101 ni :3102 y que nada escucha en :3197 (`Get-NetTCPConnection -LocalPort 3100,3101,3102,3197`, research R6) y que ni el entorno ni un `.env*` definen `E2E_DASHBOARD_ORIGIN`.
-- [ ] T002 Requisito previo de la spec hermana (quickstart, paso 0): `curl -sI "<origen actual del dashboard>/dashboard"` responde 200 o una redirección dentro de `/dashboard`. Si responde 404, detener la implementación y avisar al owner: la 016 no puede mergearse antes que el paso 1 de `005-dominio-almaceo`.
+- [X] T002 Requisito previo de la spec hermana (quickstart, paso 0): `curl -sI "<origen actual del dashboard>/dashboard"` responde 200 o una redirección dentro de `/dashboard`. Si responde 404, detener la implementación y avisar al owner: la 016 no puede mergearse antes que el paso 1 de `005-dominio-almaceo`.
   **2026-12-16**: no se cumple todavía. `/dashboard` del dashboard responde 307 a `/login` (sin `basePath`): el paso 1 de la spec hermana no está publicado. Bloquea el merge (T026), no el trabajo local.
+  **2026-12-16, revisado de nuevo**: cumple. `/dashboard` → 307 a `/dashboard/login` (relativa), `/dashboard/login` 200, `/` y `/login` llevan bajo `/dashboard`, estáticos en `/dashboard-static` 200, `X-Robots-Tag: noindex`, HTML sin rutas fuera de los dos prefijos. Paso 1 de la spec hermana publicado.
 - [X] T003 Correr `npx playwright test footer domain traceability brand-scan` y registrar la línea base. Se espera que `brand-scan` falle (SC-006 de la 011/012): el commit 83a32ba cambió el host del panel y no actualizó la excepción. T009 lo corrige.
 
 ---
