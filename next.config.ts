@@ -1,7 +1,7 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 import { privacidad } from "./src/content/privacidad";
-import { languages } from "./src/content/site";
+import { URLS, languages } from "./src/content/site";
 
 const nextConfig: NextConfig = {
   // Solo pruebas e2e (spec 014, T054): un segundo build con variables de cobro de prueba vive en
@@ -32,6 +32,12 @@ const nextConfig: NextConfig = {
    * - Inglés sin publicar (FR-031): toda /en/... mientras `languages.en.published` sea false.
    *   El layout (en) además llama a notFound() como segunda barrera.
    * - Privacidad sin texto del owner en ese idioma (FR-019, research R11).
+   *
+   * Después, el panel web (spec 016): /dashboard y lo que cuelga de /dashboard/ y /dashboard-static/
+   * se reenvían al dashboard sin cambiar la dirección visible. Lo autoriza la constitución 7.1.0
+   * (Principio IV) y es una lista cerrada (FR-003): otra ruta exige una spec. Next compara sin
+   * distinguir mayúsculas (/Dashboard también se reenvía, research R3) y responde /dashboard/ con un
+   * 308 a /dashboard antes de reenviar (research R4).
    */
   async rewrites() {
     const hidden = "/_no-publicado";
@@ -39,7 +45,13 @@ const nextConfig: NextConfig = {
     if (!languages.en.published) sources.push("/en", "/en/:path*");
     if (privacidad.es.text === null) sources.push("/privacidad", "/privacidad/:path*");
     if (languages.en.published && privacidad.en.text === null) sources.push("/en/privacy", "/en/privacy/:path*");
-    return { beforeFiles: sources.map((source) => ({ source, destination: hidden })) };
+    const dashboard = URLS.dashboardOrigin;
+    const panel = [
+      { source: "/dashboard", destination: `${dashboard}/dashboard` },
+      { source: "/dashboard/:path+", destination: `${dashboard}/dashboard/:path+` },
+      { source: "/dashboard-static/:path+", destination: `${dashboard}/dashboard-static/:path+` },
+    ];
+    return { beforeFiles: [...sources.map((source) => ({ source, destination: hidden })), ...panel] };
   },
 };
 

@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import { BILLING_ENV, BILLING_FX, BILLING_URL, MOCK_URL, NO_VARS_URL } from "./tests/e2e/support/billing-mocks";
+import { BILLING_ENV, BILLING_FX, BILLING_URL, DASHBOARD_OFF_URL, MOCK_URL, NO_VARS_URL } from "./tests/e2e/support/billing-mocks";
 
 /**
  * Suite e2e de la spec 010 (research R8, contracts/verification.md).
@@ -28,6 +28,9 @@ export default defineConfig({
           {
             command: "npm run build && npm run start -- -p 3100",
             url: "http://localhost:3100",
+            // Panel reenviado a un puerto donde nada escucha: dashboard apagado para SC-006 (spec 016) y
+            // la suite nunca toca el panel de producción (research R6)
+            env: { E2E_DASHBOARD_ORIGIN: DASHBOARD_OFF_URL },
             // En local reutiliza un servidor ya levantado en :3100; en CI siempre uno nuevo
             reuseExistingServer: !process.env.CI,
             // El build de Next tarda; 3 minutos de margen

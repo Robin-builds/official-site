@@ -20,8 +20,9 @@ const OLD_BRAND = new RegExp(["alm" + "acea", "st" + "ore ?fl" + "ow", "st" + "o
  */
 const EXCEPTIONS = [
   "cl.stor" + "eflow.app", // ID del paquete Android en la URL de Play, inmutable
-  // panel web, otro proyecto; armado por partes para el escaneo de dominio de la 015 (domain.spec.ts)
-  "stock" + "flow-web-eight." + "vercel" + ".app",
+  // Panel web vigente (commit 83a32ba), otro proyecto; justificado en la spec 016 (Assumptions).
+  // Armado por partes para el escaneo de dominio de la 015 (domain.spec.ts)
+  "store" + "flow-dashboard-bice." + "vercel" + ".app",
 ];
 
 const SCAN = ["src", "public", "tests", "README.md", "package.json"];

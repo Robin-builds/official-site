@@ -47,8 +47,11 @@ for (const route of routes) {
 
       // Se cuenta en el DOM, visible u oculto: ningún ancho debe poder mostrarlos
       await expect(banner.getByRole("button", { name: t.a11y.themeToggle, includeHidden: true })).toHaveCount(0);
+      // Se excluye el selector de idioma (enlaces con hreflang): desde que se publicó el inglés (6aa4029)
+      // su opción del idioma actual enlaza a la misma página, y no es un enlace a FAQ/Ayuda/Contacto
+      // (detectado en la spec 016, T024)
       for (const href of FOOTER_ONLY) {
-        await expect(banner.locator(`a[href="${href}"]`), `enlace a ${href} en el encabezado`).toHaveCount(0);
+        await expect(banner.locator(`a[href="${href}"]:not([hreflang])`), `enlace a ${href} en el encabezado`).toHaveCount(0);
       }
     });
   }

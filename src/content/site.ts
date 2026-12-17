@@ -55,9 +55,12 @@ export function resolveSiteUrl(raw: string | undefined): string {
   return url.origin;
 }
 
+// Se fija al construir: cambiar la variable en Vercel exige redeploy (spec 015, research R2).
+// Constante aparte para derivar de ella el enlace al panel (spec 016, research R5).
+const SITE = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+
 export const URLS = {
-  // Se fija al construir: cambiar la variable en Vercel exige redeploy (spec 015, research R2)
-  site: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
+  site: SITE,
   // Hoy apunta a la prueba cerrada; cambiar a la ficha de producción cuando esté publicada.
   googlePlay: "https://play.google.com/apps/testing/cl.storeflow.app",
   whatsappNumber: WHATSAPP_NUMBER,
@@ -69,8 +72,13 @@ export const URLS = {
   // Política externa: null mientras no exista una. Sin ella ni página propia, no se enlaza
   // privacidad en ningún lado (ver privacyHref en lib/i18n).
   privacyPolicy: null as string | null,
-  // Inicio de sesión de la versión web (panel web) para usuarios existentes
-  webAppLogin: "https://storeflow-dashboard-bice.vercel.app/",
+  // Inicio de sesión de la versión web (panel web) para usuarios existentes. Panel web en el dominio
+  // del sitio (spec 016, FR-001); el sitio lo reenvía al dashboard (next.config.ts)
+  webAppLogin: `${SITE}/dashboard`,
+  // Origen de producción del panel web, al que next.config.ts reenvía /dashboard (spec 016, FR-005).
+  // El literal aparece exactamente 1 vez en src/ (SC-004) y 0 veces en el HTML publicado (FR-004).
+  // E2E_DASHBOARD_ORIGIN existe solo para las pruebas e2e, como FINTOC_API_BASE; en Vercel no se define.
+  dashboardOrigin: process.env.E2E_DASHBOARD_ORIGIN || "https://storeflow-dashboard-bice.vercel.app",
   // Script de medición de clics, solo en Planes: sin cookies ni datos personales
   // (constitución 5.0.0, Principio IV; spec 009 research R1)
   umamiScript: "https://cloud.umami.is/script.js",

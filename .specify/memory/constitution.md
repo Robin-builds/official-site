@@ -1,5 +1,22 @@
 <!--
 Sync Impact Report
+- Versión: 7.0.0 → 7.1.0 (MINOR: se amplía materialmente el Principio IV con el reenvío del
+  panel web bajo el dominio del sitio. Spec 016-dashboard-almaceo, sesión 2026-12-16, aprobada
+  por el owner)
+- Principios modificados:
+  - IV. Simplicidad: el sitio puede reenviar `/dashboard`, `/dashboard/*` y `/dashboard-static/*`
+    al dashboard de Almaceo. El reenvío no es una ruta de servidor con lógica. Se MANTIENE la
+    prohibición de cuentas de usuario: el sitio MUST NOT implementar login, leer la sesión,
+    guardar datos del panel ni compartir código con él. Agregar otra ruta reenviada requiere una
+    spec.
+- Restricciones técnicas: la independencia del dashboard se mantiene en código y dependencias; se
+  aclara que el sitio solo lo reenvía en las rutas del Principio IV.
+- Plantillas: sin cambios (leen la constitución en tiempo de ejecución).
+- Impacto en specs existentes: 016-dashboard-almaceo queda habilitada para implementar. 001–015 sin
+  cambios.
+- TODOs: ninguno
+
+Sync Impact Report anterior
 - Versión: 6.0.0 → 7.0.0 (MAJOR: se redefine el Principio IV —el sitio deja de ser
   estático puro— y se agrega el Principio VIII "Integridad del cobro"; el cobro de
   suscripción pasa a vivir en el sitio vía Fintoc. Spec 014-cobro-suscripcion, sesión
@@ -239,6 +256,11 @@ implicar tocar JSX, y repartir el contenido por página evita un archivo inmanej
   - La ruta que crea el Checkout Session de Fintoc (cobro de suscripción) y la ruta que recibe el
     webhook de Fintoc. Ambas se rigen por el Principio VIII.
   - Cualquier otra ruta de servidor requiere una nueva enmienda.
+- Reenvío del panel web: el sitio puede reenviar `/dashboard`, `/dashboard/*` y
+  `/dashboard-static/*` al dashboard de Almaceo, sin cambiar la dirección visible. El reenvío no es
+  una ruta de servidor con lógica. El sitio MUST NOT implementar login, leer la sesión, guardar
+  datos del panel ni compartir código con él. MUST NOT reenviarse otra ruta sin una spec que la
+  agregue.
 - Store de billing: se permite Supabase SOLO para el estado de suscripción, los cobros y los eventos
   de webhook (Principio VIII). MUST NOT usarse para datos personales de visitantes ni para medir
   navegación.
@@ -328,6 +350,7 @@ incorrecto o un acceso regalado no se recupera con una disculpa.
   MUST NOT desplegarse sobre el proyecto de Vercel de la landing ni empujarse cambios al repo de la
   landing. Repo propio: GitHub `Robin-builds/official-site` (remoto `origin`); proyecto Vercel
   `storeflow-official-site`. Independiente también del dashboard `stockflow-web`; no comparten código ni dependencias.
+  El sitio solo reenvía al dashboard las rutas que autoriza el Principio IV.
 - Server Components por defecto; cada página se genera de forma estática.
 - `/api/contact` y la ruta de intención de Planes leen `RESEND_API_KEY` y `CONTACT_TO_EMAIL` de las
   variables de entorno de Vercel; MUST NOT escribirse en el código ni en el repositorio.
@@ -374,4 +397,4 @@ incorrecto o un acceso regalado no se recupera con una disculpa.
   - MINOR: se agrega un principio o sección, o se amplía materialmente una regla.
   - PATCH: aclaraciones de redacción sin cambio de significado.
 
-**Version**: 7.0.0 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-12-08
+**Version**: 7.1.0 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-12-16
